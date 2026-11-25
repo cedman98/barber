@@ -13,7 +13,7 @@ docker compose up
 ```
 
 Then open http://admin.localhost:8000/admin/ (the platform domain; browsers resolve
-`*.localhost` to your machine). Any other host is a 404 until M4 seeds Shops.
+`*.localhost` to your machine). Any other host is a 404 until you seed Shops (see below).
 
 If port 8000 is already taken on your machine, run `WEB_PORT=8001 docker compose up`
 (or set `WEB_PORT` in `.env`) and use that port instead.
@@ -31,7 +31,9 @@ make check   # format check, lint, then tests (against the compose Postgres)
 make fmt     # auto-format and fix lint
 ```
 
-Other targets: `up`, `down`, `build`, `migrate`, `shell`, `manage cmd="..."`.
+Other targets: `up`, `down`, `build`, `migrate`, `shell`, `seed`, `messages`, `manage cmd="..."`.
+
+After adding or changing translatable text, run `make messages`. It updates `locale/de/LC_MESSAGES/django.po` and compiles the `.mo`. Fill in the new German `msgstr` entries, run it again, and commit both files.
 
 ## Settings and environment
 
@@ -41,4 +43,21 @@ Other targets: `up`, `down`, `build`, `migrate`, `shell`, `manage cmd="..."`.
 
 ## Shops on local domains
 
-TODO (M4): how to reach a Shop's Site locally.
+```
+docker compose up
+make seed        # in a second terminal
+```
+
+`make seed` creates two demo Shops (development only, safe to run again) and prints these URLs:
+
+- http://kiezschnitt.localhost:8000/ (German) and http://kiezschnitt.localhost:8000/en/ (English)
+- http://fadenlicht.localhost:8000/ (a second Shop with its own design)
+- http://admin.localhost:8000/admin/ (the internal admin; login `demo` / `demo`)
+
+If you set `WEB_PORT`, use that port instead of 8000.
+
+`*.localhost` resolves to your machine automatically in Chrome, Firefox and curl. For other browsers, add this to `/etc/hosts`:
+
+```
+127.0.0.1 kiezschnitt.localhost www.kiezschnitt.localhost fadenlicht.localhost admin.localhost
+```

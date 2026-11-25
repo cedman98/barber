@@ -1,7 +1,7 @@
 # Run one-off containers as the host user so files they create (e.g. migrations) are yours.
 RUN = docker compose run --rm --user "$$(id -u):$$(id -g)" web
 
-.PHONY: up down build migrate shell manage fmt lint test check
+.PHONY: up down build migrate shell manage fmt lint test check seed messages
 
 up:
 	docker compose up
@@ -31,3 +31,9 @@ test:
 	$(RUN) pytest
 
 check: lint test
+
+seed:
+	$(RUN) python manage.py seed_demo
+
+messages:
+	$(RUN) sh -c "python manage.py makemessages -l de --ignore '.venv/*' --ignore 'node_modules/*' --no-location && python manage.py compilemessages --ignore '.venv/*' --ignore 'node_modules/*'"

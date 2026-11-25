@@ -1,0 +1,18 @@
+{% load i18n site_extras %}
+<section class="services">
+  <h2>{% translate "Services" %}</h2>
+  {% if services %}
+    <ul>
+      {% for service in services %}
+        <li>
+          <span class="service-name">{{ service.name }}</span>
+          <span class="service-price">{{ service.default_price|price }}</span>
+          <span class="service-duration">{% blocktranslate with minutes=service.default_duration_minutes %}{{ minutes }} min{% endblocktranslate %}</span>
+          {% if service.description %}<p>{{ service.description }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% translate "No services yet." %}</p>
+  {% endif %}
+</section>

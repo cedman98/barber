@@ -1,0 +1,14 @@
+{% load i18n %}
+<section class="opening-hours">
+  <h2>{% translate "Opening Hours" %}</h2>
+  <table>
+    {% for day in opening_hours %}
+      <tr>
+        <th scope="row">{{ day.label }}</th>
+        <td>
+          {% for interval in day.intervals %}{{ interval.opens|time:"H:i" }}–{{ interval.closes|time:"H:i" }}{% if not forloop.last %}, {% endif %}{% empty %}{% translate "Closed" %}{% endfor %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</section>

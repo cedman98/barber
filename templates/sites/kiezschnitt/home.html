@@ -1,0 +1,9 @@
+{% extends "sites/_base/base.html" %}
+{% load static %}
+
+{% block design_css %}<link rel="stylesheet" href="{% static 'sites/kiezschnitt/site.css' %}">{% endblock %}
+
+{% block content %}
+  {% include "sites/_base/partials/services.html" %}
+  {% include "sites/_base/partials/opening_hours.html" %}
+{% endblock %}

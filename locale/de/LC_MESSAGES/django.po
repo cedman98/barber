@@ -1,0 +1,156 @@
+# German translations for Barber.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Barber\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 15:13+0100\n"
+"PO-Revision-Date: 2026-11-25 15:13+0100\n"
+"Last-Translator: Barber\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The same domain is listed more than once."
+msgstr "Dieselbe Domain ist mehrfach aufgeführt."
+
+msgid "A Shop can have only one primary domain."
+msgstr "Ein Shop kann nur eine Hauptdomain haben."
+
+msgid "name"
+msgstr "Name"
+
+msgid "slug"
+msgstr "Kürzel"
+
+msgid "design"
+msgstr "Design"
+
+msgid "Which Site template folder renders this Shop."
+msgstr "Welcher Template-Ordner der Site diesen Shop darstellt."
+
+msgid "Shop"
+msgstr "Shop"
+
+msgid "Shops"
+msgstr "Shops"
+
+msgid "domain"
+msgstr "Domain"
+
+msgid "primary domain"
+msgstr "Hauptdomain"
+
+msgid "Shop domain"
+msgstr "Shop-Domain"
+
+msgid "Shop domains"
+msgstr "Shop-Domains"
+
+msgid "This is the platform's own domain and cannot belong to a Shop."
+msgstr "Dies ist die Domain der Plattform selbst und kann keinem Shop gehören."
+
+msgid "Monday"
+msgstr "Montag"
+
+msgid "Tuesday"
+msgstr "Dienstag"
+
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+msgid "Thursday"
+msgstr "Donnerstag"
+
+msgid "Friday"
+msgstr "Freitag"
+
+msgid "Saturday"
+msgstr "Samstag"
+
+msgid "Sunday"
+msgstr "Sonntag"
+
+msgid "weekday"
+msgstr "Wochentag"
+
+msgid "opens"
+msgstr "Öffnet"
+
+msgid "closes"
+msgstr "Schließt"
+
+msgid "Opening Hours"
+msgstr "Öffnungszeiten"
+
+msgid "These Opening Hours overlap other Opening Hours on the same weekday."
+msgstr "Diese Öffnungszeiten überschneiden sich mit anderen Öffnungszeiten am selben Wochentag."
+
+msgid "description"
+msgstr "Beschreibung"
+
+msgid "default price (EUR)"
+msgstr "Standardpreis (EUR)"
+
+msgid "default duration (minutes)"
+msgstr "Standarddauer (Minuten)"
+
+msgid "Service"
+msgstr "Leistung"
+
+msgid "Services"
+msgstr "Leistungen"
+
+#, python-format
+msgid "€%(amount)s"
+msgstr "%(amount)s €"
+
+msgid "Please select the Shop you want to edit."
+msgstr "Bitte wählen Sie den Shop aus, den Sie bearbeiten möchten."
+
+msgid "The Shop was changed."
+msgstr "Der Shop wurde gewechselt."
+
+msgid "That Shop does not exist. Please choose one from the list."
+msgstr "Diesen Shop gibt es nicht. Bitte wählen Sie einen Shop aus der Liste."
+
+msgid "Select Shop"
+msgstr "Shop auswählen"
+
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgid "English"
+msgstr "English"
+
+#, python-format
+msgid "You are editing: %(shop)s"
+msgstr "Sie bearbeiten: %(shop)s"
+
+msgid "Change Shop"
+msgstr "Shop wechseln"
+
+msgid "Selected Shop"
+msgstr "Ausgewählter Shop"
+
+msgid "Choose the Shop whose content you want to edit."
+msgstr "Wählen Sie den Shop, dessen Inhalte Sie bearbeiten möchten."
+
+msgid "There are no Shops yet."
+msgstr "Es gibt noch keine Shops."
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Closed"
+msgstr "Geschlossen"
+
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s Min."
+
+msgid "No services yet."
+msgstr "Noch keine Leistungen."

@@ -1,0 +1,10 @@
+body { font-family: "Helvetica Neue", Arial, sans-serif; background: #f4f8f6; color: #12332a; margin: 0; }
+header { background: #2e7d6b; color: #fff; padding: 1.5rem 2rem; text-align: center; }
+header h1 { margin: 0; font-weight: 300; }
+header a { color: #d9f2ea; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+section { background: #fff; border-radius: 12px; padding: 1rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+ul { list-style: none; padding: 0; }
+li { padding: .4rem 0; }
+.service-price { font-weight: bold; color: #2e7d6b; }
+th { text-align: left; padding-right: 1.5rem; }

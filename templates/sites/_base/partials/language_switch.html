@@ -1,0 +1,6 @@
+{% load i18n %}{% get_current_language as CURRENT %}{% get_available_languages as LANGUAGES %}
+<nav class="language-switch" aria-label="{% translate 'Language' %}">
+  {% for code, name in LANGUAGES %}{% get_language_info for code as lang %}
+    <a href="{% language code %}{% url 'home' %}{% endlanguage %}" hreflang="{{ code }}" lang="{{ code }}"{% if code == CURRENT %} aria-current="true"{% endif %}>{{ lang.name_local }}</a>
+  {% endfor %}
+</nav>

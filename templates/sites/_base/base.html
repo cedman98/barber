@@ -1,0 +1,21 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ shop.name }}{% endblock %}</title>
+  {% for code, name in LANGUAGES %}{% language code %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}">
+  {% endlanguage %}{% endfor %}
+  {% block design_css %}{% endblock %}
+</head>
+<body>
+  <header>
+    <h1>{{ shop.name }}</h1>
+    {% include "sites/_base/partials/language_switch.html" %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
