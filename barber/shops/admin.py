@@ -1,0 +1,75 @@
+from django import forms
+from django.contrib import admin
+from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
+from modeltranslation.admin import TranslationAdmin
+
+from barber.tenancy.admin import ShopScopedAdmin
+from barber.tenancy.middleware import normalise_domain
+
+from .models import OpeningHours, Service, Shop, ShopDomain
+
+
+class ShopDomainFormSet(forms.BaseInlineFormSet):
+    def clean(self):
+        super().clean()
+        primaries = 0
+        seen = set()
+        for form in self.forms:
+            data = getattr(form, "cleaned_data", None)
+            if not data or data.get("DELETE"):
+                continue
+            if data.get("is_primary"):
+                primaries += 1
+            domain = data.get("domain")
+            if domain:
+                domain = normalise_domain(domain)
+                if domain in seen:
+                    raise ValidationError(_("The same domain is listed more than once."))
+                seen.add(domain)
+        if primaries > 1:
+            raise ValidationError(_("A Shop can have only one primary domain."))
+
+    def save(self, commit=True):
+        # Rows are saved in form order, and "one primary per Shop" is a partial unique index,
+        # which Postgres can't defer. So clear the flag on every row that is losing it (or being
+        # deleted) first; otherwise moving the primary to an earlier row would clash. The admin
+        # wraps the whole save in one transaction.
+        if commit:
+            losing = [
+                form.instance.pk
+                for form in self.initial_forms
+                if form.instance.pk
+                and form.initial.get("is_primary")
+                and (form in self.deleted_forms or not form.cleaned_data.get("is_primary"))
+            ]
+            if losing:
+                ShopDomain.objects.filter(pk__in=losing).update(is_primary=False)
+        return super().save(commit)
+
+
+class ShopDomainInline(admin.TabularInline):
+    model = ShopDomain
+    formset = ShopDomainFormSet
+    extra = 0
+
+
+@admin.register(Shop)
+class ShopAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "design")
+    search_fields = ("name", "slug")
+    inlines = [ShopDomainInline]
+
+    def has_delete_permission(self, request, obj=None):
+        # Offboarding a Shop is a deliberate process (ADR-0008), not a button.
+        return False
+
+
+@admin.register(Service)
+class ServiceAdmin(ShopScopedAdmin, TranslationAdmin):
+    list_display = ("name", "default_price", "default_duration_minutes")
+
+
+@admin.register(OpeningHours)
+class OpeningHoursAdmin(ShopScopedAdmin):
+    list_display = ("weekday", "opens", "closes")

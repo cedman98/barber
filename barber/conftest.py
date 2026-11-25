@@ -66,3 +66,81 @@ def owned(request, db):
         change={"closes": datetime.time(23, 0)},
         changed_field="closes",
     )
+
+
+# --- Internal admin (M3) -------------------------------------------------------------------------
+
+
+class AdminSession:
+    """A test client that talks to the admin on the platform domain, as the product does.
+
+    The admin is only routed on ``settings.PLATFORM_DOMAIN``; any other host is a 404 from
+    ShopMiddleware. Selecting a Shop goes through the real selector view.
+    """
+
+    def __init__(self, client):
+        self.client = client
+
+    def get(self, path, **extra):
+        return self.client.get(path, **self._with_host(extra))
+
+    def post(self, path, data=None, **extra):
+        return self.client.post(path, data or {}, **self._with_host(extra))
+
+    def select(self, shop, **extra):
+        """Pick the Shop to edit, the way the Operator does (POST to the selector)."""
+        from django.urls import reverse
+
+        return self.post(reverse("admin_select_shop"), {"shop": shop.pk}, **extra)
+
+    @property
+    def selected_shop_id(self):
+        return self.client.session.get("selected_shop_id")
+
+    @staticmethod
+    def _with_host(extra):
+        from django.conf import settings
+
+        return {"HTTP_HOST": settings.PLATFORM_DOMAIN} | extra
+
+
+def _make_operator(username):
+    from django.contrib.auth import get_user_model
+
+    return get_user_model().objects.create_superuser(
+        username=username, email=f"{username}@example.com", password="pw-not-used"
+    )
+
+
+@pytest.fixture
+def operator(db):
+    return _make_operator("operator-one")
+
+
+@pytest.fixture
+def second_operator(db):
+    return _make_operator("operator-two")
+
+
+@pytest.fixture
+def non_staff_user(db):
+    from django.contrib.auth import get_user_model
+
+    return get_user_model().objects.create_user(username="not-staff", password="pw-not-used")
+
+
+@pytest.fixture
+def admin_session(client, operator):
+    """A logged-in Operator with no Shop selected yet."""
+    client.force_login(operator)
+    return AdminSession(client)
+
+
+@pytest.fixture
+def second_admin_session(second_operator):
+    """A second Operator in a separate browser session."""
+    from django.test import Client
+
+    other = Client()
+    other.force_login(second_operator)
+    return AdminSession(other)

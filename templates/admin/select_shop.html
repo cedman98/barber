@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Selected Shop" %}</h1>
+  {% if current_shop %}
+    <p>{% blocktranslate with shop=current_shop.name %}You are editing: {{ shop }}{% endblocktranslate %}</p>
+  {% endif %}
+  <form method="post" action="{% url 'admin_select_shop' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <p>{% translate "Choose the Shop whose content you want to edit." %}</p>
+    <ul>
+      {% for shop in shops %}
+        <li><button type="submit" name="shop" value="{{ shop.pk }}">{{ shop.name }}</button></li>
+      {% empty %}
+        <li>{% translate "There are no Shops yet." %}</li>
+      {% endfor %}
+    </ul>
+  </form>
+{% endblock %}

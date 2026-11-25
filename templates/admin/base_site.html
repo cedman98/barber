@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block messages %}
+  {% if request.selected_shop %}
+    <p class="selected-shop">
+      <strong>{% blocktranslate with shop=request.selected_shop.name %}You are editing: {{ shop }}{% endblocktranslate %}</strong>
+      <a href="{% url 'admin_select_shop' %}?next={{ request.get_full_path|urlencode }}">{% translate "Change Shop" %}</a>
+    </p>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

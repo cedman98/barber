@@ -1,0 +1,6 @@
+{% extends "admin/index.html" %}
+{% comment %}
+  No "Recent actions" sidebar: Django's LogEntry list is not Shop-scoped, so it would show
+  names of objects from other Shops (later: Client names) while one Shop is selected.
+{% endcomment %}
+{% block sidebar %}{% endblock %}
