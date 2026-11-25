@@ -35,6 +35,22 @@ Other targets: `up`, `down`, `build`, `migrate`, `shell`, `seed`, `messages`, `m
 
 After adding or changing translatable text, run `make messages`. It updates `locale/de/LC_MESSAGES/django.po` and compiles the `.mo`. Fill in the new German `msgstr` entries, run it again, and commit both files.
 
+## CI
+
+The code is hosted in a private GitHub repository. [.github/workflows/check.yml](.github/workflows/check.yml) runs on every push and pull request. It builds the same `dev` image as local development and runs `make check` with the same Postgres 17 from `docker-compose.yml`. There is one definition of the gate, the Makefile, and CI calls it.
+
+`master` is protected. Changes land only through a pull request whose `check` run has passed, and this applies to admins too. Work on a branch, push it, open a PR, and merge once it's green.
+
+To reproduce a CI failure locally, run the same commands:
+
+```
+make build && make check
+```
+
+If it passes locally but fails in CI, look for differences in your environment. A local `.env` overrides the compose defaults, but CI has no `.env`. Rebuild without cache with `docker compose build --no-cache`.
+
+CI uses only the dummy dev defaults from `docker-compose.yml`. It has no real secrets and does not deploy (ADR-0010). Deploys are manual.
+
 ## Settings and environment
 
 - Settings: `config/settings/` (`base`, `dev`, `prod`, `test`).

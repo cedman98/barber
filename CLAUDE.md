@@ -41,6 +41,7 @@ Do not build, scaffold or "prepare for" these unless asked:
 - Django + Postgres monolith with server-rendered templates and HTMX/Alpine (ADR-0004).
 - A single multi-tenant platform; each Shop is resolved by its domain (ADR-0005).
 - EU-only: Hetzner, Docker Compose, Caddy with on-demand TLS, and an EU SMS provider behind one notification interface (ADR-0006).
+- The code is in a private GitHub repo, and GitHub Actions runs `make check`. CI holds only dummy secrets and never deploys (ADR-0010).
 
 ## Non-negotiables
 
@@ -93,7 +94,8 @@ Workers reply in a short, fixed report format. Don't ask them for full diffs or 
 
 - One task at a time by default. Run workers in parallel (each with `isolation: "worktree"`) only when the tasks touch completely separate areas.
 - Workers never commit, push or deploy. Only the orchestrator commits, after the reviewer has run and the human has approved.
-- Deploys are manual until CI exists.
+- Nothing reaches `master` except through a pull request on GitHub with a green `check` run. CI ([.github/workflows/check.yml](.github/workflows/check.yml)) runs `make check` on every push and pull request, and branch protection enforces it for admins too. So: commit on a branch, push, open a PR, and merge once CI is green and the human has approved.
+- CI holds only dummy secrets and never deploys (ADR-0010). Deploys stay manual.
 - These limits are enforced, not just instructed. [.claude/hooks/agent_guard.py](.claude/hooks/agent_guard.py) is a `PreToolUse` hook that blocks worker agents from changing git state, using remote/deploy tools, reading `.env`, and editing `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/` or `.claude/`. It also confines `test-writer` to test files, `site-builder` to `templates/`, `static/` and `locale/`, and keeps `scout`/`reviewer` read-only. The orchestrator is not restricted by it. When a worker reports an `[agent_guard]` denial, treat it as a signal: the task brief probably asked that worker to do something outside its role.
 
 ### Changing models later
