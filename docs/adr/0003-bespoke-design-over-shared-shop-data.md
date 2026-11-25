@@ -1,0 +1,3 @@
+# Bespoke Site design over shared Shop data
+
+Each Site's visual design is hand-made for its Shop, but its content (Services, prices, opening hours, Barbers, photos) is read from the same Shop data that the Booking Plan uses, and is never hard-coded into the design. This way one edit updates both the Site and booking, and the themes we plan to extract later from patterns across the first Shops are just new designs over that same data. Writing content directly into templates would be faster for the first Site, but it would leave two copies of every price and opening hour, and they would drift apart.

@@ -1,0 +1,3 @@
+# Offboarding: Shops leave with their data and domain; the design follows after a minimum term
+
+A Shop that cancels gets an export of its Clients and Appointment history plus its domain (always registered in the Shop's name), and all its data is deleted from our platform 30 days after cancellation. We stop hosting at that point. The Shop also receives a static HTML/CSS copy of its Site that it can host anywhere, with booking features disabled. The bespoke design transfers to the Shop only after a minimum term (e.g. 12 months) or for a one-off fee. This keeps "no lock-in, your Clients are yours" credible while protecting the up-front design work. Data and domain are never held back, whatever the term.

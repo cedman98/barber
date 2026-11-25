@@ -1,0 +1,3 @@
+# All Shop data access goes through one tenant-scoping layer
+
+Every query that touches Shop-owned data (Clients, Appointments, Rota, Client Notes) goes through one scoping mechanism that is tied to the current Shop. Filtering by Shop by hand in individual views is forbidden. Most code is AI-written and only human-reviewed, so a single missing `shop=` filter would be easy to miss in review and would leak one Shop's Clients to another, which would break ADR-0001 and ADR-0005 and our GDPR position as processor. Availability and Queue logic must also have thorough automated tests: AI may write them, but a human must review them.

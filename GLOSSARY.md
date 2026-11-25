@@ -1,0 +1,85 @@
+# Barber
+
+A subscription product for independent barbershops. It gives each shop a website that is personal to it, plus an optional booking system that the shop controls, with no marketplace in between.
+
+## Language
+
+### Parties
+
+**Shop**:
+A barbershop business that subscribes to the product. It is our paying customer.
+_Avoid_: Customer, company, business, salon, tenant, user
+
+**Client**:
+A person who gets a service at a Shop. Clients belong to their Shop, never to us.
+_Avoid_: Customer, user, guest
+
+**Barber**:
+A staff member at a Shop who performs services on Clients.
+_Avoid_: Staff, employee, stylist, user
+
+### Product
+
+**Plan**:
+The subscription tier a Shop pays for monthly. There are two: the Site Plan and the Booking Plan.
+_Avoid_: Tier, package, subscription level
+
+**Site Plan**:
+The Plan that gives a Shop its Site, fully hosted and maintained by us.
+
+**Booking Plan**:
+The Site Plan plus Appointments, Walk-in handling, the Rota and a Client list.
+
+**Site**:
+A Shop's public website: its services and prices, opening hours, Barbers, gallery, location and contact buttons.
+_Avoid_: Website, homepage, page
+
+**Opening Hours**:
+The days and times a Shop is open. Every Barber's Rota falls within them.
+_Avoid_: Business hours
+
+**Rota**:
+The schedule of which Barber works which days and hours at a Shop.
+_Avoid_: Shifts, schedule, timetable, time management
+
+**Closure**:
+A period when the whole Shop is shut outside its normal pattern, such as a public holiday.
+_Avoid_: Holiday (ambiguous with Absence)
+
+**Absence**:
+A period when one Barber is off, such as sickness or holiday, while the Shop stays open.
+_Avoid_: Leave, time off
+
+**Service**:
+Something a Shop offers, such as a skin fade or beard trim, with a default price and duration.
+_Avoid_: Treatment, product, offering
+
+### Visits
+
+**Walk-in**:
+A Client visit that arrives without a prior reservation.
+
+**Appointment**:
+A Client visit reserved in advance for a specific time.
+_Avoid_: Booking (when the visit itself is meant), reservation
+
+**Queue**:
+A Shop's ordered list of Walk-ins currently waiting to be served.
+_Avoid_: Waitlist, line
+
+**Squeeze-in**:
+A Walk-in that a Barber chooses to serve in a gap before an upcoming Appointment, overriding the Queue's normal estimate.
+
+**Appointment Note**:
+A free-text message a Client attaches to an Appointment for the Barber to read beforehand.
+_Avoid_: Comment, message
+
+**Completed** / **Cancelled** / **No-show**:
+The final outcome of every Appointment: served, called off by the Client or Shop, or missed without cancelling.
+
+**Client Note**:
+A Barber-written, internal note about a Client that persists across visits, such as preferred cut or style. Never shown to the Client in the product.
+_Avoid_: Profile, comment
+
+**Cancellation Cutoff**:
+How long before an Appointment a Client can still cancel or reschedule it themselves. Each Shop sets its own.

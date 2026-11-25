@@ -1,0 +1,3 @@
+# One shared platform; every Client record belongs to exactly one Shop
+
+All Shops run on a single multi-tenant platform, and each Shop is identified by its own domain. Clients never see the platform itself: there is no shared login, directory or branding across Sites. Every Client record belongs to exactly one Shop. If the same person books at two Shops, they have two unrelated records that are never linked, merged or visible across Shops. This enforces ADR-0001 technically rather than as a policy, and it keeps each Shop as the sole GDPR controller of its Clients, with us as processor. Matching Clients across Shops (for example to share no-show history) would be a tempting "improvement" later; it is ruled out.
