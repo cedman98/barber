@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: barber
+      POSTGRES_PASSWORD: barber
+      POSTGRES_DB: barber
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U barber -d barber"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      target: dev
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    # Dev defaults. Override any of them in .env or the shell (compose reads .env itself).
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      PYTHONDONTWRITEBYTECODE: "1"
+      SECRET_KEY: ${SECRET_KEY:-dev-only-insecure-secret-key}
+      DEBUG: ${DEBUG:-True}
+      DATABASE_URL: ${DATABASE_URL:-postgres://barber:barber@db:5432/barber}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,.localhost}
+      PLATFORM_DOMAIN: ${PLATFORM_DOMAIN:-admin.localhost}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

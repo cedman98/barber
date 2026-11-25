@@ -18,6 +18,10 @@ _Avoid_: Customer, user, guest
 A staff member at a Shop who performs services on Clients.
 _Avoid_: Staff, employee, stylist, user
 
+**Operator**:
+A member of the Barber team who runs the platform and edits Shop content in the internal admin. Never a Barber or a Client.
+_Avoid_: Admin, staff, user
+
 ### Product
 
 **Plan**:
