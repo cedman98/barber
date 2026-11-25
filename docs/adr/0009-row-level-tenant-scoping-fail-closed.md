@@ -24,5 +24,6 @@ Most of our code is AI-written and only human-reviewed. Failing closed means tha
 
 ## Consequences
 
-- Shop-owned models that point at each other (for example a future Appointment pointing at a Client and a Service) must be checked so that both sides belong to the same Shop. The base class does not enforce this yet, because the skeleton has no such links. The first model that adds one must add the check, with tests.
+- Shop-owned models that point at each other (for example a future Appointment pointing at a Client and a Service) must be checked so that both sides belong to the same Shop. This matters because Django follows such links with its unscoped base manager, and that manager has to stay unscoped so that cascades from Shop work. The base class does not enforce the check yet, because the skeleton has no such links. A tripwire test fails as soon as the first such link appears. Whoever adds it must add the same-Shop check, with tests.
+- `loaddata` writes rows without going through `save()`, so it skips the Shop checks. Only Operators use it, and only with fixtures they trust.
 - Deleting a Shop removes its data through cascades from `Shop`. This is how ADR-0008's 30-day deletion will work.

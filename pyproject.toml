@@ -9,6 +9,7 @@ dependencies = [
     "django-environ",
     "whitenoise",
     "gunicorn",
+    "django-modeltranslation>=0.20.6",
 ]
 
 [dependency-groups]

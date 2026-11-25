@@ -11,7 +11,10 @@ env = environ.Env()
 
 # SECRET_KEY is set per environment: dev/test have throwaway defaults, prod requires one.
 DEBUG = env.bool("DEBUG", default=False)
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
+# Every host is allowed here because ShopMiddleware is the host check: Shop domains can't be
+# listed ahead of time, and unknown hosts get a 404 from the middleware (ADR-0009).
+ALLOWED_HOSTS = ["*"]
+USE_X_FORWARDED_HOST = False  # never trust X-Forwarded-Host for Shop resolution
 DATABASES = {"default": env.db("DATABASE_URL")}
 
 # The platform's own domain, which serves only the internal admin (ADR-0009).
@@ -19,6 +22,7 @@ DATABASES = {"default": env.db("DATABASE_URL")}
 PLATFORM_DOMAIN = env("PLATFORM_DOMAIN", default="admin.localhost")
 
 INSTALLED_APPS = [
+    "modeltranslation",  # must come before django.contrib.admin
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -26,11 +30,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "barber.accounts",
+    "barber.tenancy",
+    "barber.shops",
 ]
 
 MIDDLEWARE = [
+    "barber.tenancy.middleware.ShopMiddleware",  # must be first (ADR-0009)
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    # prod.py inserts WhiteNoise here; in dev, runserver serves static files itself.
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -40,7 +47,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "config.urls"
+ROOT_URLCONF = "config.urls_platform"
+SHOP_URLCONF = "config.urls_shop"
+PLATFORM_URLCONF = "config.urls_platform"
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
@@ -73,6 +82,8 @@ USE_TZ = True
 USE_I18N = True
 LANGUAGE_CODE = "de"
 LANGUAGES = [("de", _("Deutsch")), ("en", _("English"))]
+MODELTRANSLATION_DEFAULT_LANGUAGE = "de"
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("de",)
 LOCALE_PATHS = [BASE_DIR / "locale"]
 
 STATIC_URL = "static/"

@@ -12,7 +12,8 @@ You need Docker (with Compose), git and make.
 docker compose up
 ```
 
-Then open http://localhost:8000/admin/.
+Then open http://admin.localhost:8000/admin/ (the platform domain; browsers resolve
+`*.localhost` to your machine). Any other host is a 404 until M4 seeds Shops.
 
 If port 8000 is already taken on your machine, run `WEB_PORT=8001 docker compose up`
 (or set `WEB_PORT` in `.env`) and use that port instead.
@@ -36,7 +37,7 @@ Other targets: `up`, `down`, `build`, `migrate`, `shell`, `manage cmd="..."`.
 
 - Settings: `config/settings/` (`base`, `dev`, `prod`, `test`).
 - Environment variables are documented in `.env.example`. Dev defaults live in `docker-compose.yml`; copy `.env.example` to `.env` (or export a variable in your shell) to override them.
-- Prod requires `SECRET_KEY`, `DATABASE_URL` and `ALLOWED_HOSTS`.
+- Prod requires `SECRET_KEY` and `DATABASE_URL`.
 
 ## Shops on local domains
 

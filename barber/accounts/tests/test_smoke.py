@@ -20,7 +20,7 @@ def test_database_is_postgresql():
 
 @pytest.mark.django_db
 def test_admin_login_page_renders(client):
-    response = client.get("/admin/login/")
+    response = client.get("/admin/login/", HTTP_HOST=settings.PLATFORM_DOMAIN)
     assert response.status_code == 200
 
 

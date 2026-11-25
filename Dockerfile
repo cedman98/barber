@@ -31,7 +31,7 @@ COPY barber ./barber
 COPY templates ./templates
 COPY static ./static
 COPY locale ./locale
-RUN SECRET_KEY=build-only DATABASE_URL=sqlite:///tmp.db ALLOWED_HOSTS=localhost \
+RUN SECRET_KEY=build-only DATABASE_URL=sqlite:///tmp.db \
     python manage.py collectstatic --noinput
 RUN useradd --system --no-create-home app && chown -R app /app
 USER app

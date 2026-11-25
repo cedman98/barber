@@ -29,7 +29,6 @@ services:
       SECRET_KEY: ${SECRET_KEY:-dev-only-insecure-secret-key}
       DEBUG: ${DEBUG:-True}
       DATABASE_URL: ${DATABASE_URL:-postgres://barber:barber@db:5432/barber}
-      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,.localhost}
       PLATFORM_DOMAIN: ${PLATFORM_DOMAIN:-admin.localhost}
     depends_on:
       db:
