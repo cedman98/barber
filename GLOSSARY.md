@@ -58,6 +58,15 @@ _Avoid_: Leave, time off
 Something a Shop offers, such as a skin fade or beard trim, with a default price and duration.
 _Avoid_: Treatment, product, offering
 
+**Staff-entry-only**:
+A Service that can only be booked by Staff Entry. It appears on the Site but has no Slots.
+
+**Display Order**:
+The order in which a Shop lists its Barbers. It also settles ties when an Appointment with any Barber is assigned.
+
+**Leaving Date**:
+The date from which a Barber no longer works at a Shop. From that date on, they have no Rota and no Slots.
+
 ### Visits
 
 **Walk-in**:
@@ -78,6 +87,12 @@ A Walk-in that a Barber chooses to serve in a gap before an upcoming Appointment
 A free-text message a Client attaches to an Appointment for the Barber to read beforehand.
 _Avoid_: Comment, message
 
+**Booked**:
+The state of an Appointment that has been made and has no outcome yet.
+
+**Staff Entry**:
+An Appointment that a Barber creates or moves at the Shop rather than a Client online. It may break the online rules, with a warning for each rule broken, but never double-books a Barber.
+
 **Completed** / **Cancelled** / **No-show**:
 The final outcome of every Appointment: served, called off by the Client or Shop, or missed without cancelling.
 
@@ -97,3 +112,9 @@ The shortest time between now and the start of an Appointment a Client makes onl
 **Slot**:
 A start time offered to a Client for an Appointment with a given Service, either with a chosen Barber or with any Barber.
 _Avoid_: Time slot, opening, availability (for a single time)
+
+**Start-time Grid**:
+The minutes past the hour on which Slots may start, such as every 15 minutes. Each Shop sets its own.
+
+**Buffer**:
+Minutes kept free between a Barber's Appointments when Clients book online. A Staff Entry may use them. Each Shop sets its own.

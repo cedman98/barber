@@ -180,22 +180,7 @@ def test_shop_owned_models_default_manager_is_the_scoped_one(model):
         model._default_manager.all().count()
 
 
-# --- Tripwire: links between Shop-owned models (ADR-0009, Consequences) -------------------------
-
-
-def test_no_shop_owned_model_links_to_another_shop_owned_model_yet():
-    """Django follows such links with its unscoped base manager: with appointment.service_id set
-    to Shop B's Service, ``appointment.service`` would return B's row. The first model that adds
-    such a link must also add a same-Shop check with its own tests, then update this test."""
-    links = [
-        f"{model._meta.label}.{field.name} -> {field.related_model._meta.label}"
-        for model in apps.get_models()
-        if issubclass(model, ShopOwnedModel)
-        for field in model._meta.get_fields()
-        if field.is_relation
-        and field.concrete
-        and isinstance(field.related_model, type)
-        and issubclass(field.related_model, ShopOwnedModel)
-    ]
-
-    assert links == []
+# --- Links between Shop-owned models (ADR-0009, Consequences) -----------------------------------
+# Django follows such links with its unscoped base manager, so ShopOwnedModel.save and bulk_create
+# check that a link points at a row of the same Shop. The guard that every such link is listed and
+# covered by that check lives in test_same_shop_links.py.

@@ -1,3 +1,5 @@
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
@@ -20,13 +22,49 @@ class Shop(models.Model):
         default="placeholder",
         help_text=_("Which Site template folder renders this Shop."),
     )
+    # Booking settings (docs/specs/availability.md, section 2).
+    time_zone = models.CharField(_("time zone"), max_length=64, default="Europe/Berlin")
+    slot_grid_minutes = models.PositiveSmallIntegerField(
+        _("start-time grid (minutes)"),
+        default=15,
+        validators=[MinValueValidator(1)],
+        help_text=_("Online start times fall on multiples of this. It must divide 60."),
+    )
+    buffer_minutes = models.PositiveSmallIntegerField(
+        _("buffer (minutes)"),
+        default=0,
+        help_text=_("Minutes kept free between a Barber's Appointments when Clients book online."),
+    )
+    minimum_notice_minutes = models.PositiveIntegerField(_("minimum notice (minutes)"), default=60)
+    booking_horizon_days = models.PositiveSmallIntegerField(_("booking horizon (days)"), default=42)
+    cancellation_cutoff_hours = models.PositiveSmallIntegerField(
+        _("cancellation cutoff (hours)"), default=24
+    )
 
     class Meta:
         verbose_name = _("Shop")
         verbose_name_plural = _("Shops")
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(slot_grid_minutes__in=[m for m in range(1, 61) if 60 % m == 0]),
+                name="shops_shop_slot_grid_divides_60",
+                violation_error_message=_("The start-time grid must divide 60 minutes evenly."),
+            )
+        ]
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        super().clean()
+        if self.slot_grid_minutes and 60 % self.slot_grid_minutes != 0:
+            raise ValidationError(
+                {"slot_grid_minutes": _("The start-time grid must divide 60 minutes evenly.")}
+            )
+        try:
+            ZoneInfo(self.time_zone)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValidationError({"time_zone": _("This is not a known time zone.")}) from None
 
 
 class ShopDomain(models.Model):
@@ -125,6 +163,11 @@ class Service(ShopOwnedModel):
     default_duration_minutes = models.PositiveSmallIntegerField(
         _("default duration (minutes)"), validators=[MinValueValidator(1)]
     )
+    staff_entry_only = models.BooleanField(
+        _("staff entry only"),
+        default=False,
+        help_text=_("Clients cannot book this Service online. It still appears on the Site."),
+    )
 
     class Meta(ShopOwnedModel.Meta):
         verbose_name = _("Service")
@@ -141,3 +184,75 @@ class Service(ShopOwnedModel):
 
     def __str__(self):
         return self.name
+
+
+class Barber(ShopOwnedModel):
+    name = models.CharField(_("name"), max_length=200)
+    display_order = models.PositiveSmallIntegerField(
+        _("display order"),
+        default=0,
+        help_text=_("Barbers are listed lowest first. It also settles ties when assigning."),
+    )
+    leaving_date = models.DateField(
+        _("leaving date"),
+        null=True,
+        blank=True,
+        help_text=_("From this date on, the Barber has no Rota and no Slots."),
+    )
+
+    class Meta(ShopOwnedModel.Meta):
+        verbose_name = _("Barber")
+        verbose_name_plural = _("Barbers")
+        ordering = ["display_order", "pk"]
+
+    def __str__(self):
+        return self.name
+
+
+class BarberServiceOverride(ShopOwnedModel):
+    """A Barber's own terms for one Service. An empty price or duration means "use the default"."""
+
+    barber = models.ForeignKey(
+        Barber,
+        on_delete=models.CASCADE,
+        related_name="service_overrides",
+        verbose_name=_("Barber"),
+    )
+    service = models.ForeignKey(
+        Service,
+        on_delete=models.CASCADE,
+        related_name="barber_overrides",
+        verbose_name=_("Service"),
+    )
+    offered = models.BooleanField(_("offered"), default=True)
+    price = models.DecimalField(
+        _("price (EUR)"),
+        max_digits=8,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(0)],
+    )
+    duration_minutes = models.PositiveSmallIntegerField(
+        _("duration (minutes)"), null=True, blank=True, validators=[MinValueValidator(1)]
+    )
+
+    class Meta(ShopOwnedModel.Meta):
+        verbose_name = _("Barber's Service terms")
+        verbose_name_plural = _("Barbers' Service terms")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["barber", "service"], name="shops_override_one_per_barber_and_service"
+            ),
+            models.CheckConstraint(
+                condition=Q(price__isnull=True) | Q(price__gte=0),
+                name="shops_override_price_not_negative",
+            ),
+            models.CheckConstraint(
+                condition=Q(duration_minutes__isnull=True) | Q(duration_minutes__gte=1),
+                name="shops_override_duration_positive",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.barber} / {self.service}"
