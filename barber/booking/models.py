@@ -1,3 +1,5 @@
+from zoneinfo import ZoneInfo
+
 from django.contrib.postgres.constraints import ExclusionConstraint
 from django.contrib.postgres.fields import DateTimeRangeField, RangeBoundary, RangeOperators
 from django.core.exceptions import ValidationError
@@ -189,4 +191,6 @@ class Appointment(ShopOwnedModel):
         ]
 
     def __str__(self):
-        return f"{self.barber}: {self.starts_at:%Y-%m-%d %H:%M}"
+        # On the Shop's own wall clock, not UTC.
+        starts_at = self.starts_at.astimezone(ZoneInfo(self.shop.time_zone))
+        return f"{self.barber}: {starts_at:%Y-%m-%d %H:%M}"

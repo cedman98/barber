@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 19:01+0100\n"
+"POT-Creation-Date: 2026-12-03 22:47+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -13,6 +13,31 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-brace-format
+msgid ""
+"{count} Appointment no longer fits the Rota, Opening Hours, Closures or "
+"Absences. <a href=\"{url}\">Please check it.</a>"
+msgid_plural ""
+"{count} Appointments no longer fit the Rota, Opening Hours, Closures or "
+"Absences. <a href=\"{url}\">Please check them.</a>"
+msgstr[0] ""
+"{count} Termin passt nicht mehr zu Dienstplan, Öffnungszeiten, "
+"Schließungen oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie ihn.</a>"
+msgstr[1] ""
+"{count} Termine passen nicht mehr zu Dienstplan, Öffnungszeiten, "
+"Schließungen oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie sie.</a>"
+
+msgid "This Rota interval overlaps another one on the same weekday."
+msgstr ""
+"Dieser Dienstplan-Zeitraum überschneidet sich mit einem anderen am selben "
+"Wochentag."
+
+msgid "starts at"
+msgstr "Beginnt"
+
+msgid "ends at"
+msgstr "Endet"
 
 msgid "Not on the start-time grid"
 msgstr "Nicht im Startzeit-Raster"
@@ -83,17 +108,6 @@ msgstr ""
 "Ein Dienstplan-Zeitraum muss innerhalb der Öffnungszeiten seines Wochentags "
 "liegen."
 
-msgid "This Rota interval overlaps another one on the same weekday."
-msgstr ""
-"Dieser Dienstplan-Zeitraum überschneidet sich mit einem anderen am selben "
-"Wochentag."
-
-msgid "starts at"
-msgstr "Beginnt"
-
-msgid "ends at"
-msgstr "Endet"
-
 msgid "Closure"
 msgstr "Schließung"
 
@@ -153,6 +167,9 @@ msgstr "Dieselbe Domain ist mehrfach aufgeführt."
 
 msgid "A Shop can have only one primary domain."
 msgstr "Ein Shop kann nur eine Hauptdomain haben."
+
+msgid "Booking settings"
+msgstr "Buchungseinstellungen"
 
 msgid "name"
 msgstr "Name"
