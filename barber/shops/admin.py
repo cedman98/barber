@@ -1,13 +1,15 @@
 from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
+from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
+from barber.booking.admin import AffectedAppointmentsWarningMixin
 from barber.tenancy.admin import ShopScopedAdmin
 from barber.tenancy.middleware import normalise_domain
 
-from .models import OpeningHours, Service, Shop, ShopDomain
+from .models import Barber, BarberServiceOverride, OpeningHours, Service, Shop, ShopDomain
 
 
 class ShopDomainFormSet(forms.BaseInlineFormSet):
@@ -57,9 +59,22 @@ class ShopDomainInline(admin.TabularInline):
 @admin.register(Shop)
 class ShopAdmin(admin.ModelAdmin):
     list_display = ("name", "slug", "design")
-    # The booking settings are not in this form yet: nothing edits them until the booking
-    # screens exist, and the new fields would be required in every existing POST.
-    fields = ("name", "slug", "design")
+    fieldsets = (
+        (None, {"fields": ("name", "slug", "design")}),
+        (
+            _("Booking settings"),
+            {
+                "fields": (
+                    "time_zone",
+                    "slot_grid_minutes",
+                    "buffer_minutes",
+                    "minimum_notice_minutes",
+                    "booking_horizon_days",
+                    "cancellation_cutoff_hours",
+                )
+            },
+        ),
+    )
     search_fields = ("name", "slug")
     inlines = [ShopDomainInline]
 
@@ -76,3 +91,28 @@ class ServiceAdmin(ShopScopedAdmin, TranslationAdmin):
 @admin.register(OpeningHours)
 class OpeningHoursAdmin(ShopScopedAdmin):
     list_display = ("weekday", "opens", "closes")
+
+
+class BarberServiceOverrideFormSet(forms.BaseInlineFormSet):
+    @cached_property
+    def empty_form(self):
+        # Built while the request's Shop is current (it reads the scoped manager), then kept.
+        return super().empty_form
+
+
+class BarberServiceOverrideInline(admin.TabularInline):
+    model = BarberServiceOverride
+    formset = BarberServiceOverrideFormSet
+    fields = ("service", "offered", "price", "duration_minutes")
+    extra = 0
+
+
+@admin.register(Barber)
+class BarberAdmin(AffectedAppointmentsWarningMixin, ShopScopedAdmin):
+    list_display = ("name", "display_order", "leaving_date")
+    fields = ("name", "display_order", "leaving_date")
+    inlines = [BarberServiceOverrideInline]
+
+    def has_delete_permission(self, request, obj=None):
+        # A Barber is retired with a leaving date, never deleted.
+        return False

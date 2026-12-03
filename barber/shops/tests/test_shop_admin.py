@@ -37,8 +37,28 @@ def domain_formset(existing=(), new=()):
     return data
 
 
+BOOKING_SETTINGS = {
+    "time_zone": "Europe/Berlin",
+    "slot_grid_minutes": "15",
+    "buffer_minutes": "0",
+    "minimum_notice_minutes": "60",
+    "booking_horizon_days": "42",
+    "cancellation_cutoff_hours": "24",
+}  # the Shop defaults; the Shop form has these fields, and they are required
+
+
 def shop_form(shop, **overrides):
-    return {"name": shop.name, "slug": shop.slug, "design": shop.design} | overrides
+    return {
+        "name": shop.name,
+        "slug": shop.slug,
+        "design": shop.design,
+        "time_zone": shop.time_zone,
+        "slot_grid_minutes": shop.slot_grid_minutes,
+        "buffer_minutes": shop.buffer_minutes,
+        "minimum_notice_minutes": shop.minimum_notice_minutes,
+        "booking_horizon_days": shop.booking_horizon_days,
+        "cancellation_cutoff_hours": shop.cancellation_cutoff_hours,
+    } | overrides
 
 
 # --- Spec 16: translations in the admin ----------------------------------------------------------
@@ -129,8 +149,10 @@ def test_existing_shop_domain_can_be_edited_inline_and_is_saved_normalised(admin
 
 def test_shop_can_be_created_with_its_first_domain_inline(admin_session):
     """Spec 17."""
-    data = {"name": "Neuer Laden", "slug": "neuer-laden", "design": "placeholder"} | domain_formset(
-        new=[("Neuer-Laden.localhost", True)]
+    data = (
+        {"name": "Neuer Laden", "slug": "neuer-laden", "design": "placeholder"}
+        | BOOKING_SETTINGS
+        | domain_formset(new=[("Neuer-Laden.localhost", True)])
     )
 
     response = admin_session.post(reverse("admin:shops_shop_add"), data)

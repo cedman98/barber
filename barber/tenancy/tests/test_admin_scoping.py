@@ -20,9 +20,13 @@ from django.contrib.messages import get_messages
 from django.test import Client
 from django.urls import reverse
 
-from barber.shops.models import OpeningHours, Service
+from barber.booking.models import Absence, Appointment, Closure, RotaPattern
+from barber.booking.tests.admin_support import barber_form, period_form, rota_pattern_form
+from barber.booking.tests.factories import make_absence, make_appointment, make_barber, make_rota
+from barber.booking.tests.helpers import local
+from barber.shops.models import Barber, OpeningHours, Service
 from barber.shops.tests.factories import OpeningHoursFactory, ServiceFactory
-from barber.tenancy.context import get_current_shop
+from barber.tenancy.context import get_current_shop, shop_context
 from barber.tenancy.models import ShopOwnedModel
 
 pytestmark = pytest.mark.django_db
@@ -39,8 +43,13 @@ class Kind:
     make_ordinary: Callable  # (shop, index) -> an unremarkable row of that Shop
     make_marked: Callable  # (shop) -> a row whose values are recognisable in a response body
     markers: Callable  # (obj) -> strings that must never appear in another Shop's pages
-    add_payload: Callable  # () -> valid add-form POST data
+    add_payload: Callable  # (shop) -> valid add-form POST data for a new row of that Shop
     hacked_payload: Callable  # (obj) -> valid change-form POST data that alters the row
+    # What the Operator may do with this model. Tests that need a permission the admin withholds
+    # are skipped here; the withholding itself is tested in barber/booking/tests/test_admin.py.
+    can_add: bool = True
+    can_change: bool = True
+    can_delete: bool = True
 
     def url(self, action, *args):
         meta = self.model._meta
@@ -48,6 +57,9 @@ class Kind:
 
     def snapshot(self, obj):
         return dict(self.model.unscoped.filter(pk=obj.pk).values().get())
+
+    def allows_page(self, page):
+        return {"add": self.can_add, "delete": self.can_delete}.get(page, True)
 
 
 SERVICE = Kind(
@@ -63,7 +75,7 @@ SERVICE = Kind(
         default_duration_minutes=47,
     ),
     markers=lambda o: [o.name_de, o.name_en, o.description_de, o.description_en],
-    add_payload=lambda: {
+    add_payload=lambda shop: {
         "name_de": "Bartpflege",
         "name_en": "Beard trim",
         "description_de": "",
@@ -88,14 +100,128 @@ OPENING_HOURS = Kind(
         shop=shop, weekday=3, opens=datetime.time(7, 13), closes=datetime.time(21, 47)
     ),
     markers=lambda o: ["7:13", ":47"],
-    add_payload=lambda: {"weekday": "5", "opens": "10:00:00", "closes": "19:00:00"},
+    add_payload=lambda shop: {"weekday": "5", "opens": "10:00:00", "closes": "19:00:00"},
     hacked_payload=lambda o: {"weekday": "3", "opens": "08:00:00", "closes": "20:00:00"},
 )
 
 
-@pytest.fixture(params=[SERVICE, OPENING_HOURS], ids=["service", "opening_hours"])
+# --- The booking models: Barbers, Rota, Closures, Absences and Appointments ----------------------
+
+MARKED_YEAR = "2031"  # only Shop B's marked rows are dated in 2031
+
+
+def a_new_barber(shop):
+    return make_barber(shop, f"Hinzu {Barber.unscoped.count()}", 5)
+
+
+def day(year, month, number):
+    return datetime.date(year, month, number)
+
+
+BARBER = Kind(
+    model=Barber,
+    make_ordinary=lambda shop, i: make_barber(shop, f"Barber {i}", i),
+    make_marked=lambda shop: make_barber(shop, "Fadenbart Zoltan Spezial", 7),
+    markers=lambda o: [o.name],
+    add_payload=lambda shop: barber_form(name="Neuer Barber", display_order=3),
+    hacked_payload=lambda o: barber_form(name="Gehackt", display_order=9),
+    can_delete=False,  # Barbers are never deleted; the leaving date retires them
+)
+
+ROTA_PATTERN = Kind(
+    model=RotaPattern,
+    make_ordinary=lambda shop, i: make_rota(
+        make_barber(shop, f"Rota-Barber {i}", i), {}, starts_on=day(2027, 6, 7)
+    ),
+    make_marked=lambda shop: make_rota(
+        make_barber(shop, "Fadenbart Rota-Meister", 7), {}, starts_on=day(2031, 7, 19)
+    ),
+    markers=lambda o: [o.barber.name],
+    add_payload=lambda shop: rota_pattern_form(a_new_barber(shop), "2027-06-07"),
+    hacked_payload=lambda o: rota_pattern_form(o.barber, "2027-09-06"),
+)
+
+
+def make_closure_in(shop, first_day, last_day, start="09:00", end="12:00"):
+    with shop_context(shop):
+        return Closure.objects.create(
+            starts_at=local(first_day, start), ends_at=local(last_day, end)
+        )
+
+
+CLOSURE = Kind(
+    model=Closure,
+    make_ordinary=lambda shop, i: make_closure_in(shop, day(2027, 5, 3 + i), day(2027, 5, 3 + i)),
+    make_marked=lambda shop: make_closure_in(
+        shop, day(2031, 7, 19), day(2031, 7, 19), start="07:13", end="21:47"
+    ),
+    markers=lambda o: [MARKED_YEAR],
+    add_payload=lambda shop: period_form("2027-08-02", "2027-08-02", "09:00:00", "12:00:00"),
+    hacked_payload=lambda o: period_form("2027-09-06", "2027-09-06", "08:00:00", "20:00:00"),
+)
+
+
+def make_absence_in(shop, label, order, first_day, last_day, start="09:00", end="12:00"):
+    barber = make_barber(shop, f"{label} {order}", order)
+    return make_absence(barber, local(first_day, start), local(last_day, end))
+
+
+ABSENCE = Kind(
+    model=Absence,
+    make_ordinary=lambda shop, i: make_absence_in(
+        shop, "Abwesend", i, day(2027, 5, 3 + i), day(2027, 5, 3 + i)
+    ),
+    make_marked=lambda shop: make_absence_in(
+        shop, "Fadenbart Abwesend", 7, day(2031, 7, 19), day(2031, 7, 19), "07:13", "21:47"
+    ),
+    markers=lambda o: [o.barber.name, MARKED_YEAR],
+    add_payload=lambda shop: (
+        {"barber": a_new_barber(shop).pk}
+        | period_form("2027-08-02", "2027-08-02", "09:00:00", "12:00:00")
+    ),
+    hacked_payload=lambda o: (
+        {"barber": o.barber_id} | period_form("2027-09-06", "2027-09-06", "08:00:00", "20:00:00")
+    ),
+)
+
+
+def make_appointment_in(shop, order, barber_name, service_name):
+    barber = make_barber(shop, f"{barber_name} {order}", order)
+    service = ServiceFactory(
+        shop=shop, name_de=f"{service_name} {order}", name_en=f"{service_name} {order}"
+    )
+    return make_appointment(barber, service, local(day(2027, 5, 3 + order), "10:00"))
+
+
+APPOINTMENT = Kind(
+    model=Appointment,
+    make_ordinary=lambda shop, i: make_appointment_in(shop, i, "Barber", "Schnitt"),
+    make_marked=lambda shop: make_appointment_in(
+        shop, 7, "Fadenbart Terminmeister", "Fadenlicht Termin"
+    ),
+    markers=lambda o: [o.barber.name, o.service.name_de],
+    add_payload=lambda shop: {},
+    hacked_payload=lambda o: {"status": "cancelled", "note": "Gehackt"},
+    # Appointments are read-only in the admin; they are made and changed in the booking screens.
+    can_add=False,
+    can_change=False,
+    can_delete=False,
+)
+
+
+@pytest.fixture(
+    params=[SERVICE, OPENING_HOURS, BARBER, ROTA_PATTERN, CLOSURE, ABSENCE, APPOINTMENT],
+    ids=["service", "opening_hours", "barber", "rota_pattern", "closure", "absence", "appointment"],
+)
 def kind(request):
     return request.param
+
+
+def require(kind, *permissions):
+    """Skip a test that needs an add, change or delete the model's admin does not offer."""
+    for permission in permissions:
+        if not getattr(kind, f"can_{permission}"):
+            pytest.skip(f"The {kind.model.__name__} admin offers no {permission}.")
 
 
 @pytest.fixture
@@ -126,6 +252,11 @@ ADMIN_PAGES = [
     "/admin/shops/service/",
     "/admin/shops/openinghours/",
     "/admin/shops/shop/",
+    "/admin/shops/barber/",
+    "/admin/booking/rotapattern/",
+    "/admin/booking/closure/",
+    "/admin/booking/absence/",
+    "/admin/booking/appointment/",
 ]
 
 
@@ -274,6 +405,8 @@ def test_every_shop_owned_page_names_the_selected_shop_with_a_link_to_change_it(
     admin_session, kind, shop_a, shop_b, page
 ):
     """Spec 4."""
+    if not kind.allows_page(page):
+        pytest.skip(f"The {kind.model.__name__} admin refuses the {page} page.")
     obj = kind.make_ordinary(shop_a, 0)
     admin_session.select(shop_a)
 
@@ -355,6 +488,7 @@ def test_posting_a_valid_change_to_another_shops_object_leaves_it_unchanged(
 
 def test_changing_the_selected_shops_own_object_works(admin_session, kind, shop_a):
     """Spec 6 (control): the payloads used above are valid, so the refusal is about the Shop."""
+    require(kind, "change")
     obj = kind.make_ordinary(shop_a, 3)
     before = kind.snapshot(obj)
     admin_session.select(shop_a)
@@ -371,13 +505,13 @@ def test_changing_the_selected_shops_own_object_works(admin_session, kind, shop_
 def test_opening_the_delete_page_of_another_shops_object_shows_none_of_its_data(
     admin_session, kind, shops_with_data, shop_a
 ):
-    """Spec 7."""
+    """Spec 7: a model whose admin refuses deletion answers 403 instead, which is as safe."""
     _, b_rows = shops_with_data
     admin_session.select(shop_a)
 
     response = admin_session.get(kind.url("delete", b_rows[0].pk))
 
-    assert response.status_code in (302, 404)
+    assert response.status_code in (302, 404) + (() if kind.can_delete else (403,))
     assert_no_markers(response.content, kind, b_rows[0])
     assert kind.model.unscoped.filter(pk=b_rows[0].pk).exists()
 
@@ -397,6 +531,7 @@ def test_confirming_the_deletion_of_another_shops_object_keeps_it(
 
 def test_deleting_the_selected_shops_own_object_works(admin_session, kind, shop_a):
     """Spec 7 (control)."""
+    require(kind, "delete")
     obj = kind.make_ordinary(shop_a, 0)
     admin_session.select(shop_a)
 
@@ -443,6 +578,7 @@ def test_bulk_delete_confirmation_page_never_shows_other_shops_data(
     admin_session, kind, shops_with_data, shop_a
 ):
     """Spec 9: the confirmation step."""
+    require(kind, "delete")
     a_rows, b_rows = shops_with_data
     admin_session.select(shop_a)
 
@@ -458,6 +594,7 @@ def test_bulk_delete_with_a_mix_of_shops_deletes_only_the_selected_shops_rows(
     admin_session, kind, shops_with_data, shop_a
 ):
     """Spec 9: the final POST."""
+    require(kind, "delete")
     a_rows, b_rows = shops_with_data
     b_before = [kind.snapshot(o) for o in b_rows]
     admin_session.select(shop_a)
@@ -489,6 +626,7 @@ def test_bulk_delete_of_only_another_shops_rows_deletes_nothing(
 
 def test_add_form_has_no_shop_field(admin_session, kind, shop_a):
     """Spec 10."""
+    require(kind, "add")
     admin_session.select(shop_a)
 
     response = admin_session.get(kind.url("add"))
@@ -500,10 +638,12 @@ def test_object_added_in_the_admin_belongs_to_the_selected_shop(
     admin_session, kind, shop_a, shop_b
 ):
     """Spec 10."""
-    existing = set(kind.model.unscoped.values_list("pk", flat=True))
+    require(kind, "add")
     admin_session.select(shop_a)
+    payload = kind.add_payload(shop_a)  # may create what the new row links to, so before the count
+    existing = set(kind.model.unscoped.values_list("pk", flat=True))
 
-    response = admin_session.post(kind.url("add"), kind.add_payload())
+    response = admin_session.post(kind.url("add"), payload)
 
     assert response.status_code == 302
     created = kind.model.unscoped.exclude(pk__in=existing)
@@ -514,10 +654,12 @@ def test_adding_with_another_shops_id_smuggled_in_never_creates_it_in_that_shop(
     admin_session, kind, shop_a, shop_b
 ):
     """Spec 10: created in A, or rejected, but never in B."""
-    existing = set(kind.model.unscoped.values_list("pk", flat=True))
+    require(kind, "add")
     admin_session.select(shop_a)
+    payload = kind.add_payload(shop_a)
+    existing = set(kind.model.unscoped.values_list("pk", flat=True))
 
-    admin_session.post(kind.url("add"), kind.add_payload() | {"shop": shop_b.pk})
+    admin_session.post(kind.url("add"), payload | {"shop": shop_b.pk})
 
     created = kind.model.unscoped.exclude(pk__in=existing)
     assert {o.shop_id for o in created} <= {shop_a.pk}
@@ -778,7 +920,7 @@ def test_no_current_shop_is_left_behind_after_admin_requests(
     assert get_current_shop() is None
     admin_session.get(kind.url("change", b_rows[0].pk))  # not found
     assert get_current_shop() is None
-    admin_session.post(kind.url("add"), kind.add_payload())
+    admin_session.post(kind.url("add"), kind.add_payload(shop_a))
     assert get_current_shop() is None
     admin_session.post(kind.url("delete", b_rows[0].pk), {"post": "yes"})
     assert get_current_shop() is None
@@ -808,6 +950,17 @@ def test_service_and_opening_hours_are_registered_with_a_scoped_admin():
 
     assert isinstance(registered[Service], ShopScopedAdmin)
     assert isinstance(registered[OpeningHours], ShopScopedAdmin)
+
+
+@pytest.mark.parametrize(
+    "model", [Barber, RotaPattern, Closure, Absence, Appointment], ids=lambda m: m.__name__
+)
+def test_booking_models_are_registered_with_a_scoped_admin(model):
+    """Spec 19: Barbers, Rota patterns, Closures, Absences and Appointments each have an admin."""
+    from barber.tenancy.admin import ShopScopedAdmin
+
+    assert model in admin.site._registry
+    assert isinstance(admin.site._registry[model], ShopScopedAdmin)
 
 
 # --- Spec 20: translatable copy ------------------------------------------------------------------

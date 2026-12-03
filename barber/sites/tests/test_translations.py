@@ -10,24 +10,34 @@ MO = PO.with_suffix(".mo")
 
 
 def parse_entries(text):
-    """Yield (flags, msgid, msgstr) per entry; a tiny parser for our single-form messages."""
+    """Yield (flags, msgid, msgstr) per entry; a tiny parser for our messages.
+
+    For a plural entry, msgstr is the shortest of its forms, so one empty form counts as
+    untranslated.
+    """
     for block in text.split("\n\n"):
         flags, current, fields = [], None, {}
         for line in block.splitlines():
             if line.startswith("#,"):
                 flags += [f.strip() for f in line[2:].split(",")]
+            elif line.startswith("msgid_plural "):
+                current = "msgid_plural"
+                fields[current] = ast.literal_eval(line[13:])
             elif line.startswith("msgid "):
                 current = "msgid"
                 fields[current] = ast.literal_eval(line[6:])
+            elif line.startswith("msgstr["):
+                current = line[: line.index("]") + 1]
+                fields[current] = ast.literal_eval(line[len(current) + 1 :])
             elif line.startswith("msgstr "):
                 current = "msgstr"
                 fields[current] = ast.literal_eval(line[7:])
             elif line.startswith('"') and current:
                 fields[current] += ast.literal_eval(line)
-            elif line.startswith("msgid_plural") or line.startswith("msgstr["):
-                current = None
         if "msgid" in fields:
-            yield flags, fields["msgid"], fields.get("msgstr", "")
+            forms = [v for k, v in fields.items() if k.startswith("msgstr[")]
+            msgstr = min(forms, key=lambda s: len(s.strip())) if forms else fields.get("msgstr", "")
+            yield flags, fields["msgid"], msgstr
 
 
 def test_german_catalogue_is_complete():
