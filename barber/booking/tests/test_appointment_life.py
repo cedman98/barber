@@ -118,11 +118,12 @@ def test_a_staff_entry_only_service_cannot_be_confirmed_online(shop):
 
 
 def test_confirming_a_time_off_the_start_time_grid_raises_slot_taken_with_the_nearest_slots(shop):
-    """10:10 was never a Slot. Ali's day starts at 10:00, so nothing comes before it."""
+    """10:10 was never a Slot. Ali's day starts at 10:00, so 10:00 is the only Slot before it,
+    and the next three Slots after it are 10:15, 10:30 and 10:45."""
     with pytest.raises(av.SlotTaken) as caught:
         av.book_online(shop.skin_fade, at("10:10"), barber=shop.ali, now=NOW)
 
-    assert hhmm(caught.value.nearest_slots) == ["10:15", "10:30", "10:45"]
+    assert hhmm(caught.value.nearest_slots) == ["10:00", "10:15", "10:30", "10:45"]
     assert booking.Appointment.objects.count() == 0
 
 
@@ -496,3 +497,98 @@ def test_an_appointment_after_spring_forward_is_stored_as_08_00_utc(shop):
     before.refresh_from_db()
     assert after.starts_at.astimezone(UTC) == datetime.datetime(2027, 3, 29, 8, 0, tzinfo=UTC)
     assert before.starts_at.astimezone(UTC) == datetime.datetime(2027, 3, 22, 9, 0, tzinfo=UTC)
+
+
+# --- Only a Booked Appointment can be cancelled or rescheduled (decision of 3 Dec 2026) ---------
+
+FINAL_STATUSES = ["COMPLETED", "NO_SHOW", "CANCELLED"]
+BY_STAFF = [False, True]
+BY_STAFF_IDS = ["by_client", "by_staff"]
+
+
+@pytest.mark.parametrize("by_staff", BY_STAFF, ids=BY_STAFF_IDS)
+@pytest.mark.parametrize("status", FINAL_STATUSES)
+def test_an_appointment_that_is_completed_no_show_or_cancelled_cannot_be_cancelled(
+    shop, status, by_staff
+):
+    appointment = make_appointment(shop.ali, shop.skin_fade, at("10:00"), status=status)
+
+    with pytest.raises(av.NotBooked):
+        av.cancel(appointment, by_staff=by_staff, now=NOW)
+
+    assert status_of(appointment) == booking.Appointment.Status[status]
+    assert start_of(appointment) == at("10:00")
+
+
+@pytest.mark.parametrize("by_staff", BY_STAFF, ids=BY_STAFF_IDS)
+@pytest.mark.parametrize("status", FINAL_STATUSES)
+def test_an_appointment_that_is_completed_no_show_or_cancelled_cannot_be_rescheduled(
+    shop, status, by_staff
+):
+    appointment = make_appointment(shop.ali, shop.skin_fade, at("10:00"), status=status)
+
+    with pytest.raises(av.NotBooked):
+        av.reschedule(appointment, at("12:00"), by_staff=by_staff, now=NOW)
+
+    assert status_of(appointment) == booking.Appointment.Status[status]
+    assert (start_of(appointment), appointment.ends_at) == (at("10:00"), at("10:30"))
+
+
+def test_a_booked_appointment_can_still_be_cancelled_and_rescheduled(shop):
+    to_cancel = make_appointment(shop.ali, shop.skin_fade, at("10:00"))
+    to_move = make_appointment(shop.ali, shop.skin_fade, at("11:00"))
+
+    av.cancel(to_cancel, by_staff=False, now=NOW)
+    av.reschedule(to_move, at("12:00"), by_staff=False, now=NOW)
+
+    assert status_of(to_cancel) == booking.Appointment.Status.CANCELLED
+    assert start_of(to_move) == at("12:00")
+
+
+def test_cancelling_the_same_appointment_twice_refuses_the_second_time(shop):
+    appointment = make_appointment(shop.ali, shop.skin_fade, at("10:00"))
+    av.cancel(appointment, by_staff=True, now=NOW)
+
+    with pytest.raises(av.NotBooked):
+        av.cancel(appointment, by_staff=True, now=NOW)
+
+
+def test_a_stale_copy_of_a_cancelled_appointment_can_neither_be_cancelled_nor_moved(shop):
+    """Two screens hold the same Appointment; one cancels it. The other's copy still says Booked."""
+    appointment = make_appointment(shop.ali, shop.skin_fade, at("10:00"))
+    stale = booking.Appointment.objects.get(pk=appointment.pk)
+    av.cancel(appointment, by_staff=True, now=NOW)
+
+    with pytest.raises(av.NotBooked):
+        av.cancel(stale, by_staff=True, now=NOW)
+    with pytest.raises(av.NotBooked):
+        av.reschedule(stale, at("11:00"), by_staff=True, now=NOW)
+
+    stored = booking.Appointment.objects.get(pk=appointment.pk)
+    assert stored.status == booking.Appointment.Status.CANCELLED
+    assert stored.starts_at == at("10:00")
+
+
+# --- Buffer when rescheduling ---------------------------------------------------------------------
+
+
+def test_online_rescheduling_into_the_buffer_of_another_appointment_is_just_taken(shop):
+    """Buffer 5: Ali has 10:00-10:30, so 10:30 is no Slot. Moving the 11:00 there is refused."""
+    shop.configure(buffer_minutes=5)
+    make_appointment(shop.ali, shop.skin_fade, at("10:00"))
+    moving = make_appointment(shop.ali, shop.skin_fade, at("11:00"))
+
+    with pytest.raises(av.SlotTaken):
+        av.reschedule(moving, at("10:30"), by_staff=False, now=NOW)
+
+    assert start_of(moving) == at("11:00")
+
+
+def test_online_rescheduling_to_the_first_time_after_the_buffer_works(shop):
+    shop.configure(buffer_minutes=5)
+    make_appointment(shop.ali, shop.skin_fade, at("10:00"))
+    moving = make_appointment(shop.ali, shop.skin_fade, at("11:00"))
+
+    av.reschedule(moving, at("10:45"), by_staff=False, now=NOW)
+
+    assert start_of(moving) == at("10:45")

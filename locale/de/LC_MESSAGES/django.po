@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 15:13+0100\n"
-"PO-Revision-Date: 2026-11-25 15:13+0100\n"
+"POT-Creation-Date: 2026-12-03 19:01+0100\n"
+"PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
 "Language: de\n"
@@ -13,6 +13,140 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Not on the start-time grid"
+msgstr "Nicht im Startzeit-Raster"
+
+msgid "Inside the minimum notice"
+msgstr "Innerhalb der Mindestvorlaufzeit"
+
+msgid "Beyond the booking horizon"
+msgstr "Jenseits des Buchungszeitraums"
+
+msgid "Outside the Barber's Rota"
+msgstr "Außerhalb des Dienstplans des Barbers"
+
+msgid "Outside the Opening Hours"
+msgstr "Außerhalb der Öffnungszeiten"
+
+msgid "During a Closure"
+msgstr "Während einer Schließung"
+
+msgid "During the Barber's Absence"
+msgstr "Während der Abwesenheit des Barbers"
+
+msgid "Inside the buffer of another Appointment"
+msgstr "Im Puffer eines anderen Termins"
+
+msgid "The Barber does not offer this Service"
+msgstr "Der Barber bietet diese Leistung nicht an"
+
+msgid "The Barber has left"
+msgstr "Der Barber ist ausgeschieden"
+
+msgid "The Barber no longer offers this Service"
+msgstr "Der Barber bietet diese Leistung nicht mehr an"
+
+msgid "Barber"
+msgstr "Barber"
+
+msgid "starts on"
+msgstr "Gilt ab"
+
+msgid "Rota pattern"
+msgstr "Dienstplan-Muster"
+
+msgid "Rota patterns"
+msgstr "Dienstplan-Muster"
+
+msgid "weekday"
+msgstr "Wochentag"
+
+msgid "start"
+msgstr "Beginn"
+
+msgid "end"
+msgstr "Ende"
+
+msgid "Rota interval"
+msgstr "Dienstplan-Zeitraum"
+
+msgid "Rota intervals"
+msgstr "Dienstplan-Zeiträume"
+
+msgid "The end must be after the start."
+msgstr "Das Ende muss nach dem Beginn liegen."
+
+msgid ""
+"A Rota interval must lie within one of the Opening Hours of its weekday."
+msgstr ""
+"Ein Dienstplan-Zeitraum muss innerhalb der Öffnungszeiten seines Wochentags "
+"liegen."
+
+msgid "This Rota interval overlaps another one on the same weekday."
+msgstr ""
+"Dieser Dienstplan-Zeitraum überschneidet sich mit einem anderen am selben "
+"Wochentag."
+
+msgid "starts at"
+msgstr "Beginnt"
+
+msgid "ends at"
+msgstr "Endet"
+
+msgid "Closure"
+msgstr "Schließung"
+
+msgid "Closures"
+msgstr "Schließungen"
+
+msgid "Absence"
+msgstr "Abwesenheit"
+
+msgid "Absences"
+msgstr "Abwesenheiten"
+
+msgid "Booked"
+msgstr "Gebucht"
+
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+msgid "Cancelled"
+msgstr "Storniert"
+
+msgid "No-show"
+msgstr "Nicht erschienen"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Staff Entry"
+msgstr "Eintrag durch das Personal"
+
+msgid "Service"
+msgstr "Leistung"
+
+msgid "duration (minutes)"
+msgstr "Dauer (Minuten)"
+
+msgid "price (EUR)"
+msgstr "Preis (EUR)"
+
+msgid "status"
+msgstr "Status"
+
+msgid "source"
+msgstr "Herkunft"
+
+msgid "Appointment Note"
+msgstr "Terminnotiz"
+
+msgid "Appointment"
+msgstr "Termin"
+
+msgid "Appointments"
+msgstr "Termine"
 
 msgid "The same domain is listed more than once."
 msgstr "Dieselbe Domain ist mehrfach aufgeführt."
@@ -32,11 +166,45 @@ msgstr "Design"
 msgid "Which Site template folder renders this Shop."
 msgstr "Welcher Template-Ordner der Site diesen Shop darstellt."
 
+msgid "time zone"
+msgstr "Zeitzone"
+
+msgid "start-time grid (minutes)"
+msgstr "Startzeit-Raster (Minuten)"
+
+msgid "Online start times fall on multiples of this. It must divide 60."
+msgstr ""
+"Online-Startzeiten liegen auf Vielfachen davon. Der Wert muss 60 teilen."
+
+msgid "buffer (minutes)"
+msgstr "Puffer (Minuten)"
+
+msgid ""
+"Minutes kept free between a Barber's Appointments when Clients book online."
+msgstr ""
+"Minuten, die zwischen den Terminen eines Barbers frei bleiben, wenn Kunden "
+"online buchen."
+
+msgid "minimum notice (minutes)"
+msgstr "Mindestvorlaufzeit (Minuten)"
+
+msgid "booking horizon (days)"
+msgstr "Buchungszeitraum (Tage)"
+
+msgid "cancellation cutoff (hours)"
+msgstr "Stornierungsfrist (Stunden)"
+
 msgid "Shop"
 msgstr "Shop"
 
 msgid "Shops"
 msgstr "Shops"
+
+msgid "The start-time grid must divide 60 minutes evenly."
+msgstr "Das Startzeit-Raster muss 60 Minuten ohne Rest teilen."
+
+msgid "This is not a known time zone."
+msgstr "Das ist keine bekannte Zeitzone."
 
 msgid "domain"
 msgstr "Domain"
@@ -74,9 +242,6 @@ msgstr "Samstag"
 msgid "Sunday"
 msgstr "Sonntag"
 
-msgid "weekday"
-msgstr "Wochentag"
-
 msgid "opens"
 msgstr "Öffnet"
 
@@ -87,7 +252,9 @@ msgid "Opening Hours"
 msgstr "Öffnungszeiten"
 
 msgid "These Opening Hours overlap other Opening Hours on the same weekday."
-msgstr "Diese Öffnungszeiten überschneiden sich mit anderen Öffnungszeiten am selben Wochentag."
+msgstr ""
+"Diese Öffnungszeiten überschneiden sich mit anderen Öffnungszeiten am selben "
+"Wochentag."
 
 msgid "description"
 msgstr "Beschreibung"
@@ -98,11 +265,43 @@ msgstr "Standardpreis (EUR)"
 msgid "default duration (minutes)"
 msgstr "Standarddauer (Minuten)"
 
-msgid "Service"
-msgstr "Leistung"
+msgid "staff entry only"
+msgstr "Nur Eintrag durch das Personal"
+
+msgid "Clients cannot book this Service online. It still appears on the Site."
+msgstr ""
+"Kunden können diese Leistung nicht online buchen. Sie erscheint weiterhin "
+"auf der Site."
 
 msgid "Services"
 msgstr "Leistungen"
+
+msgid "display order"
+msgstr "Reihenfolge"
+
+msgid "Barbers are listed lowest first. It also settles ties when assigning."
+msgstr ""
+"Barber werden mit dem niedrigsten Wert zuerst aufgeführt. Der Wert "
+"entscheidet auch bei Gleichstand bei der Zuweisung."
+
+msgid "leaving date"
+msgstr "Austrittsdatum"
+
+msgid "From this date on, the Barber has no Rota and no Slots."
+msgstr ""
+"Ab diesem Datum hat der Barber keinen Dienstplan und keine freien Zeiten."
+
+msgid "Barbers"
+msgstr "Barber"
+
+msgid "offered"
+msgstr "Angeboten"
+
+msgid "Barber's Service terms"
+msgstr "Leistungskonditionen des Barbers"
+
+msgid "Barbers' Service terms"
+msgstr "Leistungskonditionen der Barber"
 
 #, python-format
 msgid "€%(amount)s"

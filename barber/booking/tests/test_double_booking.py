@@ -316,3 +316,61 @@ def test_two_clients_moving_different_appointments_into_the_same_slot_leave_exac
     stayed = [a for a in (first, second) if a.starts_at != at("12:00")]
     assert len(stayed) == 1
     assert stayed[0].starts_at == originals[stayed[0].pk]  # the loser is untouched
+
+
+# --- The Buffer holds under concurrency (decision of 3 Dec 2026) ---------------------------------
+
+
+@pytest.mark.django_db(transaction=True)
+def test_two_clients_confirming_times_closer_than_the_buffer_get_only_one_appointment(shop):
+    """Buffer 5: Ali at 10:00 (ends 10:30) and at 10:30 may never both be booked online."""
+    shop.configure(buffer_minutes=5)
+
+    def at_10_00():
+        return av.book_online(shop.skin_fade, at("10:00"), barber=shop.ali, now=NOW)
+
+    def at_10_30():
+        return av.book_online(shop.skin_fade, at("10:30"), barber=shop.ali, now=NOW)
+
+    results = run_together(shop.shop, [at_10_00, at_10_30])
+
+    assert sum(isinstance(r, booking.Appointment) for r in results) == 1, results
+    assert sum(isinstance(r, av.SlotTaken) for r in results) == 1, results
+    assert booking.Appointment.objects.filter(barber=shop.ali).count() == 1
+
+
+@pytest.mark.django_db(transaction=True)
+def test_two_clients_confirming_times_exactly_one_buffer_apart_both_get_an_appointment(shop):
+    """Boundary: 10:00 ends 10:30, so 10:35 leaves exactly the 5 minute Buffer (grid 5)."""
+    shop.configure(buffer_minutes=5, slot_grid_minutes=5)
+
+    def first():
+        return av.book_online(shop.skin_fade, at("10:00"), barber=shop.ali, now=NOW)
+
+    def second():
+        return av.book_online(shop.skin_fade, at("10:35"), barber=shop.ali, now=NOW)
+
+    results = run_together(shop.shop, [first, second])
+
+    assert all(isinstance(r, booking.Appointment) for r in results), results
+
+
+@pytest.mark.django_db(transaction=True)
+def test_two_clients_moving_appointments_to_times_closer_than_the_buffer_leave_only_one_moved(
+    shop,
+):
+    shop.configure(buffer_minutes=5)
+    first = make_appointment(shop.ali, shop.skin_fade, at("14:00"))
+    second = make_appointment(shop.ali, shop.skin_fade, at("16:00"))
+
+    def move(appointment, to):
+        return lambda: av.reschedule(appointment, at(to), by_staff=False, now=NOW)
+
+    results = run_together(shop.shop, [move(first, "10:00"), move(second, "10:30")])
+
+    assert sum(isinstance(r, av.SlotTaken) for r in results) == 1, results
+    assert not [r for r in results if isinstance(r, IntegrityError)], results
+    first.refresh_from_db()
+    second.refresh_from_db()
+    moved = [a for a in (first, second) if a.starts_at in (at("10:00"), at("10:30"))]
+    assert len(moved) == 1

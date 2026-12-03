@@ -57,6 +57,9 @@ class ShopDomainInline(admin.TabularInline):
 @admin.register(Shop)
 class ShopAdmin(admin.ModelAdmin):
     list_display = ("name", "slug", "design")
+    # The booking settings are not in this form yet: nothing edits them until the booking
+    # screens exist, and the new fields would be required in every existing POST.
+    fields = ("name", "slug", "design")
     search_fields = ("name", "slug")
     inlines = [ShopDomainInline]
 

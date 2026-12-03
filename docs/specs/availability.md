@@ -118,6 +118,8 @@ Passing another Shop's Barber or Service into any availability or booking functi
 - A Client confirming a time that is not, or is no longer, a Slot (taken, off the Start-time Grid, in a break, a staff-entry-only Service) gets the same "just taken" answer with the nearest free Slots: up to 3 before and 3 after on the same day, for the same Barber choice. The list may be empty.
 - When a Client books with any Barber and the assigned Barber is taken at the moment of confirmation, the booking is retried with the next eligible Barber (same rule as at assignment). Only when every Barber is taken does the Client get "just taken". A Staff Entry never retries: it is refused as a double booking.
 - The Start-time Grid must divide 60 (for example 5, 10, 15, 20, 30); a Shop with any other value fails validation.
+- Only a Booked Appointment can be cancelled or rescheduled, by a Client or by staff. Completed, No-show and Cancelled Appointments are final; a way to reopen one may come later.
+- The Buffer holds under concurrency too: two Clients confirming at the same moment can never leave less than the Buffer between a Barber's online Appointments.
 
 ## 10. Examples for tests
 
