@@ -87,3 +87,13 @@ _Avoid_: Profile, comment
 
 **Cancellation Cutoff**:
 How long before an Appointment a Client can still cancel or reschedule it themselves. Each Shop sets its own.
+
+**Booking Horizon**:
+How far ahead a Client can make an Appointment online. Each Shop sets its own.
+
+**Minimum Notice**:
+The shortest time between now and the start of an Appointment a Client makes online. Each Shop sets its own.
+
+**Slot**:
+A start time offered to a Client for an Appointment with a given Service, either with a chosen Barber or with any Barber.
+_Avoid_: Time slot, opening, availability (for a single time)
