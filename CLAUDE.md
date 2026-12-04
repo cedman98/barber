@@ -41,7 +41,7 @@ Do not build, scaffold or "prepare for" these unless asked:
 - Django + Postgres monolith with server-rendered templates and HTMX/Alpine (ADR-0004).
 - A single multi-tenant platform; each Shop is resolved by its domain (ADR-0005).
 - EU-only: Hetzner, Docker Compose, Caddy with on-demand TLS, and an EU SMS provider behind one notification interface (ADR-0006).
-- The code is in a private GitHub repo, and GitHub Actions runs `make check`. CI holds only dummy secrets and never deploys (ADR-0010).
+- The code is in a GitHub repo (public for now, private again once we have GitHub Pro), and GitHub Actions runs `make check`. CI holds only dummy secrets and never deploys (ADR-0010).
 
 ## Non-negotiables
 

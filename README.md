@@ -37,7 +37,7 @@ After adding or changing translatable text, run `make messages`. It updates `loc
 
 ## CI
 
-The code is hosted in a private GitHub repository. [.github/workflows/check.yml](.github/workflows/check.yml) runs on every push and pull request. It builds the same `dev` image as local development and runs `make check` with the same Postgres 17 from `docker-compose.yml`. There is one definition of the gate, the Makefile, and CI calls it.
+The code is hosted in a GitHub repository. It is public for now, without a licence (all rights reserved), and becomes private again once we have GitHub Pro. [.github/workflows/check.yml](.github/workflows/check.yml) runs on every push and pull request. It builds the same `dev` image as local development and runs `make check` with the same Postgres 17 from `docker-compose.yml`. There is one definition of the gate, the Makefile, and CI calls it.
 
 `master` is protected. Changes land only through a pull request whose `check` run has passed, and this applies to admins too. Work on a branch, push it, open a PR, and merge once it's green.
 
