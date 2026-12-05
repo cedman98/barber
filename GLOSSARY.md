@@ -80,6 +80,9 @@ _Avoid_: Booking (when the visit itself is meant), reservation
 A Shop's ordered list of Walk-ins currently waiting to be served.
 _Avoid_: Waitlist, line
 
+**Waiting** / **In the Chair** / **Left**:
+The states of a Walk-in before its outcome: in the Queue, being served, or gone without being served. A served Walk-in is Completed.
+
 **Squeeze-in**:
 A Walk-in that a Barber chooses to serve in a gap before an upcoming Appointment, overriding the Queue's normal estimate.
 
