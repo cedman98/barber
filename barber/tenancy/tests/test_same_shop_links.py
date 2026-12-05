@@ -25,6 +25,8 @@ LINKS = [
     ("booking.RotaInterval", "pattern", "ali_pattern"),
     ("booking.RotaPattern", "barber", "ali"),
     ("booking.Absence", "barber", "ali"),
+    ("queue.WalkIn", "barber", "ali"),
+    ("queue.WalkIn", "service", "skin_fade"),
 ]
 
 
@@ -71,6 +73,12 @@ def row_kwargs(label, own, field, target):
         },
         "booking.RotaPattern": {"starts_on": datetime.date(2028, 1, 1)},
         "booking.Absence": {"starts_at": START, "ends_at": END},
+        "queue.WalkIn": {
+            "name": "Kai",
+            "duration_minutes": 30,
+            "added_at": START,
+            "position": 1,
+        },
     }[label]
     wanted = {
         "booking.Appointment": ["barber", "service"],
@@ -78,6 +86,7 @@ def row_kwargs(label, own, field, target):
         "booking.RotaInterval": ["pattern"],
         "booking.RotaPattern": ["barber"],
         "booking.Absence": ["barber"],
+        "queue.WalkIn": ["barber", "service"],
     }[label]
     kwargs = {name: links[name] for name in wanted} | extra
     kwargs[field] = target

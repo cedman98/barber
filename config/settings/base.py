@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "barber.tenancy",
     "barber.shops",
     "barber.booking",
+    "barber.queue",
     "barber.sites",
 ]
 

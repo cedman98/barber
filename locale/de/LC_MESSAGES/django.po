@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 22:47+0100\n"
+"POT-Creation-Date: 2026-12-05 11:26+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -22,8 +22,8 @@ msgid_plural ""
 "{count} Appointments no longer fit the Rota, Opening Hours, Closures or "
 "Absences. <a href=\"{url}\">Please check them.</a>"
 msgstr[0] ""
-"{count} Termin passt nicht mehr zu Dienstplan, Öffnungszeiten, "
-"Schließungen oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie ihn.</a>"
+"{count} Termin passt nicht mehr zu Dienstplan, Öffnungszeiten, Schließungen "
+"oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie ihn.</a>"
 msgstr[1] ""
 "{count} Termine passen nicht mehr zu Dienstplan, Öffnungszeiten, "
 "Schließungen oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie sie.</a>"
@@ -162,6 +162,39 @@ msgstr "Termin"
 msgid "Appointments"
 msgstr "Termine"
 
+msgid "Waiting"
+msgstr "Wartet"
+
+msgid "In the Chair"
+msgstr "Auf dem Stuhl"
+
+msgid "Left"
+msgstr "Gegangen"
+
+msgid "name"
+msgstr "Name"
+
+msgid "added at"
+msgstr "Hinzugefügt um"
+
+msgid "position"
+msgstr "Position"
+
+msgid "started at"
+msgstr "Begonnen um"
+
+msgid "finished at"
+msgstr "Beendet um"
+
+msgid "Squeeze-in"
+msgstr "Einschub"
+
+msgid "Walk-in"
+msgstr "Laufkunde"
+
+msgid "Walk-ins"
+msgstr "Laufkundschaft"
+
 msgid "The same domain is listed more than once."
 msgstr "Dieselbe Domain ist mehrfach aufgeführt."
 
@@ -170,9 +203,6 @@ msgstr "Ein Shop kann nur eine Hauptdomain haben."
 
 msgid "Booking settings"
 msgstr "Buchungseinstellungen"
-
-msgid "name"
-msgstr "Name"
 
 msgid "slug"
 msgstr "Kürzel"
