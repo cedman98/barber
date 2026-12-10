@@ -1,0 +1,17 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Your Appointment" %}</h2>
+  {% if rescheduled %}<p class="notice" role="status">{% translate "Your Appointment was moved. A Message with the new time is on its way." %}</p>{% endif %}
+  {% include "booking/_summary.html" with service=appointment.service barber=appointment.barber price_low=appointment.price price_high=appointment.price %}
+  {% include "booking/_contact.html" %}
+  {% if may_change %}
+    <p class="actions">
+      <a href="{% url 'booking:manage_reschedule' token %}">{% translate "Change the time" %}</a>
+      <a href="{% url 'booking:manage_cancel' token %}">{% translate "Cancel the Appointment" %}</a>
+    </p>
+  {% else %}
+    {% include "booking/_cutoff.html" %}
+  {% endif %}
+{% endblock %}

@@ -72,7 +72,7 @@ def context_for(appointment, client, *, now):
             "barber": appointment.barber.name,
             "date": formats.date_format(local_start, DATE_FORMATS[client.language]),
             "time": formats.time_format(local_start, "H:i"),
-            "manage_url": links.manage_url(shop, token),
+            "manage_url": links.manage_url(shop, token, client.language),
         }
 
 

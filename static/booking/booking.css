@@ -1,0 +1,30 @@
+/* The shared look of the booking pages: mobile first, no external fonts or scripts. */
+.booking { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+.booking h2 { margin-top: 0; }
+.booking .choices, .booking .days, .booking .slots { list-style: none; margin: 0; padding: 0; }
+.booking .choices li, .booking .days li { margin: 0 0 .5rem; }
+.booking .choices a, .booking .days a {
+  display: block; padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .25rem;
+  text-decoration: none; color: inherit;
+}
+.booking .choice-name { display: block; font-weight: bold; }
+.booking .choice-meta, .booking .day-closed { opacity: .7; }
+.booking .slots { display: flex; flex-wrap: wrap; gap: .5rem; }
+.booking .slots a, .booking .slots button {
+  display: block; min-width: 4.5rem; padding: .75rem; border: 1px solid currentColor;
+  border-radius: .25rem; text-align: center; text-decoration: none; color: inherit;
+  background: none; font: inherit; cursor: pointer;
+}
+.booking .field { margin: 0 0 1rem; border: 0; padding: 0; }
+.booking .field label, .booking .field legend { display: block; font-weight: bold; }
+.booking .field input[type=text], .booking .field input[type=email], .booking .field textarea {
+  box-sizing: border-box; width: 100%; padding: .6rem; font: inherit;
+}
+.booking .field input[type=radio] + * , .booking .field label:has(input[type=radio]) { font-weight: normal; }
+.booking .errorlist { color: #b00020; list-style: none; margin: .25rem 0 0; padding: 0; }
+.booking .notice { padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .25rem; }
+.booking button[type=submit] { padding: .75rem 1.5rem; font: inherit; cursor: pointer; }
+.booking .summary dt { font-weight: bold; }
+.booking .summary dd { margin: 0 0 .5rem; }
+.booking .actions a { display: inline-block; margin-right: 1rem; }
+.booking-privacy-note, .booking-privacy { font-size: .875rem; }

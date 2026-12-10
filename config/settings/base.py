@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "barber.notifications",
     "barber.queue",
     "barber.sites",
+    "barber.booking_site",
 ]
 
 MIDDLEWARE = [
@@ -90,6 +91,12 @@ LANGUAGES = [("de", _("Deutsch")), ("en", _("English"))]
 MODELTRANSLATION_DEFAULT_LANGUAGE = "de"
 MODELTRANSLATION_FALLBACK_LANGUAGES = ("de",)
 LOCALE_PATHS = [BASE_DIR / "locale"]
+
+# The booking pages carry tokens in their URLs, so no page may leak its address in a Referer.
+SECURE_REFERRER_POLICY = "no-referrer"
+# The request.META key holding the Client's real IP when a proxy sets it (prod: "HTTP_X_REAL_IP",
+# set by Caddy). None means REMOTE_ADDR. X-Forwarded-For is never used.
+CLIENT_IP_HEADER = None
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"

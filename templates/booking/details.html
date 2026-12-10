@@ -1,0 +1,28 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Your details" %}</h2>
+  {% include "booking/_summary.html" with service=choice.service barber=choice.barber price_low=choice.price_range.0 price_high=choice.price_range.1 %}
+  <p><a href="{% url 'booking:slots' %}?service={{ choice.service.pk }}&amp;barber={{ choice.barber_param }}&amp;date={{ start|date:'Y-m-d' }}">{% translate "Choose another time" %}</a></p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include "booking/_field.html" with field=form.name %}
+    {% include "booking/_field.html" with field=form.phone %}
+    {% include "booking/_field.html" with field=form.email %}
+    <fieldset class="field">
+      <legend>{{ form.channel.label }}</legend>
+      {{ form.channel }}
+      {{ form.channel.errors }}
+    </fieldset>
+    {% include "booking/_field.html" with field=form.note %}
+
+    <p class="booking-privacy-note">
+      {% blocktranslate with shop_name=shop.name %}{{ shop_name }} stores your name, phone number and, if you give it, your email address, together with your Appointments. We use them only to confirm and manage your Appointments and to contact you about them. Nothing is passed on to anyone else.{% endblocktranslate %}
+      {% if shop.privacy_url %}<a href="{{ shop.privacy_url }}">{% translate "Privacy policy (Datenschutz)" %}</a>{% endif %}
+    </p>
+    <button type="submit">{% translate "Continue" %}</button>
+  </form>
+{% endblock %}

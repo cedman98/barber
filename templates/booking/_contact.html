@@ -1,0 +1,7 @@
+{% load i18n %}
+{% if shop.phone or shop.address %}
+  <p class="shop-contact">
+    {% if shop.address %}{{ shop.address }}{% endif %}
+    {% if shop.phone %}<a href="tel:{{ shop.phone }}">{{ shop.phone }}</a>{% endif %}
+  </p>
+{% endif %}

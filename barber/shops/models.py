@@ -22,6 +22,20 @@ class Shop(models.Model):
         default="placeholder",
         help_text=_("Which Site template folder renders this Shop."),
     )
+
+    class Plan(models.TextChoices):
+        SITE = "site", _("Site Plan")
+        BOOKING = "booking", _("Booking Plan")
+
+    plan = models.CharField(_("plan"), max_length=20, choices=Plan.choices, default=Plan.SITE)
+    # Contact details shown to Clients on the booking pages (docs/specs/online-booking.md).
+    phone = models.CharField(_("phone"), max_length=40, blank=True)
+    address = models.CharField(_("address"), max_length=300, blank=True)
+    privacy_url = models.URLField(
+        _("privacy page (Datenschutz) URL"),
+        blank=True,
+        help_text=_("The booking pages link to it."),
+    )
     # Booking settings (docs/specs/availability.md, section 2).
     time_zone = models.CharField(_("time zone"), max_length=64, default="Europe/Berlin")
     slot_grid_minutes = models.PositiveSmallIntegerField(
@@ -59,6 +73,10 @@ class Shop(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def on_booking_plan(self):
+        return self.plan == self.Plan.BOOKING
 
     def clean(self):
         super().clean()

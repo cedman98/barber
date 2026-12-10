@@ -1,0 +1,18 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Choose a time" %}</h2>
+  <p class="booking-chosen">{{ choice.service.name }} · {% if choice.barber %}{{ choice.barber.name }}{% else %}{% translate "Any Barber" %}{% endif %} · {{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</p>
+  {% if notice %}<p class="notice" role="alert">{{ notice }}</p>{% endif %}
+  {% if slots %}
+    <ul class="slots">
+      {% for slot in slots %}
+        <li><a href="{% url 'booking:details' %}?service={{ choice.service.pk }}&amp;barber={{ choice.barber_param }}&amp;start={{ slot.iso|urlencode }}">{{ slot.local|time:"H:i" }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% translate "There are no free times left on this day." %}</p>
+  {% endif %}
+  <p><a href="{% url 'booking:days' %}?service={{ choice.service.pk }}&amp;barber={{ choice.barber_param }}">{% translate "Choose another day" %}</a></p>
+{% endblock %}

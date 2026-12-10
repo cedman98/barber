@@ -30,6 +30,7 @@ _Avoid_: Tier, package, subscription level
 
 **Site Plan**:
 The Plan that gives a Shop its Site, fully hosted and maintained by us.
+A Site Plan Shop has no booking pages.
 
 **Booking Plan**:
 The Site Plan plus Appointments, Walk-in handling, the Rota and a Client list.

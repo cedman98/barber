@@ -1,0 +1,3 @@
+{% load i18n %}
+<p class="notice">{% blocktranslate with hours=shop.cancellation_cutoff_hours %}Appointments can be changed or cancelled online up to {{ hours }} hours before they start. That time has passed, so please call the Shop.{% endblocktranslate %}</p>
+{% include "booking/_contact.html" %}
