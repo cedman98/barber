@@ -27,13 +27,40 @@ LINKS = [
     ("booking.Absence", "barber", "ali"),
     ("queue.WalkIn", "barber", "ali"),
     ("queue.WalkIn", "service", "skin_fade"),
+    ("booking.Appointment", "client", "client"),
+    ("clients.ClientNote", "client", "client"),
+    ("notifications.Message", "client", "client"),
+    ("notifications.Message", "appointment", "appointment"),
 ]
+
+
+def with_clients(world):
+    """Give a fixture world a ``client`` and an ``appointment`` that are made on first use, so a
+    missing Clients app fails only the tests that need them."""
+
+    class WorldWithClients(type(world)):
+        def __getattr__(self, name):
+            from barber.clients.tests.support import appointment_of, make_client
+
+            if name == "client":
+                self.client = make_client(self.shop, phone="+4915199990000")
+                return self.client
+            if name == "appointment":
+                with shop_context(self.shop):
+                    self.appointment = appointment_of(
+                        self, self.client, start=START + datetime.timedelta(days=2)
+                    )
+                return self.appointment
+            raise AttributeError(name)
+
+    world.__class__ = WorldWithClients
+    return world
 
 
 @pytest.fixture
 def own(db):
     """Shop A's world. The test runs inside Shop A's context."""
-    world = make_fixture_shop()
+    world = with_clients(make_fixture_shop())
     with shop_context(world.shop):
         yield world
 
@@ -41,7 +68,7 @@ def own(db):
 @pytest.fixture
 def foreign(own):
     """Shop B's world, with the same names and hours as Shop A."""
-    return make_fixture_shop(name="Fadenlicht Fixture", slug="other-fixture-shop")
+    return with_clients(make_fixture_shop(name="Fadenlicht Fixture", slug="other-fixture-shop"))
 
 
 def model_class(label):
@@ -79,6 +106,8 @@ def row_kwargs(label, own, field, target):
             "added_at": START,
             "position": 1,
         },
+        "clients.ClientNote": {"text": "Prefers scissors."},
+        "notifications.Message": {"to": "+4915112345678", "body": "Hello"},
     }[label]
     wanted = {
         "booking.Appointment": ["barber", "service"],
@@ -87,6 +116,8 @@ def row_kwargs(label, own, field, target):
         "booking.RotaPattern": ["barber"],
         "booking.Absence": ["barber"],
         "queue.WalkIn": ["barber", "service"],
+        "clients.ClientNote": [],
+        "notifications.Message": [],
     }[label]
     kwargs = {name: links[name] for name in wanted} | extra
     kwargs[field] = target

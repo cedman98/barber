@@ -10,6 +10,7 @@ repeated autumn time as its first occurrence. All intervals are half-open, ``[st
 """
 
 import datetime
+import logging
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from zoneinfo import ZoneInfo
@@ -19,11 +20,13 @@ from django.db.models import Sum, TextChoices
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from barber.clients.models import Client
 from barber.shops.models import Barber, BarberServiceOverride, OpeningHours
-from barber.tenancy.context import require_current_shop
+from barber.tenancy.context import require_current_shop, shop_context
 
 from .models import Absence, Appointment, Closure, RotaInterval, RotaPattern
 
+logger = logging.getLogger(__name__)
 UTC = datetime.UTC
 ONE_DAY = datetime.timedelta(days=1)
 NEAREST_SLOTS_PER_SIDE = 3
@@ -350,7 +353,27 @@ def _buffer_clear(shop, barber, start, end, exclude_pk=None):
     )
 
 
-def _create(barber, service, terms, start, source, note, buffer_of_shop=None):
+def _after_commit(hook, appointment, now):
+    """Tell the Appointment's Client once the change is committed (clients spec, section 5).
+
+    ``hook`` is the name of a function in ``barber.notifications.appointments``. Messages are
+    best effort: whatever goes wrong here is logged and never undoes or fails the Appointment.
+    """
+    shop = require_current_shop()
+
+    def run():
+        from barber.notifications import appointments as notify
+
+        try:
+            with shop_context(shop):
+                getattr(notify, hook)(appointment, now=now)
+        except Exception:
+            logger.exception("Could not send %s for Appointment %s.", hook, appointment.pk)
+
+    transaction.on_commit(run)
+
+
+def _create(barber, service, terms, start, source, note, client, now, buffer_of_shop=None):
     """Save a Booked Appointment, or return None if the database refuses it as a double booking.
 
     With ``buffer_of_shop`` (online bookings), None is also returned if, once the Barber is
@@ -372,6 +395,9 @@ def _create(barber, service, terms, start, source, note, buffer_of_shop=None):
                 status=Appointment.Status.BOOKED,
                 source=source,
                 note=note,
+                client=client,
+                language=client.language if client is not None else Client.Language.DE,
+                booked_at=now,
             )
     except IntegrityError as error:
         if _is_double_booking(error):
@@ -392,14 +418,14 @@ def _booked_minutes(zone, day):
     return {row["barber"]: row["total"] for row in rows}
 
 
-def book_online(service, start, barber=None, *, now=None, note=""):
+def book_online(service, start, barber=None, *, now=None, note="", client=None):
     """A Client confirms a time. With no Barber, the Barber with the fewest booked minutes that
     day gets it, and the next one is tried if the first is taken at the last moment.
 
     Raises SlotTaken, with the nearest free times, if no Barber can take it.
     """
     shop = require_current_shop()
-    _check_same_shop(shop, service, barber)
+    _check_same_shop(shop, service, barber, client)
     now, start = _utc(now), _utc(start)
     zone = _zone(shop)
     day = start.astimezone(zone).date()
@@ -422,9 +448,12 @@ def book_online(service, start, barber=None, *, now=None, note=""):
             start,
             Appointment.Source.ONLINE,
             note,
+            client,
+            now,
             buffer_of_shop=shop,
         )
         if appointment is not None:
+            _after_commit("on_booked", appointment, now)
             return appointment
     raise SlotTaken(_nearest(_slots(shop, service, barbers, terms, day, now), start))
 
@@ -435,17 +464,20 @@ def _staff_warnings(shop, barber, terms, start, now, exclude_pk=None):
     return _rules_broken(shop, zone, terms, facts, start, now)
 
 
-def book_by_staff(service, barber, start, *, now=None, note=""):
+def book_by_staff(service, barber, start, *, now=None, note="", client=None):
     """A Staff Entry. It may break any online rule (each is returned as a warning) but never
     double-books the Barber: that raises DoubleBooking."""
     shop = require_current_shop()
-    _check_same_shop(shop, service, barber)
-    start = _utc(start)
+    _check_same_shop(shop, service, barber, client)
+    now, start = _utc(now), _utc(start)
     terms = _terms_by_barber(service, [barber])[barber.pk]
-    warnings = _staff_warnings(shop, barber, terms, start, _utc(now))
-    appointment = _create(barber, service, terms, start, Appointment.Source.STAFF, note)
+    warnings = _staff_warnings(shop, barber, terms, start, now)
+    appointment = _create(
+        barber, service, terms, start, Appointment.Source.STAFF, note, client, now
+    )
     if appointment is None:
         raise DoubleBooking("The Barber already has an Appointment at that time.")
+    _after_commit("on_booked", appointment, now)
     return StaffBooking(appointment, warnings)
 
 
@@ -472,6 +504,7 @@ def cancel(appointment, *, by_staff, now=None):
         _lock_booked(appointment, "Only a Booked Appointment can be cancelled.")
         appointment.status = Appointment.Status.CANCELLED
         appointment.save(update_fields=["status"])
+    _after_commit("on_cancelled", appointment, now)
 
 
 def _lock_booked(appointment, message):
@@ -517,25 +550,28 @@ def reschedule(appointment, new_start, *, by_staff, now=None):
     elif new_start not in _barber_slots(shop, barber, service, terms, day, now, appointment.pk):
         raise slot_taken()
 
-    old_times = appointment.starts_at, appointment.ends_at
+    old_times = appointment.starts_at, appointment.ends_at, appointment.booked_at
     appointment.starts_at = new_start
     appointment.ends_at = new_start + datetime.timedelta(minutes=terms.duration_minutes)
+    # The last change: the 24-hour rule for a Reminder counts from it (clients spec, section 5).
+    appointment.booked_at = now
     try:
         with transaction.atomic():
             _lock_barber(barber)
             try:
                 _lock_booked(appointment, "Only a Booked Appointment can be rescheduled.")
             except NotBooked:
-                appointment.starts_at, appointment.ends_at = old_times
+                appointment.starts_at, appointment.ends_at, appointment.booked_at = old_times
                 raise
             if not by_staff and not _buffer_clear(
                 shop, barber, new_start, appointment.ends_at, appointment.pk
             ):
-                appointment.starts_at, appointment.ends_at = old_times
+                appointment.starts_at, appointment.ends_at, appointment.booked_at = old_times
                 raise slot_taken()
-            appointment.save(update_fields=["starts_at", "ends_at"])
+            appointment.save(update_fields=["starts_at", "ends_at", "booked_at"])
+        _after_commit("on_rescheduled", appointment, now)
     except IntegrityError as error:
-        appointment.starts_at, appointment.ends_at = old_times
+        appointment.starts_at, appointment.ends_at, appointment.booked_at = old_times
         if not _is_double_booking(error):
             raise
         if by_staff:

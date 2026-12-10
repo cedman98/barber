@@ -40,6 +40,11 @@ class Shop(models.Model):
     cancellation_cutoff_hours = models.PositiveSmallIntegerField(
         _("cancellation cutoff (hours)"), default=24
     )
+    reminders_enabled = models.BooleanField(
+        _("send Reminders"),
+        default=True,
+        help_text=_("Clients are reminded 24 hours before their Appointment."),
+    )
 
     class Meta:
         verbose_name = _("Shop")

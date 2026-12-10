@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with shop_name=shop.name %}Reminder of your Appointment at {{ shop_name }}{% endblocktranslate %}
+
+{% blocktranslate trimmed with shop_name=shop.name %}This is a reminder of your Appointment at {{ shop_name }}.{% endblocktranslate %}
+
+{% include "notifications/_details.txt" %}{% endautoescape %}

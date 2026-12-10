@@ -33,6 +33,8 @@ INSTALLED_APPS = [
     "barber.tenancy",
     "barber.shops",
     "barber.booking",
+    "barber.clients",
+    "barber.notifications",
     "barber.queue",
     "barber.sites",
 ]
@@ -94,3 +96,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# All sending goes through one notification interface (ADR-0006). No real provider is chosen yet,
+# so the default only records Messages; set NOTIFICATION_BACKEND once one exists.
+NOTIFICATION_BACKEND = env(
+    "NOTIFICATION_BACKEND", default="barber.notifications.backends.RecordingBackend"
+)

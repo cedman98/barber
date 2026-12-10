@@ -1,11 +1,15 @@
 from .base import *  # noqa: F403
-from .base import env
+from .base import NOTIFICATION_BACKEND, env
+from .checks import require_real_backend
 
 # Required, no defaults: a missing value must fail loudly.
 SECRET_KEY = env("SECRET_KEY")
 DATABASES = {"default": env.db("DATABASE_URL")}
 
 DEBUG = False
+
+# The recording backend sends nothing: Clients would never get their codes or Confirmations.
+require_real_backend(NOTIFICATION_BACKEND)
 
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
