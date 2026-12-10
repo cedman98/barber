@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:26+0100\n"
+"POT-Creation-Date: 2026-12-09 17:05+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -156,11 +156,132 @@ msgstr "Herkunft"
 msgid "Appointment Note"
 msgstr "Terminnotiz"
 
+msgid "Client"
+msgstr "Kunde"
+
+msgid "language"
+msgstr "Sprache"
+
+msgid "booked at"
+msgstr "Gebucht am"
+
 msgid "Appointment"
 msgstr "Termin"
 
 msgid "Appointments"
 msgstr "Termine"
+
+msgid "German"
+msgstr "Deutsch"
+
+msgid "English"
+msgstr "English"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "name"
+msgstr "Name"
+
+msgid "phone"
+msgstr "Telefon"
+
+msgid "International format."
+msgstr "Internationales Format."
+
+msgid "email"
+msgstr "E-Mail"
+
+msgid "channel"
+msgstr "Kanal"
+
+msgid "created at"
+msgstr "Erstellt am"
+
+msgid "Clients"
+msgstr "Kunden"
+
+msgid "An email address is needed to hear from the Shop by email."
+msgstr ""
+"Eine E-Mail-Adresse ist nötig, um vom Shop per E-Mail zu hören."
+
+msgid "text"
+msgstr "Text"
+
+msgid "updated at"
+msgstr "Geändert am"
+
+msgid "Client Note"
+msgstr "Kundennotiz"
+
+msgid "Client Notes"
+msgstr "Kundennotizen"
+
+msgid "Verification"
+msgstr "Bestätigung"
+
+msgid "Verifications"
+msgstr "Bestätigungen"
+
+msgid "Verified Device"
+msgstr "Bestätigtes Gerät"
+
+msgid "Verified Devices"
+msgstr "Bestätigte Geräte"
+
+msgid "Manage Link"
+msgstr "Verwaltungslink"
+
+msgid "Manage Links"
+msgstr "Verwaltungslinks"
+
+msgid "Confirmation"
+msgstr "Bestätigung"
+
+msgid "Change"
+msgstr "Änderung"
+
+msgid "Cancellation"
+msgstr "Absage"
+
+msgid "Reminder"
+msgstr "Erinnerung"
+
+msgid "Queued"
+msgstr "In Warteschlange"
+
+msgid "Sent"
+msgstr "Gesendet"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "to"
+msgstr "An"
+
+msgid "kind"
+msgstr "Art"
+
+msgid "subject"
+msgstr "Betreff"
+
+msgid "body"
+msgstr "Text"
+
+msgid "attempts"
+msgstr "Versuche"
+
+msgid "sent at"
+msgstr "Gesendet am"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Messages"
+msgstr "Nachrichten"
 
 msgid "Waiting"
 msgstr "Wartet"
@@ -170,9 +291,6 @@ msgstr "Auf dem Stuhl"
 
 msgid "Left"
 msgstr "Gegangen"
-
-msgid "name"
-msgstr "Name"
 
 msgid "added at"
 msgstr "Hinzugefügt um"
@@ -240,6 +358,12 @@ msgstr "Buchungszeitraum (Tage)"
 
 msgid "cancellation cutoff (hours)"
 msgstr "Stornierungsfrist (Stunden)"
+
+msgid "send Reminders"
+msgstr "Erinnerungen senden"
+
+msgid "Clients are reminded 24 hours before their Appointment."
+msgstr "Kunden werden 24 Stunden vor ihrem Termin erinnert."
 
 msgid "Shop"
 msgstr "Shop"
@@ -369,9 +493,6 @@ msgstr "Shop auswählen"
 msgid "Deutsch"
 msgstr "Deutsch"
 
-msgid "English"
-msgstr "English"
-
 #, python-format
 msgid "You are editing: %(shop)s"
 msgstr "Sie bearbeiten: %(shop)s"
@@ -387,6 +508,111 @@ msgstr "Wählen Sie den Shop, dessen Inhalte Sie bearbeiten möchten."
 
 msgid "There are no Shops yet."
 msgstr "Es gibt noch keine Shops."
+
+#, python-format
+msgid "Service: %(service)s"
+msgstr "Leistung: %(service)s"
+
+#, python-format
+msgid "Barber: %(barber)s"
+msgstr "Barber: %(barber)s"
+
+#, python-format
+msgid "Date: %(date)s"
+msgstr "Datum: %(date)s"
+
+#, python-format
+msgid "Time: %(time)s"
+msgstr "Uhrzeit: %(time)s Uhr"
+
+#, python-format
+msgid "Your Appointment, to change or cancel it: %(manage_url)s"
+msgstr "Ihr Termin, zum Ändern oder Absagen: %(manage_url)s"
+
+#, python-format
+msgid "Your Appointment at %(shop_name)s was cancelled"
+msgstr "Ihr Termin bei %(shop_name)s wurde abgesagt"
+
+#, python-format
+msgid ""
+"Your Appointment at %(shop_name)s was cancelled. This is the Appointment "
+"that was cancelled."
+msgstr ""
+"Ihr Termin bei %(shop_name)s wurde abgesagt. Das ist der Termin, der "
+"abgesagt wurde."
+
+#, python-format
+msgid ""
+"%(shop_name)s: Your Appointment was cancelled. It was %(service)s with "
+"%(barber)s on %(date)s at %(time)s. Your Appointment: %(manage_url)s"
+msgstr ""
+"%(shop_name)s: Ihr Termin wurde abgesagt. Es war %(service)s bei %(barber)s "
+"am %(date)s um %(time)s Uhr. Ihr Termin: %(manage_url)s"
+
+#, python-format
+msgid "Your Appointment at %(shop_name)s was changed"
+msgstr "Ihr Termin bei %(shop_name)s wurde geändert"
+
+#, python-format
+msgid "Your Appointment at %(shop_name)s was changed. This is the new time."
+msgstr "Ihr Termin bei %(shop_name)s wurde geändert. Das ist die neue Zeit."
+
+#, python-format
+msgid ""
+"%(shop_name)s: Your Appointment was changed. %(service)s with %(barber)s is "
+"now on %(date)s at %(time)s. To change or cancel it: %(manage_url)s"
+msgstr ""
+"%(shop_name)s: Ihr Termin wurde geändert. %(service)s bei %(barber)s ist "
+"jetzt am %(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
+
+#, python-format
+msgid "Your Appointment at %(shop_name)s is booked"
+msgstr "Ihr Termin bei %(shop_name)s ist gebucht"
+
+#, python-format
+msgid "Your Appointment at %(shop_name)s is booked."
+msgstr "Ihr Termin bei %(shop_name)s ist gebucht."
+
+#, python-format
+msgid ""
+"%(shop_name)s: Your Appointment is booked. %(service)s with %(barber)s on "
+"%(date)s at %(time)s. To change or cancel it: %(manage_url)s"
+msgstr ""
+"%(shop_name)s: Ihr Termin ist gebucht. %(service)s bei %(barber)s am "
+"%(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
+
+#, python-format
+msgid "Reminder of your Appointment at %(shop_name)s"
+msgstr "Erinnerung an Ihren Termin bei %(shop_name)s"
+
+#, python-format
+msgid "This is a reminder of your Appointment at %(shop_name)s."
+msgstr "Das ist eine Erinnerung an Ihren Termin bei %(shop_name)s."
+
+#, python-format
+msgid ""
+"%(shop_name)s: Reminder of your Appointment. %(service)s with %(barber)s on "
+"%(date)s at %(time)s. To change or cancel it: %(manage_url)s"
+msgstr ""
+"%(shop_name)s: Erinnerung an Ihren Termin. %(service)s bei %(barber)s am "
+"%(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
+
+#, python-format
+msgid "Please confirm your details at %(shop_name)s"
+msgstr "Bitte bestätigen Sie Ihre Angaben bei %(shop_name)s"
+
+#, python-format
+msgid ""
+"Open this link to confirm who you are. It is valid for %(minutes)s minutes."
+msgstr ""
+"Öffnen Sie diesen Link, um zu bestätigen, wer Sie sind. Er ist %(minutes)s "
+"Minuten gültig."
+
+#, python-format
+msgid ""
+"%(shop_name)s: Your code is %(code)s. It is valid for %(minutes)s minutes."
+msgstr ""
+"%(shop_name)s: Ihr Code lautet %(code)s. Er ist %(minutes)s Minuten gültig."
 
 msgid "Language"
 msgstr "Sprache"

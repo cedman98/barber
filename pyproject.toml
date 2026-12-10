@@ -10,6 +10,7 @@ dependencies = [
     "whitenoise",
     "gunicorn",
     "django-modeltranslation>=0.20.6",
+    "phonenumbers",
 ]
 
 [dependency-groups]

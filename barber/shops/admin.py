@@ -71,6 +71,7 @@ class ShopAdmin(admin.ModelAdmin):
                     "minimum_notice_minutes",
                     "booking_horizon_days",
                     "cancellation_cutoff_hours",
+                    "reminders_enabled",
                 )
             },
         ),

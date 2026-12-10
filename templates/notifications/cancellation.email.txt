@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with shop_name=shop.name %}Your Appointment at {{ shop_name }} was cancelled{% endblocktranslate %}
+
+{% blocktranslate trimmed with shop_name=shop.name %}Your Appointment at {{ shop_name }} was cancelled. This is the Appointment that was cancelled.{% endblocktranslate %}
+
+{% include "notifications/_details.txt" %}{% endautoescape %}

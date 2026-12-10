@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with shop_name=shop.name %}Please confirm your details at {{ shop_name }}{% endblocktranslate %}
+
+{% blocktranslate trimmed %}Open this link to confirm who you are. It is valid for {{ minutes }} minutes.{% endblocktranslate %}
+
+{{ link }}{% endautoescape %}

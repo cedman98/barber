@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with shop_name=shop.name %}{{ shop_name }}: Your Appointment is booked. {{ service }} with {{ barber }} on {{ date }} at {{ time }}. To change or cancel it: {{ manage_url }}{% endblocktranslate %}{% endautoescape %}

@@ -5,8 +5,10 @@ from django.contrib.postgres.fields import DateTimeRangeField, RangeBoundary, Ra
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F, Func, Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from barber.clients.models import Client, Language
 from barber.shops.models import Barber, OpeningHours, Service
 from barber.tenancy.context import get_current_shop, shop_context
 from barber.tenancy.models import ShopOwnedModel
@@ -159,6 +161,24 @@ class Appointment(ShopOwnedModel):
     )
     source = models.CharField(_("source"), max_length=20, choices=Source.choices)
     note = models.TextField(_("Appointment Note"), blank=True)
+    # The Client stays optional (Staff Entries) and is dropped, not the Appointment, when the
+    # Client is deleted (clients spec, section 7).
+    client = models.ForeignKey(
+        Client,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="appointments",
+        verbose_name=_("Client"),
+    )
+    language = models.CharField(
+        _("language"), max_length=5, choices=Language.choices, default=Language.DE
+    )
+    # When it was made or last rescheduled, which decides whether it gets a Reminder (clients
+    # spec, section 5).
+    booked_at = models.DateTimeField(_("booked at"), default=timezone.now)
+    # The start time a Reminder was last made for; a reschedule makes a new Reminder due.
+    reminded_for = models.DateTimeField(_("reminded for"), null=True, blank=True, editable=False)
 
     class Meta(ShopOwnedModel.Meta):
         verbose_name = _("Appointment")

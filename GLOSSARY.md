@@ -99,6 +99,22 @@ An Appointment that a Barber creates or moves at the Shop rather than a Client o
 **Completed** / **Cancelled** / **No-show**:
 The final outcome of every Appointment: served, called off by the Client or Shop, or missed without cancelling.
 
+**Verification**:
+How a Client confirms who they are before booking online: a code by SMS or a link by email, by their choice.
+
+**Verified Device**:
+A device on which a Client has passed Verification in the last 90 days, so they can book again without it.
+
+**Manage Link**:
+A private link in every Message about an Appointment, through which the Client can see, cancel or reschedule it without an account.
+
+**Message**:
+An SMS or email the platform sends to a Client: a Confirmation, Change, Cancellation or Reminder.
+_Avoid_: Notification (for the thing the Client receives), text
+
+**Reminder**:
+A Message sent 24 hours before an Appointment. Each Shop can switch Reminders off.
+
 **Client Note**:
 A Barber-written, internal note about a Client that persists across visits, such as preferred cut or style. Never shown to the Client in the product.
 _Avoid_: Profile, comment

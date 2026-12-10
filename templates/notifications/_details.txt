@@ -1,0 +1,5 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed %}Service: {{ service }}{% endblocktranslate %}
+{% blocktranslate trimmed %}Barber: {{ barber }}{% endblocktranslate %}
+{% blocktranslate trimmed %}Date: {{ date }}{% endblocktranslate %}
+{% blocktranslate trimmed %}Time: {{ time }}{% endblocktranslate %}
+{% blocktranslate trimmed %}Your Appointment, to change or cancel it: {{ manage_url }}{% endblocktranslate %}{% endautoescape %}

@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with shop_name=shop.name %}{{ shop_name }}: Your Appointment was cancelled. It was {{ service }} with {{ barber }} on {{ date }} at {{ time }}. Your Appointment: {{ manage_url }}{% endblocktranslate %}{% endautoescape %}
