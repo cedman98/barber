@@ -1,0 +1,47 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "New Appointment" %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "New Appointment" %}</h1>
+  {% if warnings and existing_client %}
+    <p class="notice">{% blocktranslate with name=existing_client.name %}This phone number already belongs to the existing Client {{ name }}. That Client is used for this Appointment.{% endblocktranslate %}</p>
+  {% endif %}
+  {% if warnings %}{% url 'counter:entry_new' as confirm_action %}{% include "counter/_warnings.html" %}{% endif %}
+
+  <form method="post" class="entry">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>{{ form.service.label_tag }} {{ form.service }} {{ form.service.errors }}</p>
+    <p>{{ form.barber.label_tag }} {{ form.barber }} {{ form.barber.errors }}</p>
+    <p>{{ form.date.label_tag }} {{ form.date }} {{ form.date.errors }}</p>
+    <p>{{ form.time.label_tag }} {{ form.time }} {{ form.time.errors }}</p>
+
+    <fieldset>
+      <legend>{% translate "Client (optional)" %}</legend>
+      <p>
+        <label for="id_q">{% translate "Search by name or phone" %}</label>
+        <input type="search" name="q" id="id_q" value="{{ query }}">
+        <button type="submit" name="find" value="1" formnovalidate>{% translate "Find" %}</button>
+      </p>
+      {% if searched and query and not client_options %}<p class="empty">{% translate "No Client found." %}</p>{% endif %}
+      <p>
+        <label for="id_client">{% translate "Client" %}</label>
+        <select name="client" id="id_client">
+          <option value="">{% translate "No Client" %}</option>
+          {% for client in client_options %}
+            <option value="{{ client.pk }}"{% if client.pk|stringformat:"s" == form.client.value|stringformat:"s" %} selected{% endif %}>{{ client.name }}, {{ client.phone }}</option>
+          {% endfor %}
+        </select>
+        {{ form.client.errors }}
+      </p>
+      <p>{% translate "Or a new Client:" %}</p>
+      <p>{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</p>
+      <p>{{ form.phone.label_tag }} {{ form.phone }} {{ form.phone.errors }}</p>
+    </fieldset>
+
+    <p>{{ form.note.label_tag }} {{ form.note }} {{ form.note.errors }}</p>
+    <button type="submit">{% translate "Check and save" %}</button>
+  </form>
+{% endblock %}

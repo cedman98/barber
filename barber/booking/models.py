@@ -179,6 +179,11 @@ class Appointment(ShopOwnedModel):
     booked_at = models.DateTimeField(_("booked at"), default=timezone.now)
     # The start time a Reminder was last made for; a reschedule makes a new Reminder due.
     reminded_for = models.DateTimeField(_("reminded for"), null=True, blank=True, editable=False)
+    # When staff recorded the outcome (Completed or No-show). It decides whether the outcome can
+    # still be corrected: only on the same local day (counter spec, section 4).
+    outcome_at = models.DateTimeField(
+        _("outcome recorded at"), null=True, blank=True, editable=False
+    )
 
     class Meta(ShopOwnedModel.Meta):
         verbose_name = _("Appointment")

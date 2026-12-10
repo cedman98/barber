@@ -1,0 +1,37 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Counter" %}{% endblock %} – {{ shop.name }}</title>
+  <link rel="stylesheet" href="{% static 'counter/counter.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="shop-name">{{ shop.name }}</strong>
+    {% block nav %}
+    <nav class="mainnav">
+      <a href="{% url 'counter:today' %}">{% translate "Today" %}</a>
+      <a href="{% url 'counter:entry_new' %}">{% translate "New Appointment" %}</a>
+      <a href="{% url 'counter:clients' %}">{% translate "Clients" %}</a>
+      <a href="{% url 'counter:needs_outcome' %}">{% translate "Needs an outcome" %}{% if needs_outcome_count %} <span class="badge">{{ needs_outcome_count }}</span>{% endif %}</a>
+    </nav>
+    {% endblock %}
+    <span class="topbar-end">
+      {% for link in language_links %}<a href="{{ link.href }}" hreflang="{{ link.code }}"{% if link.code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ link.code|upper }}</a>{% endfor %}
+      {% block logout %}
+      <form method="post" action="{% url 'counter:logout' %}" class="inline">{% csrf_token %}<button type="submit">{% translate "Log out" %}</button></form>
+      {% endblock %}
+    </span>
+  </header>
+  {% if messages %}
+  <ul class="messages" role="status">
+    {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Clients" %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Clients" %}</h1>
+  <form method="get" action="{% url 'counter:clients' %}">
+    <label for="id_q">{% translate "Search by name or phone" %}</label>
+    <input type="search" name="q" id="id_q" value="{{ query }}" autofocus>
+    <button type="submit">{% translate "Search" %}</button>
+  </form>
+  {% if query %}
+    <ul class="rows">
+      {% for client in clients %}
+        <li><a href="{% url 'counter:client' client.pk %}">{{ client.name }}, {{ client.phone }}</a></li>
+      {% empty %}
+        <li class="empty">{% translate "No Client found." %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Counter login" %}{% endblock %}
+{% block nav %}{% endblock %}
+{% block logout %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="login">
+    {% csrf_token %}
+    <h1>{% translate "Counter login" %}</h1>
+    {% if locked %}
+      <p class="error" role="alert">{% translate "Too many wrong passwords. Please try again in 15 minutes." %}</p>
+    {% elif wrong %}
+      <p class="error" role="alert">{% translate "That password is not right." %}</p>
+    {% endif %}
+    <p>
+      <label for="id_password">{% translate "Password" %}</label>
+      <input type="password" name="password" id="id_password" autocomplete="current-password" autofocus required>
+    </p>
+    <button type="submit">{% translate "Log in" %}</button>
+  </form>
+{% endblock %}

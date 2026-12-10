@@ -1,15 +1,17 @@
 """At most 10 Verification starts per IP address per Shop per hour, across phones
 (docs/specs/online-booking.md, section 5). It sits on top of the per-phone limit of 3.
 
-Kept in the cache as the times of the starts within the last hour. Every attempt to start a
-Verification counts, whatever its outcome (even one refused with "choose SMS"), so that probing
-phones is limited too. A form with an error never gets that far and uses none of it.
+Kept in the database (``LimitHit``) as the times of the starts within the last hour, so a restart
+does not reset it and all server processes share it. Every attempt to start a Verification counts,
+whatever its outcome (even one refused with "choose SMS"), so that probing phones is limited too.
+A form with an error never gets that far and uses none of it.
 """
 
 import datetime
 
 from django.conf import settings
-from django.core.cache import cache
+
+from .models import LimitHit
 
 MAX_STARTS_PER_HOUR = 10
 ONE_HOUR = datetime.timedelta(hours=1)
@@ -24,19 +26,20 @@ def client_ip(request):
     return request.META.get("REMOTE_ADDR", "")
 
 
-def _key(shop, ip):
-    return f"booking:verification-starts:{shop.pk}:{ip}"
+def hits(kind, ip):
+    """The recorded events of this kind from this address (of the current Shop)."""
+    return LimitHit.objects.filter(kind=kind, ip=ip)
 
 
-def _recent(shop, ip, now):
-    cutoff = (now - ONE_HOUR).timestamp()
-    return [stamp for stamp in cache.get(_key(shop, ip), []) if stamp > cutoff]
+def record(kind, ip, now):
+    LimitHit.objects.create(kind=kind, ip=ip, at=now)
 
 
 def count_start(shop, ip, now):
     """Count one attempt to start a Verification. False if the IP has used up its hour."""
-    recent = _recent(shop, ip, now)
-    if len(recent) >= MAX_STARTS_PER_HOUR:
+    kind = LimitHit.Kind.VERIFICATION_START
+    hits(kind, ip).filter(at__lte=now - ONE_HOUR).delete()
+    if hits(kind, ip).filter(at__gt=now - ONE_HOUR).count() >= MAX_STARTS_PER_HOUR:
         return False
-    cache.set(_key(shop, ip), [*recent, now.timestamp()], timeout=int(ONE_HOUR.total_seconds()))
+    record(kind, ip, now)
     return True
