@@ -23,7 +23,7 @@
           <p>
             <strong>{{ walk_in.name|default:_("Walk-in") }}</strong>
             <span class="meta">{{ walk_in.service.name }}, {{ walk_in.barber.name }},
-              {% if entry.estimated_start %}{{ entry.estimated_start|time:"H:i" }}{% else %}{% translate "not today" %}{% endif %}</span>
+              {% if entry.estimated_start %}{% blocktranslate with time=entry.estimated_start|time:"H:i" %}about {{ time }}{% endblocktranslate %}{% else %}{% translate "not today" %}{% endif %}</span>
           </p>
           <button type="submit" name="action" value="start">{% translate "Start" %}</button>
           <button type="submit" name="action" value="up" aria-label="{% translate 'Move up' %}">&uarr;</button>

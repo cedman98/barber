@@ -27,6 +27,6 @@
     <div id="columns" hx-get="{% url 'counter:today_columns' %}?date={{ day|date:'Y-m-d' }}" hx-trigger="every 30s [!document.hidden &amp;&amp; !document.querySelector('input:focus, select:focus, textarea:focus')]" hx-swap="innerHTML">
       {% include "counter/_columns.html" %}
     </div>
-    <aside id="queue" class="queue" hx-get="{% url 'counter:queue' %}" hx-trigger="load, every 30s [!document.hidden &amp;&amp; !document.querySelector('#queue :focus, #queue input:not(:placeholder-shown)')]" hx-swap="innerHTML"></aside>
+    <aside id="queue" class="queue" hx-get="{% url 'counter:queue' %}" hx-trigger="load, every 30s [!document.hidden &amp;&amp; !document.querySelector('#queue :focus, #queue input[placeholder]:not(:placeholder-shown)')]" hx-swap="innerHTML"></aside>
   </div>
 {% endblock %}

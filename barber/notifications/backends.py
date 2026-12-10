@@ -18,3 +18,14 @@ class RecordingBackend(NotificationBackend):
 
     def send(self, message):
         return None
+
+
+class ConsoleBackend(NotificationBackend):
+    """Development only: prints the real text, so codes and links can be used locally.
+
+    Stored Messages have secrets blanked, so without this a developer could not finish a booking.
+    Never in production: config.settings.checks refuses it there.
+    """
+
+    def send(self, message):
+        print(f"--- {message.channel} to {message.to}: {message.subject}\n{message.body}\n---")

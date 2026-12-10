@@ -258,14 +258,16 @@ def test_the_invalid_link_page_is_never_cached(world, web):
     assert "no-store" in response.get("Cache-Control", "")
 
 
-def test_the_referrer_policy_is_set_explicitly_to_no_referrer(settings):
-    assert settings.SECURE_REFERRER_POLICY == "no-referrer"
+def test_the_referrer_policy_keeps_addresses_on_the_shops_own_site(settings):
+    """same-origin, not no-referrer: no-referrer makes browsers post "Origin: null", which
+    Django's CSRF check refuses, so no form would work in a real browser."""
+    assert settings.SECURE_REFERRER_POLICY == "same-origin"
 
 
-def test_booking_pages_send_the_no_referrer_header(world, web, committed):
+def test_booking_pages_send_the_same_origin_referrer_header(world, web, committed):
     for name, response in _sensitive_pages(world, web, committed):
-        assert response.get("Referrer-Policy") == "no-referrer", name
-    assert get(web, url("booking:services")).get("Referrer-Policy") == "no-referrer"
+        assert response.get("Referrer-Policy") == "same-origin", name
+    assert get(web, url("booking:services")).get("Referrer-Policy") == "same-origin"
 
 
 # --- Fix 5: privacy URL -------------------------------------------------------------------------
