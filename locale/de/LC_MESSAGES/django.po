@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:05+0100\n"
+"POT-Creation-Date: 2026-12-10 09:01+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -165,11 +165,70 @@ msgstr "Sprache"
 msgid "booked at"
 msgstr "Gebucht am"
 
+msgid "reminded for"
+msgstr "Erinnerung für"
+
 msgid "Appointment"
 msgstr "Termin"
 
 msgid "Appointments"
 msgstr "Termine"
+
+msgid ""
+"Just taken: somebody else booked that time a moment ago. Please pick another."
+msgstr ""
+"Gerade vergeben: Jemand anderes hat diese Zeit soeben gebucht. Bitte wählen "
+"Sie eine andere."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Email (optional)"
+msgstr "E-Mail (optional)"
+
+msgid "How should we contact you?"
+msgstr "Wie sollen wir Sie erreichen?"
+
+msgid "Note for your Barber (optional)"
+msgstr "Hinweis für Ihren Barber (optional)"
+
+msgid "Please enter a valid phone number, for example 0151 12345678."
+msgstr ""
+"Bitte geben Sie eine gültige Telefonnummer ein, zum Beispiel 0151 12345678."
+
+msgid "Please enter your email address to be contacted by email."
+msgstr ""
+"Bitte geben Sie Ihre E-Mail-Adresse an, damit wir Sie per E-Mail erreichen "
+"können."
+
+msgid "Code"
+msgstr "Code"
+
+msgid "To use this email address, please choose SMS and confirm with the code."
+msgstr ""
+"Um diese E-Mail-Adresse zu verwenden, wählen Sie bitte SMS und bestätigen "
+"Sie mit dem Code."
+
+msgid "That code is not right. Please check it and try again."
+msgstr ""
+"Dieser Code ist nicht richtig. Bitte prüfen Sie ihn und versuchen Sie es "
+"erneut."
+
+msgid ""
+"This code has expired. Go back and send your details again for a new one."
+msgstr ""
+"Dieser Code ist abgelaufen. Gehen Sie zurück und senden Sie Ihre Angaben "
+"erneut, um einen neuen zu erhalten."
+
+msgid ""
+"This code can no longer be used. Go back and send your details again for a "
+"new one."
+msgstr ""
+"Dieser Code kann nicht mehr verwendet werden. Gehen Sie zurück und senden "
+"Sie Ihre Angaben erneut, um einen neuen zu erhalten."
 
 msgid "German"
 msgstr "Deutsch"
@@ -198,15 +257,23 @@ msgstr "E-Mail"
 msgid "channel"
 msgstr "Kanal"
 
+msgid "phone verified"
+msgstr "Telefonnummer bestätigt"
+
 msgid "created at"
 msgstr "Erstellt am"
 
 msgid "Clients"
 msgstr "Kunden"
 
+msgid "Enter a valid phone number."
+msgstr "Geben Sie eine gültige Telefonnummer ein."
+
+msgid "A Client with this phone number already exists."
+msgstr "Ein Kunde mit dieser Telefonnummer existiert bereits."
+
 msgid "An email address is needed to hear from the Shop by email."
-msgstr ""
-"Eine E-Mail-Adresse ist nötig, um vom Shop per E-Mail zu hören."
+msgstr "Eine E-Mail-Adresse ist nötig, um vom Shop per E-Mail zu hören."
 
 msgid "text"
 msgstr "Text"
@@ -319,6 +386,12 @@ msgstr "Dieselbe Domain ist mehrfach aufgeführt."
 msgid "A Shop can have only one primary domain."
 msgstr "Ein Shop kann nur eine Hauptdomain haben."
 
+msgid "plan"
+msgstr "Tarif"
+
+msgid "Contact"
+msgstr "Kontakt"
+
 msgid "Booking settings"
 msgstr "Buchungseinstellungen"
 
@@ -330,6 +403,21 @@ msgstr "Design"
 
 msgid "Which Site template folder renders this Shop."
 msgstr "Welcher Template-Ordner der Site diesen Shop darstellt."
+
+msgid "Site Plan"
+msgstr "Site-Tarif"
+
+msgid "Booking Plan"
+msgstr "Buchungstarif"
+
+msgid "address"
+msgstr "Adresse"
+
+msgid "privacy page (Datenschutz) URL"
+msgstr "Adresse der Datenschutzseite"
+
+msgid "The booking pages link to it."
+msgstr "Die Buchungsseiten verlinken darauf."
 
 msgid "time zone"
 msgstr "Zeitzone"
@@ -510,6 +598,211 @@ msgid "There are no Shops yet."
 msgstr "Es gibt noch keine Shops."
 
 #, python-format
+msgid ""
+"Appointments can be changed or cancelled online up to %(hours)s hours before "
+"they start. That time has passed, so please call the Shop."
+msgstr ""
+"Termine können online bis %(hours)s Stunden vor Beginn geändert oder "
+"abgesagt werden. Diese Zeit ist vorbei, bitte rufen Sie den Shop an."
+
+msgid "Any Barber"
+msgstr "Beliebiger Barber"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Time"
+msgstr "Uhrzeit"
+
+msgid "Price"
+msgstr "Preis"
+
+msgid "Choose a Barber"
+msgstr "Barber wählen"
+
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s Min."
+
+msgid "Choose another Service"
+msgstr "Andere Leistung wählen"
+
+msgid "Book an Appointment"
+msgstr "Termin buchen"
+
+#, python-format
+msgid "Back to %(shop_name)s"
+msgstr "Zurück zu %(shop_name)s"
+
+msgid "Privacy policy (Datenschutz)"
+msgstr "Datenschutzerklärung"
+
+msgid "Choose a day"
+msgstr "Tag wählen"
+
+msgid "no free times"
+msgstr "keine freien Zeiten"
+
+msgid "Choose another Barber"
+msgstr "Anderen Barber wählen"
+
+msgid "Your details"
+msgstr "Ihre Angaben"
+
+msgid "Choose another time"
+msgstr "Andere Zeit wählen"
+
+#, python-format
+msgid ""
+"%(shop_name)s stores your name, phone number and, if you give it, your email "
+"address, together with your Appointments. We use them only to confirm and "
+"manage your Appointments and to contact you about them. Nothing is passed on "
+"to anyone else."
+msgstr ""
+"%(shop_name)s speichert Ihren Namen, Ihre Telefonnummer und, falls Sie sie "
+"angeben, Ihre E-Mail-Adresse zusammen mit Ihren Terminen. Wir verwenden sie "
+"nur, um Ihre Termine zu bestätigen und zu verwalten und Sie dazu zu "
+"kontaktieren. Nichts davon wird an Dritte weitergegeben."
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Your Appointment is booked"
+msgstr "Ihr Termin ist gebucht"
+
+msgid ""
+"A Message with a link to change or cancel your Appointment is on its way."
+msgstr ""
+"Eine Nachricht mit einem Link zum Ändern oder Absagen Ihres Termins ist "
+"unterwegs."
+
+msgid "Your Appointment"
+msgstr "Ihr Termin"
+
+msgid "Your Appointment was moved. A Message with the new time is on its way."
+msgstr ""
+"Ihr Termin wurde verschoben. Eine Nachricht mit der neuen Zeit ist unterwegs."
+
+msgid "Change the time"
+msgstr "Zeit ändern"
+
+msgid "Cancel the Appointment"
+msgstr "Termin absagen"
+
+msgid "Cancel your Appointment?"
+msgstr "Termin absagen?"
+
+msgid "Yes, cancel the Appointment"
+msgstr "Ja, Termin absagen"
+
+msgid "No, keep it"
+msgstr "Nein, behalten"
+
+msgid "Your Appointment was cancelled"
+msgstr "Ihr Termin wurde abgesagt"
+
+msgid "A Message confirming the cancellation is on its way."
+msgstr "Eine Nachricht zur Bestätigung der Absage ist unterwegs."
+
+msgid "Book a new Appointment"
+msgstr "Neuen Termin buchen"
+
+msgid "This link no longer works"
+msgstr "Dieser Link funktioniert nicht mehr"
+
+msgid "Please call the Shop if you need to change or cancel an Appointment."
+msgstr ""
+"Bitte rufen Sie den Shop an, wenn Sie einen Termin ändern oder absagen "
+"möchten."
+
+msgid "There are no free times left on this day."
+msgstr "An diesem Tag sind keine Zeiten mehr frei."
+
+msgid "Choose another day"
+msgstr "Anderen Tag wählen"
+
+msgid "Back to my Appointment"
+msgstr "Zurück zu meinem Termin"
+
+msgid "Choose a Service"
+msgstr "Leistung wählen"
+
+msgid "There is nothing to book online yet. Please call us."
+msgstr "Online kann noch nichts gebucht werden. Bitte rufen Sie uns an."
+
+msgid "Choose a time"
+msgstr "Zeit wählen"
+
+msgid "Too many attempts"
+msgstr "Zu viele Versuche"
+
+msgid ""
+"We have sent several codes already. Please wait an hour and try again, or "
+"call us to book."
+msgstr ""
+"Wir haben bereits mehrere Codes gesendet. Bitte warten Sie eine Stunde und "
+"versuchen Sie es erneut, oder rufen Sie uns an, um zu buchen."
+
+msgid "Enter your code"
+msgstr "Code eingeben"
+
+msgid ""
+"We sent a 6-digit code by SMS to the phone number you gave. It is valid for "
+"10 minutes."
+msgstr ""
+"Wir haben einen 6-stelligen Code per SMS an die angegebene Telefonnummer "
+"gesendet. Er ist 10 Minuten gültig."
+
+msgid "Book now"
+msgstr "Jetzt buchen"
+
+msgid "Check your email"
+msgstr "Prüfen Sie Ihre E-Mails"
+
+msgid ""
+"We sent you an email with a link. Open it in this browser to book your "
+"Appointment. The link is valid for 10 minutes."
+msgstr ""
+"Wir haben Ihnen eine E-Mail mit einem Link gesendet. Öffnen Sie ihn in "
+"diesem Browser, um Ihren Termin zu buchen. Der Link ist 10 Minuten gültig."
+
+msgid "Change my details or send a new code"
+msgstr "Angaben ändern oder neuen Code senden"
+
+msgid "Confirm your booking"
+msgstr "Buchung bestätigen"
+
+msgid "Press the button to book your Appointment."
+msgstr "Drücken Sie den Knopf, um Ihren Termin zu buchen."
+
+msgid "Confirm booking"
+msgstr "Buchung bestätigen"
+
+msgid "This link does not work"
+msgstr "Dieser Link funktioniert nicht"
+
+msgid ""
+"The link has expired, was already used, or was replaced by a newer one. "
+"Please send your details again to get a new one."
+msgstr ""
+"Der Link ist abgelaufen, wurde bereits verwendet oder durch einen neueren "
+"ersetzt. Bitte senden Sie Ihre Angaben erneut, um einen neuen zu erhalten."
+
+msgid "Send my details again"
+msgstr "Angaben erneut senden"
+
+msgid "Please open the link in the same browser"
+msgstr "Bitte öffnen Sie den Link im selben Browser"
+
+msgid ""
+"To book your Appointment, open the link from the email in the browser where "
+"you chose your time. If you cannot, start again here."
+msgstr ""
+"Um Ihren Termin zu buchen, öffnen Sie den Link aus der E-Mail in dem "
+"Browser, in dem Sie Ihre Zeit gewählt haben. Falls das nicht geht, beginnen "
+"Sie hier von vorn."
+
+#, python-format
 msgid "Service: %(service)s"
 msgstr "Leistung: %(service)s"
 
@@ -619,10 +912,6 @@ msgstr "Sprache"
 
 msgid "Closed"
 msgstr "Geschlossen"
-
-#, python-format
-msgid "%(minutes)s min"
-msgstr "%(minutes)s Min."
 
 msgid "No services yet."
 msgstr "Noch keine Leistungen."

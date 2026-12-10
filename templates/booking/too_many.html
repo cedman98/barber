@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Too many attempts" %}</h2>
+  <p>{% translate "We have sent several codes already. Please wait an hour and try again, or call us to book." %}</p>
+  {% include "booking/_contact.html" %}
+{% endblock %}

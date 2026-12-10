@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "This link does not work" %}</h2>
+  <p>{% translate "The link has expired, was already used, or was replaced by a newer one. Please send your details again to get a new one." %}</p>
+  <p><a href="{{ details_path }}">{% translate "Send my details again" %}</a></p>
+{% endblock %}

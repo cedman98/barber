@@ -1,0 +1,21 @@
+{% extends base_template %}
+{% load i18n static %}
+
+{% block title %}{% block booking_title %}{% translate "Book an Appointment" %}{% endblock %} – {{ shop.name }}{% endblock %}
+
+{% block design_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'booking/booking.css' %}">{% endblock %}
+
+{# The Site's alternate-language links point at its home page, not at a booking step. #}
+{% block alternate_links %}{% endblock %}
+
+{% block book_button %}{% endblock %}
+
+{% block content %}
+  <div class="booking">
+    <p class="booking-back"><a href="{% url 'home' %}">{% blocktranslate with shop_name=shop.name %}Back to {{ shop_name }}{% endblocktranslate %}</a></p>
+    {% block booking_content %}{% endblock %}
+    {% if shop.privacy_url %}
+      <p class="booking-privacy"><a href="{{ shop.privacy_url }}">{% translate "Privacy policy (Datenschutz)" %}</a></p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Confirm your booking" %}</h2>
+  <p>{% translate "Press the button to book your Appointment." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="submit" value="{% translate 'Confirm booking' %}">
+  </form>
+{% endblock %}

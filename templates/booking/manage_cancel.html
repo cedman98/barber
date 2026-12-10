@@ -1,0 +1,16 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Cancel your Appointment?" %}</h2>
+  {% include "booking/_summary.html" with service=appointment.service barber=appointment.barber price_low=appointment.price price_high=appointment.price %}
+  {% if may_change %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">{% translate "Yes, cancel the Appointment" %}</button>
+    </form>
+    <p><a href="{% url 'booking:manage' token %}">{% translate "No, keep it" %}</a></p>
+  {% else %}
+    {% include "booking/_cutoff.html" %}
+  {% endif %}
+{% endblock %}

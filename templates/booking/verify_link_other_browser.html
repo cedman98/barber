@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Please open the link in the same browser" %}</h2>
+  <p>{% translate "To book your Appointment, open the link from the email in the browser where you chose your time. If you cannot, start again here." %}</p>
+  <p><a href="{% url 'booking:services' %}">{% translate "Book an Appointment" %}</a></p>
+{% endblock %}

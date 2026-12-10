@@ -307,13 +307,18 @@ def _slots(shop, service, barbers, terms, day, now, exclude_pk=None):
     return sorted(found)
 
 
-def slots(service, day, barber=None, now=None):
-    """Start times that can be booked online on a local date, for one Barber or any Barber."""
+def slots(service, day, barber=None, now=None, ignoring=None):
+    """Start times that can be booked online on a local date, for one Barber or any Barber.
+
+    ``ignoring`` is an Appointment to leave out, as if it were not there: a Client moving their
+    own Appointment is offered times that overlap it. Nothing is changed on it.
+    """
     shop = require_current_shop()
-    _check_same_shop(shop, service, barber)
+    _check_same_shop(shop, service, barber, ignoring)
     barbers = [barber] if barber is not None else list(Barber.objects.all())
     terms = _terms_by_barber(service, barbers)
-    return _slots(shop, service, barbers, terms, day, _utc(now))
+    exclude_pk = ignoring.pk if ignoring is not None else None
+    return _slots(shop, service, barbers, terms, day, _utc(now), exclude_pk)
 
 
 def price_range(service, now=None):
@@ -326,6 +331,16 @@ def price_range(service, now=None):
     if not prices:
         return service.default_price, service.default_price
     return min(prices), max(prices)
+
+
+def offers(service, now=None):
+    """[(Barber, Terms)] in Display Order for the Barbers who currently offer the Service."""
+    shop = require_current_shop()
+    _check_same_shop(shop, service)
+    today = _utc(now).astimezone(_zone(shop)).date()
+    barbers = [barber for barber in Barber.objects.all() if not _has_left(barber, today)]
+    terms = _terms_by_barber(service, barbers)
+    return [(barber, terms[barber.pk]) for barber in barbers if terms[barber.pk].offered]
 
 
 # --- Creating Appointments ----------------------------------------------------------------------

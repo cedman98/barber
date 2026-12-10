@@ -17,6 +17,8 @@ SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
 # Trusts X-Forwarded-Proto from Caddy. gunicorn must only be reachable from Caddy on the
 # internal Docker network, never published directly, or the header could be spoofed.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Caddy sets X-Real-IP to the connecting address, replacing any value a Client sent.
+CLIENT_IP_HEADER = "HTTP_X_REAL_IP"
 SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=31536000)
 # No includeSubDomains and no preload: Shops own their domains and take them with them
 # when they leave (ADR-0008). We must not commit a Shop's subdomains to HTTPS, or put its
