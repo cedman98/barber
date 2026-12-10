@@ -52,6 +52,7 @@ def test_a_client_has_exactly_the_data_the_spec_allows_and_nothing_else(shop):
         "channel",
         "language",
         "created_at",
+        "phone_verified",  # whether an SMS code ever proved the phone (spec section 3)
     }
 
 

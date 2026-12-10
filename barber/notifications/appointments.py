@@ -41,9 +41,15 @@ def _notify(kind, appointment, now):
     client = Client.objects.filter(pk=appointment.client_id).first()
     if client is None:
         return None
+    # A Staff Entry may be for a phone that only an email link has "proven" (someone else's): its
+    # Messages go to the phone unless an SMS code once proved it. Online ones follow the channel.
+    channel = None
+    if appointment.source == Appointment.Source.STAFF and not client.phone_verified:
+        channel = Client.Channel.SMS
     return send(
         kind,
         client=client,
+        channel=channel,
         language=client.language,
         context=context_for(appointment, client, now=now),
         appointment=appointment,
@@ -110,7 +116,12 @@ def send_reminders(*, now):
     )
     sent = 0
     for appointment in due:
-        if _notify(Message.Kind.REMINDER, appointment, now) is not None:
-            Appointment.objects.filter(pk=appointment.pk).update(reminded_for=appointment.starts_at)
+        # Claim it first: the conditional update succeeds for one run only.
+        claimed = (
+            Appointment.objects.filter(pk=appointment.pk, starts_at=appointment.starts_at)
+            .exclude(reminded_for=appointment.starts_at)
+            .update(reminded_for=appointment.starts_at)
+        )
+        if claimed and _notify(Message.Kind.REMINDER, appointment, now) is not None:
             sent += 1
     return sent

@@ -187,7 +187,11 @@ def _client_for(verification):
     if client is None:
         try:
             with transaction.atomic():
-                return Client.objects.create(phone=verification.phone, **values)
+                return Client.objects.create(
+                    phone=verification.phone,
+                    phone_verified=verification.channel == Client.Channel.SMS,
+                    **values,
+                )
         except IntegrityError:
             client = Client.objects.select_for_update().get(phone=verification.phone)
     if verification.channel == Client.Channel.EMAIL:
@@ -200,6 +204,8 @@ def _client_for(verification):
         values.pop("channel")
     for field, value in values.items():
         setattr(client, field, value)
+    if verification.channel == Client.Channel.SMS:
+        client.phone_verified = True
     client.save()
     return client
 

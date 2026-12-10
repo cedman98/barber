@@ -21,6 +21,7 @@ The behavioural contract for Clients, how they identify themselves, Client Notes
 - Codes and link tokens are stored only as hashes.
 - On success the Client is found by phone (and their name, email and choice updated) or created.
 - A link by email proves the email, not the phone. So: a phone that is new at the Shop may verify by email. An existing Client may verify by email only with the email already on file; otherwise they need the SMS code. Changing an existing Client's email or channel needs the SMS code. (Decided 9 Dec 2026, review finding.)
+- A Client records whether their phone has ever been proven by an SMS code. Messages about a Staff Entry go to a Client's email only if their phone has been proven by SMS; otherwise they go by SMS. (Someone could otherwise verify a stranger's new phone with their own email and receive the Manage Links for Appointments staff later make for that stranger.) Messages about an online Appointment follow the channel of whoever booked it.
 - The device is then a Verified Device for 90 days: a returning Client on it skips Verification. The device token is stored only as a hash.
 
 ## 4. Manage Link
@@ -46,7 +47,9 @@ The behavioural contract for Clients, how they identify themselves, Client Notes
 ## 7. Deleting Client data
 - A Client with no Appointment in the last 24 months (and created more than 24 months ago) is deleted with their Client Notes and Verified Devices. Their Appointments stay, without the Client.
 - A Shop can ask for one Client to be deleted at any time; the same applies.
-- Deleting a Client also deletes their Messages. Every Message is deleted 90 days after it was created, whoever it was for.
+- Deleting a Client, by any route (admin, retention, code), also deletes their Messages, their pending Verifications and Verification Messages sent to their phone or email, in one transaction.
+- Manage Links of Appointments that have ended or been deleted are deleted by the daily run.
+- Every Message is deleted 90 days after it was created, whoever it was for.
 - Phones entered by staff (admin, Staff Entry) are normalised the same way, so one person is never two Clients.
 - Deleting runs daily for all Shops (scheduled with production).
 

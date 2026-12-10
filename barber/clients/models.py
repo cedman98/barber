@@ -10,7 +10,8 @@ through the scoped managers, so they can never reach a row of another Shop.
 """
 
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import models, transaction
+from django.db.models import Q
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
@@ -42,6 +43,8 @@ class Client(ShopOwnedModel):
     language = models.CharField(
         _("language"), max_length=5, choices=Language.choices, default=Language.DE
     )
+    # Set once an SMS code has proven the phone. An email link proves only the email.
+    phone_verified = models.BooleanField(_("phone verified"), default=False, editable=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta(ShopOwnedModel.Meta):
@@ -150,3 +153,18 @@ class ManageLink(ShopOwnedModel):
 def forget_devices_of_deleted_client(sender, instance, **kwargs):
     """A deleted Client leaves no Verified Device behind, however they were deleted."""
     VerifiedDevice.objects.filter(client_pk=instance.pk).delete()
+
+
+@receiver(pre_delete, sender=Client)
+def forget_messages_and_verifications_of_deleted_client(sender, instance, **kwargs):
+    """A deleted Client leaves no Message or pending Verification behind, however they were
+    deleted: their Messages, and the Verification Messages and Verifications for their phone or
+    email (which were sent before they were a Client, so are not linked to them)."""
+    from barber.notifications.models import Message
+
+    emails = [instance.email] if instance.email else []
+    with transaction.atomic():
+        Message.objects.filter(
+            Q(client=instance) | Q(kind=Message.Kind.VERIFICATION, to__in=[instance.phone, *emails])
+        ).delete()
+        Verification.objects.filter(Q(phone=instance.phone) | Q(email__in=emails)).delete()

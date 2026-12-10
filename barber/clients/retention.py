@@ -8,13 +8,14 @@ can also have one Client deleted at any time. Runs inside ``shop_context(shop)``
 import datetime
 from zoneinfo import ZoneInfo
 
+from django.db import transaction
 from django.db.models import Exists, OuterRef
 
 from barber.booking.models import Appointment
 from barber.notifications.models import Message
 from barber.tenancy.context import CrossShopAccess, require_current_shop
 
-from .models import Client, Verification, VerifiedDevice
+from .models import Client, ManageLink, Verification, VerifiedDevice
 from .secrets_support import aware_utc
 
 RETENTION_MONTHS = 24
@@ -31,8 +32,9 @@ def delete_client(client):
     shop = require_current_shop()
     if client.shop_id != shop.pk:
         raise CrossShopAccess("The Client belongs to another Shop.")
-    Message.objects.filter(client=client).delete()
-    client.delete()
+    with transaction.atomic():
+        Message.objects.filter(client=client).delete()
+        client.delete()
 
 
 def _months_before(moment, months, zone):
@@ -62,6 +64,10 @@ def purge(*, now):
         delete_client(client)
         count += 1
     VerifiedDevice.objects.filter(expires_at__lt=now).delete()
+    # A Manage Link stops working once its Appointment has ended; also drop those whose
+    # Appointment is gone.
+    live = Appointment.objects.filter(ends_at__gt=now).values("pk")
+    ManageLink.objects.exclude(appointment_pk__in=live).delete()
     Message.objects.filter(created_at__lt=now - MESSAGES_KEPT).delete()
     Verification.objects.filter(expires_at__lt=now - VERIFICATION_KEPT).delete()
     return count

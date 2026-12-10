@@ -105,8 +105,9 @@ def _deliver(message, real, now):
     message.subject, message.body = real
     try:
         import_string(settings.NOTIFICATION_BACKEND)().send(message)
-    except Exception:
-        logger.exception("Sending Message %s failed.", message.pk)
+    except Exception as failure:
+        # Only the class name: a provider's error text often holds the phone or email address.
+        logger.error("Sending Message %s failed (%s).", message.pk, type(failure).__name__)
         message.status = Message.Status.FAILED
     else:
         message.status = Message.Status.SENT
