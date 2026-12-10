@@ -1,0 +1,18 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  {% if by_sms %}
+    <h2>{% translate "Enter your code" %}</h2>
+    <p>{% translate "We sent a 6-digit code by SMS to the phone number you gave. It is valid for 10 minutes." %}</p>
+    <form method="post">
+      {% csrf_token %}
+      {% include "booking/_field.html" with field=form.code %}
+      <button type="submit">{% translate "Book now" %}</button>
+    </form>
+  {% else %}
+    <h2>{% translate "Check your email" %}</h2>
+    <p>{% translate "We sent you an email with a link. Open it in this browser to book your Appointment. The link is valid for 10 minutes." %}</p>
+  {% endif %}
+  <p><a href="{{ details_path }}">{% translate "Change my details or send a new code" %}</a></p>
+{% endblock %}

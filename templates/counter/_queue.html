@@ -1,0 +1,51 @@
+{% load i18n %}
+<h2>{% translate "Queue" %}</h2>
+
+{% for walk_in in in_the_chair %}
+  <form method="post" action="{% url 'counter:walk_in_action' walk_in.pk %}" class="walk-in in-the-chair">
+    {% csrf_token %}
+    <p>
+      <strong>{% translate "In the Chair" %}:</strong> {{ walk_in.name|default:_("Walk-in") }}
+      <span class="meta">{{ walk_in.barber.name }}, {{ walk_in.service.name }}, {% translate "since" %} {{ walk_in.started_at|time:"H:i" }}{% if walk_in.squeeze_in %}, {% translate "Squeeze-in" %}{% endif %}</span>
+    </p>
+    <button type="submit" name="action" value="complete">{% translate "Complete" %}</button>
+    <button type="submit" name="action" value="undo">{% translate "Undo" %}</button>
+  </form>
+{% endfor %}
+
+{% if not waiting %}<p class="empty">{% translate "Nobody is waiting." %}</p>{% endif %}
+<ol class="waiting">
+  {% for entry in waiting %}
+    {% with walk_in=entry.walk_in %}
+      <li>
+        <form method="post" action="{% url 'counter:walk_in_action' walk_in.pk %}" class="walk-in">
+          {% csrf_token %}
+          <p>
+            <strong>{{ walk_in.name|default:_("Walk-in") }}</strong>
+            <span class="meta">{{ walk_in.service.name }}, {{ walk_in.barber.name }},
+              {% if entry.estimated_start %}{% blocktranslate with time=entry.estimated_start|time:"H:i" %}about {{ time }}{% endblocktranslate %}{% else %}{% translate "not today" %}{% endif %}</span>
+          </p>
+          <button type="submit" name="action" value="start">{% translate "Start" %}</button>
+          <button type="submit" name="action" value="up" aria-label="{% translate 'Move up' %}">&uarr;</button>
+          <button type="submit" name="action" value="down" aria-label="{% translate 'Move down' %}">&darr;</button>
+          <button type="submit" name="action" value="leave">{% translate "Left" %}</button>
+          <select name="barber" aria-label="{% translate 'Barber' %}">
+            {% for barber in queue_barbers %}
+              <option value="{{ barber.pk }}"{% if barber.pk == walk_in.barber_id %} selected{% endif %}>{{ barber.name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" formaction="{% url 'counter:walk_in_barber' walk_in.pk %}">{% translate "Change Barber" %}</button>
+        </form>
+      </li>
+    {% endwith %}
+  {% endfor %}
+</ol>
+
+<form method="post" action="{% url 'counter:walk_in_add' %}" class="add-walk-in">
+  {% csrf_token %}
+  <h3>{% translate "Add a Walk-in" %}</h3>
+  <p>{{ walk_in_form.name.label_tag }} {{ walk_in_form.name }}</p>
+  <p>{{ walk_in_form.barber.label_tag }} {{ walk_in_form.barber }}</p>
+  <p>{{ walk_in_form.service.label_tag }} {{ walk_in_form.service }}</p>
+  <button type="submit">{% translate "Add to the Queue" %}</button>
+</form>

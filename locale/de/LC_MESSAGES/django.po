@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:05+0100\n"
+"POT-Creation-Date: 2026-12-10 11:01+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -14,6 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: barber/booking/admin.py:37
 #, python-brace-format
 msgid ""
 "{count} Appointment no longer fits the Rota, Opening Hours, Closures or "
@@ -28,511 +29,1565 @@ msgstr[1] ""
 "{count} Termine passen nicht mehr zu Dienstplan, Öffnungszeiten, "
 "Schließungen oder Abwesenheiten. <a href=\"{url}\">Bitte prüfen Sie sie.</a>"
 
+#: barber/booking/admin.py:73 barber/booking/models.py:90
 msgid "This Rota interval overlaps another one on the same weekday."
 msgstr ""
 "Dieser Dienstplan-Zeitraum überschneidet sich mit einem anderen am selben "
 "Wochentag."
 
+#: barber/booking/admin.py:124 barber/booking/models.py:97
+#: barber/booking/models.py:120 barber/booking/models.py:154
 msgid "starts at"
 msgstr "Beginnt"
 
+#: barber/booking/admin.py:128 barber/booking/models.py:98
+#: barber/booking/models.py:121 barber/booking/models.py:155
 msgid "ends at"
 msgstr "Endet"
 
+#: barber/booking/availability.py:40
 msgid "Not on the start-time grid"
 msgstr "Nicht im Startzeit-Raster"
 
+#: barber/booking/availability.py:41
 msgid "Inside the minimum notice"
 msgstr "Innerhalb der Mindestvorlaufzeit"
 
+#: barber/booking/availability.py:42
 msgid "Beyond the booking horizon"
 msgstr "Jenseits des Buchungszeitraums"
 
+#: barber/booking/availability.py:43 barber/booking/availability.py:54
 msgid "Outside the Barber's Rota"
 msgstr "Außerhalb des Dienstplans des Barbers"
 
+#: barber/booking/availability.py:44 barber/booking/availability.py:55
 msgid "Outside the Opening Hours"
 msgstr "Außerhalb der Öffnungszeiten"
 
+#: barber/booking/availability.py:45 barber/booking/availability.py:56
 msgid "During a Closure"
 msgstr "Während einer Schließung"
 
+#: barber/booking/availability.py:46 barber/booking/availability.py:57
 msgid "During the Barber's Absence"
 msgstr "Während der Abwesenheit des Barbers"
 
+#: barber/booking/availability.py:47
 msgid "Inside the buffer of another Appointment"
 msgstr "Im Puffer eines anderen Termins"
 
+#: barber/booking/availability.py:48
 msgid "The Barber does not offer this Service"
 msgstr "Der Barber bietet diese Leistung nicht an"
 
+#: barber/booking/availability.py:58
 msgid "The Barber has left"
 msgstr "Der Barber ist ausgeschieden"
 
+#: barber/booking/availability.py:59
 msgid "The Barber no longer offers this Service"
 msgstr "Der Barber bietet diese Leistung nicht mehr an"
 
+#: barber/booking/models.py:21 barber/booking/models.py:118
+#: barber/booking/models.py:149 barber/counter/forms.py:37
+#: barber/counter/forms.py:81 barber/queue/models.py:24
+#: barber/shops/models.py:227 barber/shops/models.py:242
+#: templates/booking/_summary.html:6 templates/counter/_queue.html:32
 msgid "Barber"
 msgstr "Barber"
 
+#: barber/booking/models.py:23
 msgid "starts on"
 msgstr "Gilt ab"
 
+#: barber/booking/models.py:26 barber/booking/models.py:46
 msgid "Rota pattern"
 msgstr "Dienstplan-Muster"
 
+#: barber/booking/models.py:27
 msgid "Rota patterns"
 msgstr "Dienstplan-Muster"
 
+#: barber/booking/models.py:48 barber/shops/models.py:142
 msgid "weekday"
 msgstr "Wochentag"
 
+#: barber/booking/models.py:49
 msgid "start"
 msgstr "Beginn"
 
+#: barber/booking/models.py:50
 msgid "end"
 msgstr "Ende"
 
+#: barber/booking/models.py:53
 msgid "Rota interval"
 msgstr "Dienstplan-Zeitraum"
 
+#: barber/booking/models.py:54
 msgid "Rota intervals"
 msgstr "Dienstplan-Zeiträume"
 
+#: barber/booking/models.py:70
 msgid "The end must be after the start."
 msgstr "Das Ende muss nach dem Beginn liegen."
 
+#: barber/booking/models.py:80
 msgid ""
 "A Rota interval must lie within one of the Opening Hours of its weekday."
 msgstr ""
 "Ein Dienstplan-Zeitraum muss innerhalb der Öffnungszeiten seines Wochentags "
 "liegen."
 
+#: barber/booking/models.py:101 templates/counter/_columns.html:12
 msgid "Closure"
 msgstr "Schließung"
 
+#: barber/booking/models.py:102
 msgid "Closures"
 msgstr "Schließungen"
 
+#: barber/booking/models.py:124 templates/counter/_columns.html:15
 msgid "Absence"
 msgstr "Abwesenheit"
 
+#: barber/booking/models.py:125
 msgid "Absences"
 msgstr "Abwesenheiten"
 
+#: barber/booking/models.py:139
 msgid "Booked"
 msgstr "Gebucht"
 
+#: barber/booking/models.py:140 barber/queue/models.py:19
+#: templates/counter/appointment.html:24 templates/counter/appointment.html:39
+#: templates/counter/needs_outcome.html:19
 msgid "Completed"
 msgstr "Abgeschlossen"
 
+#: barber/booking/models.py:141
 msgid "Cancelled"
 msgstr "Storniert"
 
+#: barber/booking/models.py:142 templates/counter/appointment.html:25
+#: templates/counter/appointment.html:40
+#: templates/counter/needs_outcome.html:20
 msgid "No-show"
 msgstr "Nicht erschienen"
 
+#: barber/booking/models.py:145
 msgid "Online"
 msgstr "Online"
 
+#: barber/booking/models.py:146
 msgid "Staff Entry"
 msgstr "Eintrag durch das Personal"
 
+#: barber/booking/models.py:152 barber/counter/forms.py:36
+#: barber/counter/forms.py:82 barber/queue/models.py:27
+#: barber/shops/models.py:196 barber/shops/models.py:248
+#: templates/booking/_summary.html:4
 msgid "Service"
 msgstr "Leistung"
 
+#: barber/booking/models.py:157 barber/queue/models.py:30
+#: barber/shops/models.py:260
 msgid "duration (minutes)"
 msgstr "Dauer (Minuten)"
 
+#: barber/booking/models.py:158 barber/shops/models.py:252
 msgid "price (EUR)"
 msgstr "Preis (EUR)"
 
+#: barber/booking/models.py:160 barber/notifications/models.py:51
+#: barber/queue/models.py:35
 msgid "status"
 msgstr "Status"
 
+#: barber/booking/models.py:162
 msgid "source"
 msgstr "Herkunft"
 
+#: barber/booking/models.py:163 barber/counter/forms.py:42
+#: templates/counter/appointment.html:16
 msgid "Appointment Note"
 msgstr "Terminnotiz"
 
+#: barber/booking/models.py:172 barber/clients/models.py:51
+#: barber/clients/models.py:91 barber/counter/forms.py:38
+#: barber/notifications/models.py:31 templates/counter/appointment.html:14
+#: templates/counter/entry.html:30
 msgid "Client"
 msgstr "Kunde"
 
+#: barber/booking/models.py:175 barber/clients/models.py:44
+#: barber/notifications/models.py:47
 msgid "language"
 msgstr "Sprache"
 
+#: barber/booking/models.py:179
 msgid "booked at"
 msgstr "Gebucht am"
 
+#: barber/booking/models.py:181
+msgid "reminded for"
+msgstr "Erinnerung für"
+
+#: barber/booking/models.py:185
+msgid "outcome recorded at"
+msgstr "Ergebnis erfasst am"
+
+#: barber/booking/models.py:189 barber/notifications/models.py:39
 msgid "Appointment"
 msgstr "Termin"
 
+#: barber/booking/models.py:190
 msgid "Appointments"
 msgstr "Termine"
 
-msgid "German"
-msgstr "Deutsch"
+#: barber/booking_site/common.py:32
+msgid ""
+"Just taken: somebody else booked that time a moment ago. Please pick another."
+msgstr ""
+"Gerade vergeben: Jemand anderes hat diese Zeit soeben gebucht. Bitte wählen "
+"Sie eine andere."
 
-msgid "English"
-msgstr "English"
-
-msgid "SMS"
-msgstr "SMS"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "name"
+#: barber/booking_site/forms.py:11 barber/counter/forms.py:78
+#: barber/counter/forms.py:79 barber/counter/forms.py:101
+msgid "Name"
 msgstr "Name"
 
-msgid "phone"
+#: barber/booking_site/forms.py:12 templates/counter/client.html:10
+msgid "Phone"
 msgstr "Telefon"
 
-msgid "International format."
-msgstr "Internationales Format."
+#: barber/booking_site/forms.py:13
+msgid "Email (optional)"
+msgstr "E-Mail (optional)"
 
-msgid "email"
-msgstr "E-Mail"
+#: barber/booking_site/forms.py:15
+msgid "How should we contact you?"
+msgstr "Wie sollen wir Sie erreichen?"
 
-msgid "channel"
-msgstr "Kanal"
+#: barber/booking_site/forms.py:21
+msgid "Note for your Barber (optional)"
+msgstr "Hinweis für Ihren Barber (optional)"
 
-msgid "created at"
-msgstr "Erstellt am"
-
-msgid "Clients"
-msgstr "Kunden"
-
-msgid "An email address is needed to hear from the Shop by email."
+#: barber/booking_site/forms.py:32
+msgid "Please enter a valid phone number, for example 0151 12345678."
 msgstr ""
-"Eine E-Mail-Adresse ist nötig, um vom Shop per E-Mail zu hören."
+"Bitte geben Sie eine gültige Telefonnummer ein, zum Beispiel 0151 12345678."
 
-msgid "text"
-msgstr "Text"
+#: barber/booking_site/forms.py:38
+msgid "Please enter your email address to be contacted by email."
+msgstr ""
+"Bitte geben Sie Ihre E-Mail-Adresse an, damit wir Sie per E-Mail erreichen "
+"können."
 
-msgid "updated at"
-msgstr "Geändert am"
+#: barber/booking_site/forms.py:44
+msgid "Code"
+msgstr "Code"
 
-msgid "Client Note"
-msgstr "Kundennotiz"
+#: barber/booking_site/models.py:17
+msgid "Wrong Counter Login password"
+msgstr "Falsches Passwort des Theken-Logins"
 
-msgid "Client Notes"
-msgstr "Kundennotizen"
+#: barber/booking_site/models.py:18
+msgid "Verification start"
+msgstr "Start einer Bestätigung"
 
-msgid "Verification"
-msgstr "Bestätigung"
-
-msgid "Verifications"
-msgstr "Bestätigungen"
-
-msgid "Verified Device"
-msgstr "Bestätigtes Gerät"
-
-msgid "Verified Devices"
-msgstr "Bestätigte Geräte"
-
-msgid "Manage Link"
-msgstr "Verwaltungslink"
-
-msgid "Manage Links"
-msgstr "Verwaltungslinks"
-
-msgid "Confirmation"
-msgstr "Bestätigung"
-
-msgid "Change"
-msgstr "Änderung"
-
-msgid "Cancellation"
-msgstr "Absage"
-
-msgid "Reminder"
-msgstr "Erinnerung"
-
-msgid "Queued"
-msgstr "In Warteschlange"
-
-msgid "Sent"
-msgstr "Gesendet"
-
-msgid "Failed"
-msgstr "Fehlgeschlagen"
-
-msgid "to"
-msgstr "An"
-
+#: barber/booking_site/models.py:20 barber/notifications/models.py:46
 msgid "kind"
 msgstr "Art"
 
+#: barber/booking_site/models.py:21
+msgid "IP address"
+msgstr "IP-Adresse"
+
+#: barber/booking_site/models.py:22
+msgid "at"
+msgstr "um"
+
+#: barber/booking_site/models.py:25
+msgid "limit hit"
+msgstr "Limit-Ereignis"
+
+#: barber/booking_site/models.py:26
+msgid "limit hits"
+msgstr "Limit-Ereignisse"
+
+#: barber/booking_site/views.py:196
+msgid "To use this email address, please choose SMS and confirm with the code."
+msgstr ""
+"Um diese E-Mail-Adresse zu verwenden, wählen Sie bitte SMS und bestätigen "
+"Sie mit dem Code."
+
+#: barber/booking_site/views.py:253
+msgid "That code is not right. Please check it and try again."
+msgstr ""
+"Dieser Code ist nicht richtig. Bitte prüfen Sie ihn und versuchen Sie es "
+"erneut."
+
+#: barber/booking_site/views.py:257
+msgid ""
+"This code has expired. Go back and send your details again for a new one."
+msgstr ""
+"Dieser Code ist abgelaufen. Gehen Sie zurück und senden Sie Ihre Angaben "
+"erneut, um einen neuen zu erhalten."
+
+#: barber/booking_site/views.py:263
+msgid ""
+"This code can no longer be used. Go back and send your details again for a "
+"new one."
+msgstr ""
+"Dieser Code kann nicht mehr verwendet werden. Gehen Sie zurück und senden "
+"Sie Ihre Angaben erneut, um einen neuen zu erhalten."
+
+#: barber/clients/models.py:26
+msgid "German"
+msgstr "Deutsch"
+
+#: barber/clients/models.py:27 config/settings/base.py:91
+msgid "English"
+msgstr "English"
+
+#: barber/clients/models.py:32
+msgid "SMS"
+msgstr "SMS"
+
+#: barber/clients/models.py:33 barber/counter/forms.py:102
+#: templates/counter/client.html:11
+msgid "Email"
+msgstr "E-Mail"
+
+#: barber/clients/models.py:37 barber/queue/models.py:22
+#: barber/shops/models.py:18 barber/shops/models.py:178
+#: barber/shops/models.py:213
+msgid "name"
+msgstr "Name"
+
+#: barber/clients/models.py:38 barber/shops/models.py:32
+msgid "phone"
+msgstr "Telefon"
+
+#: barber/clients/models.py:38
+msgid "International format."
+msgstr "Internationales Format."
+
+#: barber/clients/models.py:39
+msgid "email"
+msgstr "E-Mail"
+
+#: barber/clients/models.py:41 barber/notifications/models.py:44
+msgid "channel"
+msgstr "Kanal"
+
+#: barber/clients/models.py:47
+msgid "phone verified"
+msgstr "Telefonnummer bestätigt"
+
+#: barber/clients/models.py:48 barber/clients/models.py:94
+#: barber/notifications/models.py:54
+msgid "created at"
+msgstr "Erstellt am"
+
+#: barber/clients/models.py:52 templates/counter/base.html:17
+#: templates/counter/client.html:7 templates/counter/clients.html:4
+#: templates/counter/clients.html:7
+msgid "Clients"
+msgstr "Kunden"
+
+#: barber/clients/models.py:65 barber/counter/forms.py:68
+msgid "Enter a valid phone number."
+msgstr "Geben Sie eine gültige Telefonnummer ein."
+
+#: barber/clients/models.py:75
+msgid "A Client with this phone number already exists."
+msgstr "Ein Kunde mit dieser Telefonnummer existiert bereits."
+
+#: barber/clients/models.py:78
+msgid "An email address is needed to hear from the Shop by email."
+msgstr "Eine E-Mail-Adresse ist nötig, um vom Shop per E-Mail zu hören."
+
+#: barber/clients/models.py:93
+msgid "text"
+msgstr "Text"
+
+#: barber/clients/models.py:95
+msgid "updated at"
+msgstr "Geändert am"
+
+#: barber/clients/models.py:98
+msgid "Client Note"
+msgstr "Kundennotiz"
+
+#: barber/clients/models.py:99 templates/counter/client.html:38
+msgid "Client Notes"
+msgstr "Kundennotizen"
+
+#: barber/clients/models.py:122 barber/notifications/models.py:13
+msgid "Verification"
+msgstr "Bestätigung"
+
+#: barber/clients/models.py:123
+msgid "Verifications"
+msgstr "Bestätigungen"
+
+#: barber/clients/models.py:136
+msgid "Verified Device"
+msgstr "Bestätigtes Gerät"
+
+#: barber/clients/models.py:137
+msgid "Verified Devices"
+msgstr "Bestätigte Geräte"
+
+#: barber/clients/models.py:148
+msgid "Manage Link"
+msgstr "Verwaltungslink"
+
+#: barber/clients/models.py:149
+msgid "Manage Links"
+msgstr "Verwaltungslinks"
+
+#: barber/counter/client_views.py:65
+msgid "The Client was saved."
+msgstr "Der Kunde wurde gespeichert."
+
+#: barber/counter/client_views.py:73
+msgid "A note cannot be empty."
+msgstr "Eine Notiz darf nicht leer sein."
+
+#: barber/counter/forms.py:23 templates/booking/_summary.html:9
+#: templates/counter/appointment.html:10 templates/counter/today.html:12
+msgid "Date"
+msgstr "Datum"
+
+#: barber/counter/forms.py:26 templates/booking/_summary.html:11
+#: templates/counter/appointment.html:11
+msgid "Time"
+msgstr "Uhrzeit"
+
+#: barber/counter/forms.py:39
+msgid "Name of a new Client"
+msgstr "Name eines neuen Kunden"
+
+#: barber/counter/forms.py:40
+msgid "Phone of a new Client"
+msgstr "Telefon eines neuen Kunden"
+
+#: barber/counter/forms.py:61
+msgid "Enter the name of the new Client."
+msgstr "Geben Sie den Namen des neuen Kunden ein."
+
+#: barber/counter/forms.py:63
+msgid "Enter the phone number of the new Client."
+msgstr "Geben Sie die Telefonnummer des neuen Kunden ein."
+
+#: barber/counter/forms.py:116
+msgid "This Client hears from the Shop by email: keep the address."
+msgstr "Dieser Kunde erhält Nachrichten per E-Mail: Die Adresse muss bleiben."
+
+#: barber/counter/forms.py:122 templates/counter/client.html:44
+msgid "Note"
+msgstr "Notiz"
+
+#: barber/counter/models.py:14
+msgid "password"
+msgstr "Passwort"
+
+#: barber/counter/models.py:17 barber/counter/models.py:24
+msgid "Counter Login"
+msgstr "Theken-Login"
+
+#: barber/counter/models.py:18
+msgid "Counter Logins"
+msgstr "Theken-Logins"
+
+#: barber/counter/queue_views.py:27
+msgid "Only a Waiting Walk-in can do that."
+msgstr "Das geht nur bei einem wartenden Laufkunden."
+
+#: barber/counter/queue_views.py:28
+msgid "Only a Walk-in In the Chair can do that."
+msgstr "Das geht nur bei einem Laufkunden auf dem Stuhl."
+
+#: barber/counter/queue_views.py:29
+msgid "The Barber already has a Walk-in In the Chair."
+msgstr "Der Barber hat bereits einen Laufkunden auf dem Stuhl."
+
+#: barber/counter/queue_views.py:30
+msgid "That cannot be undone any more."
+msgstr "Das lässt sich nicht mehr rückgängig machen."
+
+#: barber/counter/queue_views.py:31
+msgid "The Barber does not offer this Service."
+msgstr "Der Barber bietet diese Leistung nicht an."
+
+#: barber/counter/queue_views.py:61
+msgid "Choose a Barber and a Service."
+msgstr "Wählen Sie einen Barber und eine Leistung."
+
+#: barber/counter/queue_views.py:82
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+#: barber/counter/queue_views.py:103
+msgid "Choose a Barber."
+msgstr "Wählen Sie einen Barber."
+
+#: barber/counter/views.py:36
+msgid "The Barber already has an Appointment at that time."
+msgstr "Der Barber hat zu dieser Zeit bereits einen Termin."
+
+#: barber/counter/views.py:37
+msgid "That time does not exist that day (the clocks go forward)."
+msgstr "Diese Uhrzeit gibt es an diesem Tag nicht (die Uhr wird vorgestellt)."
+
+#: barber/counter/views.py:216
+msgid "The Appointment was saved."
+msgstr "Der Termin wurde gespeichert."
+
+#: barber/counter/views.py:266
+msgid "The Appointment was moved."
+msgstr "Der Termin wurde verschoben."
+
+#: barber/counter/views.py:271
+msgid "Only a Booked Appointment can be changed."
+msgstr "Nur ein gebuchter Termin kann geändert werden."
+
+#: barber/counter/views.py:283
+msgid "Only a Booked Appointment can be cancelled."
+msgstr "Nur ein gebuchter Termin kann abgesagt werden."
+
+#: barber/counter/views.py:285
+msgid "The Appointment was cancelled."
+msgstr "Der Termin wurde abgesagt."
+
+#: barber/counter/views.py:303
+msgid "Choose Completed or No-show."
+msgstr "Wählen Sie Abgeschlossen oder Nicht erschienen."
+
+#: barber/counter/views.py:308
+msgid "The Appointment has not started yet."
+msgstr "Der Termin hat noch nicht begonnen."
+
+#: barber/counter/views.py:310
+msgid "Only a Booked Appointment can get an outcome."
+msgstr "Nur ein gebuchter Termin kann ein Ergebnis bekommen."
+
+#: barber/counter/views.py:320
+msgid "Choose Completed, No-show or Booked."
+msgstr "Wählen Sie Abgeschlossen, Nicht erschienen oder Gebucht."
+
+#: barber/counter/views.py:325
+msgid "An outcome can only be corrected on the day it was set."
+msgstr ""
+"Ein Ergebnis lässt sich nur an dem Tag korrigieren, an dem es erfasst wurde."
+
+#: barber/notifications/models.py:14
+msgid "Confirmation"
+msgstr "Bestätigung"
+
+#: barber/notifications/models.py:15
+msgid "Change"
+msgstr "Änderung"
+
+#: barber/notifications/models.py:16
+msgid "Cancellation"
+msgstr "Absage"
+
+#: barber/notifications/models.py:17
+msgid "Reminder"
+msgstr "Erinnerung"
+
+#: barber/notifications/models.py:20
+msgid "Queued"
+msgstr "In Warteschlange"
+
+#: barber/notifications/models.py:21
+msgid "Sent"
+msgstr "Gesendet"
+
+#: barber/notifications/models.py:22
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: barber/notifications/models.py:45
+msgid "to"
+msgstr "An"
+
+#: barber/notifications/models.py:48
 msgid "subject"
 msgstr "Betreff"
 
+#: barber/notifications/models.py:49
 msgid "body"
 msgstr "Text"
 
+#: barber/notifications/models.py:53
 msgid "attempts"
 msgstr "Versuche"
 
+#: barber/notifications/models.py:55
 msgid "sent at"
 msgstr "Gesendet am"
 
+#: barber/notifications/models.py:58
 msgid "Message"
 msgstr "Nachricht"
 
+#: barber/notifications/models.py:59
 msgid "Messages"
 msgstr "Nachrichten"
 
+#: barber/queue/models.py:17
 msgid "Waiting"
 msgstr "Wartet"
 
+#: barber/queue/models.py:18 templates/counter/_columns.html:18
+#: templates/counter/_queue.html:8
 msgid "In the Chair"
 msgstr "Auf dem Stuhl"
 
+#: barber/queue/models.py:20 templates/counter/_queue.html:31
 msgid "Left"
 msgstr "Gegangen"
 
+#: barber/queue/models.py:31
 msgid "added at"
 msgstr "Hinzugefügt um"
 
+#: barber/queue/models.py:33
 msgid "position"
 msgstr "Position"
 
+#: barber/queue/models.py:37
 msgid "started at"
 msgstr "Begonnen um"
 
+#: barber/queue/models.py:38
 msgid "finished at"
 msgstr "Beendet um"
 
+#: barber/queue/models.py:39 templates/counter/_queue.html:9
+#: templates/counter/squeeze_in.html:4 templates/counter/squeeze_in.html:8
 msgid "Squeeze-in"
 msgstr "Einschub"
 
+#: barber/queue/models.py:42 barber/queue/models.py:56
+#: templates/counter/_columns.html:18 templates/counter/_queue.html:8
+#: templates/counter/_queue.html:24
 msgid "Walk-in"
 msgstr "Laufkunde"
 
+#: barber/queue/models.py:43
 msgid "Walk-ins"
 msgstr "Laufkundschaft"
 
+#: barber/shops/admin.py:33
 msgid "The same domain is listed more than once."
 msgstr "Dieselbe Domain ist mehrfach aufgeführt."
 
+#: barber/shops/admin.py:36
 msgid "A Shop can have only one primary domain."
 msgstr "Ein Shop kann nur eine Hauptdomain haben."
 
+#: barber/shops/admin.py:67 barber/shops/models.py:30
+msgid "plan"
+msgstr "Tarif"
+
+#: barber/shops/admin.py:78
+msgid "Counter Login password"
+msgstr "Passwort des Theken-Logins"
+
+#: barber/shops/admin.py:82
+msgid ""
+"The shared password of the Counter Screen. Leave empty to keep it as it is."
+msgstr "Das gemeinsame Passwort der Theke. Leer lassen, um es beizubehalten."
+
+#: barber/shops/admin.py:98
+#, python-format
+msgid "The Counter Login password needs at least %(min)d characters."
+msgstr "Das Passwort des Theken-Logins braucht mindestens %(min)d Zeichen."
+
+#: barber/shops/admin.py:113
+msgid "Contact"
+msgstr "Kontakt"
+
+#: barber/shops/admin.py:115
 msgid "Booking settings"
 msgstr "Buchungseinstellungen"
 
+#: barber/shops/admin.py:128
+msgid "Counter Screen"
+msgstr "Theke"
+
+#: barber/shops/models.py:19
 msgid "slug"
 msgstr "Kürzel"
 
+#: barber/shops/models.py:21
 msgid "design"
 msgstr "Design"
 
+#: barber/shops/models.py:23
 msgid "Which Site template folder renders this Shop."
 msgstr "Welcher Template-Ordner der Site diesen Shop darstellt."
 
+#: barber/shops/models.py:27
+msgid "Site Plan"
+msgstr "Site-Tarif"
+
+#: barber/shops/models.py:28
+msgid "Booking Plan"
+msgstr "Buchungstarif"
+
+#: barber/shops/models.py:33
+msgid "address"
+msgstr "Adresse"
+
+#: barber/shops/models.py:35
+msgid "privacy page (Datenschutz) URL"
+msgstr "Adresse der Datenschutzseite"
+
+#: barber/shops/models.py:37
+msgid "The booking pages link to it."
+msgstr "Die Buchungsseiten verlinken darauf."
+
+#: barber/shops/models.py:40
 msgid "time zone"
 msgstr "Zeitzone"
 
+#: barber/shops/models.py:42
 msgid "start-time grid (minutes)"
 msgstr "Startzeit-Raster (Minuten)"
 
+#: barber/shops/models.py:45
 msgid "Online start times fall on multiples of this. It must divide 60."
 msgstr ""
 "Online-Startzeiten liegen auf Vielfachen davon. Der Wert muss 60 teilen."
 
+#: barber/shops/models.py:48
 msgid "buffer (minutes)"
 msgstr "Puffer (Minuten)"
 
+#: barber/shops/models.py:50
 msgid ""
 "Minutes kept free between a Barber's Appointments when Clients book online."
 msgstr ""
 "Minuten, die zwischen den Terminen eines Barbers frei bleiben, wenn Kunden "
 "online buchen."
 
+#: barber/shops/models.py:52
 msgid "minimum notice (minutes)"
 msgstr "Mindestvorlaufzeit (Minuten)"
 
+#: barber/shops/models.py:53
 msgid "booking horizon (days)"
 msgstr "Buchungszeitraum (Tage)"
 
+#: barber/shops/models.py:55
 msgid "cancellation cutoff (hours)"
 msgstr "Stornierungsfrist (Stunden)"
 
+#: barber/shops/models.py:58
 msgid "send Reminders"
 msgstr "Erinnerungen senden"
 
+#: barber/shops/models.py:60
 msgid "Clients are reminded 24 hours before their Appointment."
 msgstr "Kunden werden 24 Stunden vor ihrem Termin erinnert."
 
+#: barber/shops/models.py:64 barber/shops/models.py:97
+#: barber/tenancy/models.py:90
 msgid "Shop"
 msgstr "Shop"
 
+#: barber/shops/models.py:65
 msgid "Shops"
 msgstr "Shops"
 
+#: barber/shops/models.py:70 barber/shops/models.py:85
 msgid "The start-time grid must divide 60 minutes evenly."
 msgstr "Das Startzeit-Raster muss 60 Minuten ohne Rest teilen."
 
+#: barber/shops/models.py:90
 msgid "This is not a known time zone."
 msgstr "Das ist keine bekannte Zeitzone."
 
+#: barber/shops/models.py:99
 msgid "domain"
 msgstr "Domain"
 
+#: barber/shops/models.py:100
 msgid "primary domain"
 msgstr "Hauptdomain"
 
+#: barber/shops/models.py:103
 msgid "Shop domain"
 msgstr "Shop-Domain"
 
+#: barber/shops/models.py:104
 msgid "Shop domains"
 msgstr "Shop-Domains"
 
+#: barber/shops/models.py:128
 msgid "This is the platform's own domain and cannot belong to a Shop."
 msgstr "Dies ist die Domain der Plattform selbst und kann keinem Shop gehören."
 
+#: barber/shops/models.py:134
 msgid "Monday"
 msgstr "Montag"
 
+#: barber/shops/models.py:135
 msgid "Tuesday"
 msgstr "Dienstag"
 
+#: barber/shops/models.py:136
 msgid "Wednesday"
 msgstr "Mittwoch"
 
+#: barber/shops/models.py:137
 msgid "Thursday"
 msgstr "Donnerstag"
 
+#: barber/shops/models.py:138
 msgid "Friday"
 msgstr "Freitag"
 
+#: barber/shops/models.py:139
 msgid "Saturday"
 msgstr "Samstag"
 
+#: barber/shops/models.py:140
 msgid "Sunday"
 msgstr "Sonntag"
 
+#: barber/shops/models.py:143
 msgid "opens"
 msgstr "Öffnet"
 
+#: barber/shops/models.py:144
 msgid "closes"
 msgstr "Schließt"
 
+#: barber/shops/models.py:147 barber/shops/models.py:148
+#: templates/sites/_base/partials/opening_hours.html:3
 msgid "Opening Hours"
 msgstr "Öffnungszeiten"
 
+#: barber/shops/models.py:170
 msgid "These Opening Hours overlap other Opening Hours on the same weekday."
 msgstr ""
 "Diese Öffnungszeiten überschneiden sich mit anderen Öffnungszeiten am selben "
 "Wochentag."
 
+#: barber/shops/models.py:179
 msgid "description"
 msgstr "Beschreibung"
 
+#: barber/shops/models.py:181
 msgid "default price (EUR)"
 msgstr "Standardpreis (EUR)"
 
+#: barber/shops/models.py:187
 msgid "default duration (minutes)"
 msgstr "Standarddauer (Minuten)"
 
+#: barber/shops/models.py:190
 msgid "staff entry only"
 msgstr "Nur Eintrag durch das Personal"
 
+#: barber/shops/models.py:192
 msgid "Clients cannot book this Service online. It still appears on the Site."
 msgstr ""
 "Kunden können diese Leistung nicht online buchen. Sie erscheint weiterhin "
 "auf der Site."
 
+#: barber/shops/models.py:197 templates/sites/_base/partials/services.html:3
 msgid "Services"
 msgstr "Leistungen"
 
+#: barber/shops/models.py:215
 msgid "display order"
 msgstr "Reihenfolge"
 
+#: barber/shops/models.py:217
 msgid "Barbers are listed lowest first. It also settles ties when assigning."
 msgstr ""
 "Barber werden mit dem niedrigsten Wert zuerst aufgeführt. Der Wert "
 "entscheidet auch bei Gleichstand bei der Zuweisung."
 
+#: barber/shops/models.py:220
 msgid "leaving date"
 msgstr "Austrittsdatum"
 
+#: barber/shops/models.py:223
 msgid "From this date on, the Barber has no Rota and no Slots."
 msgstr ""
 "Ab diesem Datum hat der Barber keinen Dienstplan und keine freien Zeiten."
 
+#: barber/shops/models.py:228
 msgid "Barbers"
 msgstr "Barber"
 
+#: barber/shops/models.py:250
 msgid "offered"
 msgstr "Angeboten"
 
+#: barber/shops/models.py:264
 msgid "Barber's Service terms"
 msgstr "Leistungskonditionen des Barbers"
 
+#: barber/shops/models.py:265
 msgid "Barbers' Service terms"
 msgstr "Leistungskonditionen der Barber"
 
+#: barber/sites/templatetags/site_extras.py:12
 #, python-format
 msgid "€%(amount)s"
 msgstr "%(amount)s €"
 
+#: barber/tenancy/admin.py:44
 msgid "Please select the Shop you want to edit."
 msgstr "Bitte wählen Sie den Shop aus, den Sie bearbeiten möchten."
 
+#: barber/tenancy/admin.py:88
 msgid "The Shop was changed."
 msgstr "Der Shop wurde gewechselt."
 
+#: barber/tenancy/admin.py:90
 msgid "That Shop does not exist. Please choose one from the list."
 msgstr "Diesen Shop gibt es nicht. Bitte wählen Sie einen Shop aus der Liste."
 
+#: barber/tenancy/admin.py:95
 msgid "Select Shop"
 msgstr "Shop auswählen"
 
+#: config/settings/base.py:91
 msgid "Deutsch"
 msgstr "Deutsch"
 
+#: config/urls_shop.py:13
+msgid "counter/"
+msgstr "theke/"
+
+#: templates/admin/base_site.html:7 templates/admin/select_shop.html:9
 #, python-format
 msgid "You are editing: %(shop)s"
 msgstr "Sie bearbeiten: %(shop)s"
 
+#: templates/admin/base_site.html:8
 msgid "Change Shop"
 msgstr "Shop wechseln"
 
+#: templates/admin/select_shop.html:7
 msgid "Selected Shop"
 msgstr "Ausgewählter Shop"
 
+#: templates/admin/select_shop.html:14
 msgid "Choose the Shop whose content you want to edit."
 msgstr "Wählen Sie den Shop, dessen Inhalte Sie bearbeiten möchten."
 
+#: templates/admin/select_shop.html:19
 msgid "There are no Shops yet."
 msgstr "Es gibt noch keine Shops."
 
+#: templates/booking/_cutoff.html:2
+#, python-format
+msgid ""
+"Appointments can be changed or cancelled online up to %(hours)s hours before "
+"they start. That time has passed, so please call the Shop."
+msgstr ""
+"Termine können online bis %(hours)s Stunden vor Beginn geändert oder "
+"abgesagt werden. Diese Zeit ist vorbei, bitte rufen Sie den Shop an."
+
+#: templates/booking/_summary.html:7 templates/booking/barbers.html:11
+#: templates/booking/days.html:6 templates/booking/slots.html:6
+msgid "Any Barber"
+msgstr "Beliebiger Barber"
+
+#: templates/booking/_summary.html:14
+msgid "Price"
+msgstr "Preis"
+
+#: templates/booking/barbers.html:5
+msgid "Choose a Barber"
+msgstr "Barber wählen"
+
+#: templates/booking/barbers.html:19 templates/booking/services.html:15
+#: templates/sites/_base/partials/services.html:10
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s Min."
+
+#: templates/booking/barbers.html:25
+msgid "Choose another Service"
+msgstr "Andere Leistung wählen"
+
+#: templates/booking/base.html:4
+#: templates/booking/verify_link_other_browser.html:7
+#: templates/sites/_base/base.html:16
+msgid "Book an Appointment"
+msgstr "Termin buchen"
+
+#: templates/booking/base.html:15
+#, python-format
+msgid "Back to %(shop_name)s"
+msgstr "Zurück zu %(shop_name)s"
+
+#: templates/booking/base.html:18 templates/booking/details.html:24
+msgid "Privacy policy (Datenschutz)"
+msgstr "Datenschutzerklärung"
+
+#: templates/booking/days.html:5 templates/booking/manage_reschedule.html:12
+msgid "Choose a day"
+msgstr "Tag wählen"
+
+#: templates/booking/days.html:13 templates/booking/manage_reschedule.html:19
+msgid "no free times"
+msgstr "keine freien Zeiten"
+
+#: templates/booking/days.html:18
+msgid "Choose another Barber"
+msgstr "Anderen Barber wählen"
+
+#: templates/booking/details.html:5
+msgid "Your details"
+msgstr "Ihre Angaben"
+
+#: templates/booking/details.html:7
+msgid "Choose another time"
+msgstr "Andere Zeit wählen"
+
+#: templates/booking/details.html:23
+#, python-format
+msgid ""
+"%(shop_name)s stores your name, phone number and, if you give it, your email "
+"address, together with your Appointments. We use them only to confirm and "
+"manage your Appointments and to contact you about them. Nothing is passed on "
+"to anyone else."
+msgstr ""
+"%(shop_name)s speichert Ihren Namen, Ihre Telefonnummer und, falls Sie sie "
+"angeben, Ihre E-Mail-Adresse zusammen mit Ihren Terminen. Wir verwenden sie "
+"nur, um Ihre Termine zu bestätigen und zu verwalten und Sie dazu zu "
+"kontaktieren. Nichts davon wird an Dritte weitergegeben."
+
+#: templates/booking/details.html:26
+msgid "Continue"
+msgstr "Weiter"
+
+#: templates/booking/done.html:5
+msgid "Your Appointment is booked"
+msgstr "Ihr Termin ist gebucht"
+
+#: templates/booking/done.html:7
+msgid ""
+"A Message with a link to change or cancel your Appointment is on its way."
+msgstr ""
+"Eine Nachricht mit einem Link zum Ändern oder Absagen Ihres Termins ist "
+"unterwegs."
+
+#: templates/booking/manage.html:5
+msgid "Your Appointment"
+msgstr "Ihr Termin"
+
+#: templates/booking/manage.html:6
+msgid "Your Appointment was moved. A Message with the new time is on its way."
+msgstr ""
+"Ihr Termin wurde verschoben. Eine Nachricht mit der neuen Zeit ist unterwegs."
+
+#: templates/booking/manage.html:11 templates/booking/manage_reschedule.html:5
+#: templates/counter/appointment.html:28 templates/counter/reschedule.html:4
+#: templates/counter/reschedule.html:7
+msgid "Change the time"
+msgstr "Zeit ändern"
+
+#: templates/booking/manage.html:12 templates/counter/appointment.html:33
+msgid "Cancel the Appointment"
+msgstr "Termin absagen"
+
+#: templates/booking/manage_cancel.html:5
+msgid "Cancel your Appointment?"
+msgstr "Termin absagen?"
+
+#: templates/booking/manage_cancel.html:10
+msgid "Yes, cancel the Appointment"
+msgstr "Ja, Termin absagen"
+
+#: templates/booking/manage_cancel.html:12
+msgid "No, keep it"
+msgstr "Nein, behalten"
+
+#: templates/booking/manage_cancelled.html:5
+msgid "Your Appointment was cancelled"
+msgstr "Ihr Termin wurde abgesagt"
+
+#: templates/booking/manage_cancelled.html:6
+msgid "A Message confirming the cancellation is on its way."
+msgstr "Eine Nachricht zur Bestätigung der Absage ist unterwegs."
+
+#: templates/booking/manage_cancelled.html:7
+msgid "Book a new Appointment"
+msgstr "Neuen Termin buchen"
+
+#: templates/booking/manage_gone.html:5
+msgid "This link no longer works"
+msgstr "Dieser Link funktioniert nicht mehr"
+
+#: templates/booking/manage_gone.html:6
+msgid "Please call the Shop if you need to change or cancel an Appointment."
+msgstr ""
+"Bitte rufen Sie den Shop an, wenn Sie einen Termin ändern oder absagen "
+"möchten."
+
+#: templates/booking/manage_reschedule.html:36 templates/booking/slots.html:15
+msgid "There are no free times left on this day."
+msgstr "An diesem Tag sind keine Zeiten mehr frei."
+
+#: templates/booking/manage_reschedule.html:38 templates/booking/slots.html:17
+msgid "Choose another day"
+msgstr "Anderen Tag wählen"
+
+#: templates/booking/manage_reschedule.html:41
+msgid "Back to my Appointment"
+msgstr "Zurück zu meinem Termin"
+
+#: templates/booking/services.html:5
+msgid "Choose a Service"
+msgstr "Leistung wählen"
+
+#: templates/booking/services.html:23
+msgid "There is nothing to book online yet. Please call us."
+msgstr "Online kann noch nichts gebucht werden. Bitte rufen Sie uns an."
+
+#: templates/booking/slots.html:5
+msgid "Choose a time"
+msgstr "Zeit wählen"
+
+#: templates/booking/too_many.html:5
+msgid "Too many attempts"
+msgstr "Zu viele Versuche"
+
+#: templates/booking/too_many.html:6
+msgid ""
+"We have sent several codes already. Please wait an hour and try again, or "
+"call us to book."
+msgstr ""
+"Wir haben bereits mehrere Codes gesendet. Bitte warten Sie eine Stunde und "
+"versuchen Sie es erneut, oder rufen Sie uns an, um zu buchen."
+
+#: templates/booking/verify.html:6
+msgid "Enter your code"
+msgstr "Code eingeben"
+
+#: templates/booking/verify.html:7
+msgid ""
+"We sent a 6-digit code by SMS to the phone number you gave. It is valid for "
+"10 minutes."
+msgstr ""
+"Wir haben einen 6-stelligen Code per SMS an die angegebene Telefonnummer "
+"gesendet. Er ist 10 Minuten gültig."
+
+#: templates/booking/verify.html:11
+msgid "Book now"
+msgstr "Jetzt buchen"
+
+#: templates/booking/verify.html:14
+msgid "Check your email"
+msgstr "Prüfen Sie Ihre E-Mails"
+
+#: templates/booking/verify.html:15
+msgid ""
+"We sent you an email with a link. Open it in this browser to book your "
+"Appointment. The link is valid for 10 minutes."
+msgstr ""
+"Wir haben Ihnen eine E-Mail mit einem Link gesendet. Öffnen Sie ihn in "
+"diesem Browser, um Ihren Termin zu buchen. Der Link ist 10 Minuten gültig."
+
+#: templates/booking/verify.html:17
+msgid "Change my details or send a new code"
+msgstr "Angaben ändern oder neuen Code senden"
+
+#: templates/booking/verify_link_confirm.html:5
+msgid "Confirm your booking"
+msgstr "Buchung bestätigen"
+
+#: templates/booking/verify_link_confirm.html:6
+msgid "Press the button to book your Appointment."
+msgstr "Drücken Sie den Knopf, um Ihren Termin zu buchen."
+
+#: templates/booking/verify_link_confirm.html:9
+msgid "Confirm booking"
+msgstr "Buchung bestätigen"
+
+#: templates/booking/verify_link_failed.html:5
+msgid "This link does not work"
+msgstr "Dieser Link funktioniert nicht"
+
+#: templates/booking/verify_link_failed.html:6
+msgid ""
+"The link has expired, was already used, or was replaced by a newer one. "
+"Please send your details again to get a new one."
+msgstr ""
+"Der Link ist abgelaufen, wurde bereits verwendet oder durch einen neueren "
+"ersetzt. Bitte senden Sie Ihre Angaben erneut, um einen neuen zu erhalten."
+
+#: templates/booking/verify_link_failed.html:7
+msgid "Send my details again"
+msgstr "Angaben erneut senden"
+
+#: templates/booking/verify_link_other_browser.html:5
+msgid "Please open the link in the same browser"
+msgstr "Bitte öffnen Sie den Link im selben Browser"
+
+#: templates/booking/verify_link_other_browser.html:6
+msgid ""
+"To book your Appointment, open the link from the email in the browser where "
+"you chose your time. If you cannot, start again here."
+msgstr ""
+"Um Ihren Termin zu buchen, öffnen Sie den Link aus der E-Mail in dem "
+"Browser, in dem Sie Ihre Zeit gewählt haben. Falls das nicht geht, beginnen "
+"Sie hier von vorn."
+
+#: templates/counter/_columns.html:2
+msgid "Nobody works on this day and nothing is booked."
+msgstr "An diesem Tag arbeitet niemand und es ist nichts gebucht."
+
+#: templates/counter/_columns.html:8
+msgid "Rota"
+msgstr "Dienstplan"
+
+#: templates/counter/_columns.html:9
+msgid "Not on the Rota"
+msgstr "Nicht im Dienstplan"
+
+#: templates/counter/_columns.html:34 templates/counter/base.html:16
+#: templates/counter/entry.html:4 templates/counter/entry.html:7
+msgid "New Appointment"
+msgstr "Neuer Termin"
+
+#: templates/counter/_queue.html:2
+msgid "Queue"
+msgstr "Warteschlange"
+
+#: templates/counter/_queue.html:9
+msgid "since"
+msgstr "seit"
+
+#: templates/counter/_queue.html:11
+msgid "Complete"
+msgstr "Abschließen"
+
+#: templates/counter/_queue.html:12
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: templates/counter/_queue.html:16
+msgid "Nobody is waiting."
+msgstr "Niemand wartet."
+
+#: templates/counter/_queue.html:26
+#, python-format
+msgid "about %(time)s"
+msgstr "ca. %(time)s Uhr"
+
+#: templates/counter/_queue.html:26
+msgid "not today"
+msgstr "heute nicht"
+
+#: templates/counter/_queue.html:28
+msgid "Start"
+msgstr "Starten"
+
+#: templates/counter/_queue.html:29
+msgid "Move up"
+msgstr "Nach oben"
+
+#: templates/counter/_queue.html:30
+msgid "Move down"
+msgstr "Nach unten"
+
+#: templates/counter/_queue.html:37
+msgid "Change Barber"
+msgstr "Barber ändern"
+
+#: templates/counter/_queue.html:46
+msgid "Add a Walk-in"
+msgstr "Laufkunde hinzufügen"
+
+#: templates/counter/_queue.html:50
+msgid "Add to the Queue"
+msgstr "In die Warteschlange"
+
+#: templates/counter/_warnings.html:4
+msgid "Please check"
+msgstr "Bitte prüfen"
+
+#: templates/counter/_warnings.html:9
+msgid "Save anyway"
+msgstr "Trotzdem speichern"
+
+#: templates/counter/_warnings.html:11
+msgid "Or change the entry below."
+msgstr "Oder ändern Sie den Eintrag unten."
+
+#: templates/counter/affected.html:4 templates/counter/affected.html:7
+msgid "Appointments that no longer fit"
+msgstr "Termine, die nicht mehr passen"
+
+#: templates/counter/affected.html:8
+msgid "Nothing is cancelled or moved automatically. Please handle each one."
+msgstr ""
+"Nichts wird automatisch abgesagt oder verschoben. Bitte kümmern Sie sich um "
+"jeden einzelnen Termin."
+
+#: templates/counter/affected.html:9
+msgid "Every upcoming Appointment fits."
+msgstr "Alle kommenden Termine passen."
+
+#: templates/counter/appointment.html:7
+msgid "Back to the day"
+msgstr "Zurück zum Tag"
+
+#: templates/counter/appointment.html:12
+msgid "Status"
+msgstr "Status"
+
+#: templates/counter/appointment.html:13
+msgid "Price (EUR)"
+msgstr "Preis (EUR)"
+
+#: templates/counter/appointment.html:30
+msgid "Cancel this Appointment?"
+msgstr "Diesen Termin absagen?"
+
+#: templates/counter/appointment.html:38
+msgid "Set by mistake?"
+msgstr "Versehentlich gesetzt?"
+
+#: templates/counter/appointment.html:41
+msgid "Back to Booked"
+msgstr "Zurück zu Gebucht"
+
+#: templates/counter/base.html:6
+msgid "Counter"
+msgstr "Theke"
+
+#: templates/counter/base.html:15 templates/counter/today.html:15
+msgid "Today"
+msgstr "Heute"
+
+#: templates/counter/base.html:18 templates/counter/needs_outcome.html:4
+msgid "Needs an outcome"
+msgstr "Ergebnis fehlt"
+
+#: templates/counter/base.html:24
+msgid "Log out"
+msgstr "Abmelden"
+
+#: templates/counter/client.html:12
+msgid "Messages by"
+msgstr "Nachrichten per"
+
+#: templates/counter/client.html:17
+msgid "Correct name or email"
+msgstr "Name oder E-Mail korrigieren"
+
+#: templates/counter/client.html:21 templates/counter/client.html:45
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/counter/client.html:24
+msgid "Upcoming Appointments"
+msgstr "Kommende Termine"
+
+#: templates/counter/client.html:28 templates/counter/client.html:35
+msgid "None."
+msgstr "Keine."
+
+#: templates/counter/client.html:31
+msgid "Past Appointments"
+msgstr "Vergangene Termine"
+
+#: templates/counter/client.html:39
+msgid "Internal, but write them as though the Client could read them."
+msgstr "Intern, aber schreiben Sie so, als könnte der Kunde sie lesen."
+
+#: templates/counter/client.html:47
+msgid "Delete this note?"
+msgstr "Diese Notiz löschen?"
+
+#: templates/counter/client.html:50
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/counter/client.html:57
+msgid "Add a note"
+msgstr "Notiz hinzufügen"
+
+#: templates/counter/clients.html:9 templates/counter/entry.html:24
+msgid "Search by name or phone"
+msgstr "Suche nach Name oder Telefon"
+
+#: templates/counter/clients.html:11
+msgid "Search"
+msgstr "Suchen"
+
+#: templates/counter/clients.html:18 templates/counter/entry.html:28
+msgid "No Client found."
+msgstr "Kein Kunde gefunden."
+
+#: templates/counter/entry.html:9
+#, python-format
+msgid ""
+"This phone number already belongs to the existing Client %(name)s. That "
+"Client is used for this Appointment."
+msgstr ""
+"Diese Telefonnummer gehört bereits zum bestehenden Kunden %(name)s. Dieser "
+"Kunde wird für diesen Termin verwendet."
+
+#: templates/counter/entry.html:22
+msgid "Client (optional)"
+msgstr "Kunde (optional)"
+
+#: templates/counter/entry.html:26
+msgid "Find"
+msgstr "Suchen"
+
+#: templates/counter/entry.html:32
+msgid "No Client"
+msgstr "Kein Kunde"
+
+#: templates/counter/entry.html:39
+msgid "Or a new Client:"
+msgstr "Oder ein neuer Kunde:"
+
+#: templates/counter/entry.html:45
+msgid "Check and save"
+msgstr "Prüfen und speichern"
+
+#: templates/counter/login.html:4 templates/counter/login.html:11
+msgid "Counter login"
+msgstr "Theken-Login"
+
+#: templates/counter/login.html:13
+msgid "Too many wrong passwords. Please try again in 15 minutes."
+msgstr ""
+"Zu viele falsche Passwörter. Bitte versuchen Sie es in 15 Minuten erneut."
+
+#: templates/counter/login.html:15
+msgid "That password is not right."
+msgstr "Das Passwort stimmt nicht."
+
+#: templates/counter/login.html:18
+msgid "Password"
+msgstr "Passwort"
+
+#: templates/counter/login.html:21
+msgid "Log in"
+msgstr "Anmelden"
+
+#: templates/counter/needs_outcome.html:7
+msgid "Appointments that need an outcome"
+msgstr "Termine, die ein Ergebnis brauchen"
+
+#: templates/counter/needs_outcome.html:8
+msgid "Every Appointment that has ended has an outcome."
+msgstr "Jeder beendete Termin hat ein Ergebnis."
+
+#: templates/counter/reschedule.html:14
+msgid "Only a Booked Appointment can be moved."
+msgstr "Nur ein gebuchter Termin kann verschoben werden."
+
+#: templates/counter/reschedule.html:22
+msgid "Check and move"
+msgstr "Prüfen und verschieben"
+
+#: templates/counter/squeeze_in.html:10
+msgid "the Walk-in"
+msgstr "der Laufkunde"
+
+#: templates/counter/squeeze_in.html:10
+#, python-format
+msgid ""
+"Starting %(name)s now runs %(minutes)s minute into the next Appointment:"
+msgid_plural ""
+"Starting %(name)s now runs %(minutes)s minutes into the next Appointment:"
+msgstr[0] ""
+"Wenn %(name)s jetzt beginnt, läuft das %(minutes)s Minute in den nächsten "
+"Termin hinein:"
+msgstr[1] ""
+"Wenn %(name)s jetzt beginnt, läuft das %(minutes)s Minuten in den nächsten "
+"Termin hinein:"
+
+#: templates/counter/squeeze_in.html:15
+msgid "The Appointment is not moved. Start anyway?"
+msgstr "Der Termin wird nicht verschoben. Trotzdem starten?"
+
+#: templates/counter/squeeze_in.html:18
+msgid "Start anyway"
+msgstr "Trotzdem starten"
+
+#: templates/counter/squeeze_in.html:20
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: templates/counter/today.html:8
+msgid "Previous day"
+msgstr "Voriger Tag"
+
+#: templates/counter/today.html:10
+msgid "Next day"
+msgstr "Nächster Tag"
+
+#: templates/counter/today.html:13
+msgid "Show"
+msgstr "Anzeigen"
+
+#: templates/counter/today.html:20
+#, python-format
+msgid "%(number)s Appointment no longer fits. Please check it."
+msgid_plural "%(number)s Appointments no longer fit. Please check them."
+msgstr[0] "%(number)s Termin passt nicht mehr. Bitte prüfen."
+msgstr[1] "%(number)s Termine passen nicht mehr. Bitte prüfen."
+
+#: templates/counter/today.html:23
+msgid "A past day: Appointments can only get an outcome here."
+msgstr "Ein vergangener Tag: Hier können Termine nur ein Ergebnis bekommen."
+
+#: templates/notifications/_details.txt:1
 #, python-format
 msgid "Service: %(service)s"
 msgstr "Leistung: %(service)s"
 
+#: templates/notifications/_details.txt:2
 #, python-format
 msgid "Barber: %(barber)s"
 msgstr "Barber: %(barber)s"
 
+#: templates/notifications/_details.txt:3
 #, python-format
 msgid "Date: %(date)s"
 msgstr "Datum: %(date)s"
 
+#: templates/notifications/_details.txt:4
 #, python-format
 msgid "Time: %(time)s"
 msgstr "Uhrzeit: %(time)s Uhr"
 
+#: templates/notifications/_details.txt:5
 #, python-format
 msgid "Your Appointment, to change or cancel it: %(manage_url)s"
 msgstr "Ihr Termin, zum Ändern oder Absagen: %(manage_url)s"
 
+#: templates/notifications/cancellation.email.txt:1
 #, python-format
 msgid "Your Appointment at %(shop_name)s was cancelled"
 msgstr "Ihr Termin bei %(shop_name)s wurde abgesagt"
 
+#: templates/notifications/cancellation.email.txt:3
 #, python-format
 msgid ""
 "Your Appointment at %(shop_name)s was cancelled. This is the Appointment "
@@ -541,6 +1596,7 @@ msgstr ""
 "Ihr Termin bei %(shop_name)s wurde abgesagt. Das ist der Termin, der "
 "abgesagt wurde."
 
+#: templates/notifications/cancellation.sms.txt:1
 #, python-format
 msgid ""
 "%(shop_name)s: Your Appointment was cancelled. It was %(service)s with "
@@ -549,14 +1605,17 @@ msgstr ""
 "%(shop_name)s: Ihr Termin wurde abgesagt. Es war %(service)s bei %(barber)s "
 "am %(date)s um %(time)s Uhr. Ihr Termin: %(manage_url)s"
 
+#: templates/notifications/change.email.txt:1
 #, python-format
 msgid "Your Appointment at %(shop_name)s was changed"
 msgstr "Ihr Termin bei %(shop_name)s wurde geändert"
 
+#: templates/notifications/change.email.txt:3
 #, python-format
 msgid "Your Appointment at %(shop_name)s was changed. This is the new time."
 msgstr "Ihr Termin bei %(shop_name)s wurde geändert. Das ist die neue Zeit."
 
+#: templates/notifications/change.sms.txt:1
 #, python-format
 msgid ""
 "%(shop_name)s: Your Appointment was changed. %(service)s with %(barber)s is "
@@ -565,14 +1624,17 @@ msgstr ""
 "%(shop_name)s: Ihr Termin wurde geändert. %(service)s bei %(barber)s ist "
 "jetzt am %(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
 
+#: templates/notifications/confirmation.email.txt:1
 #, python-format
 msgid "Your Appointment at %(shop_name)s is booked"
 msgstr "Ihr Termin bei %(shop_name)s ist gebucht"
 
+#: templates/notifications/confirmation.email.txt:3
 #, python-format
 msgid "Your Appointment at %(shop_name)s is booked."
 msgstr "Ihr Termin bei %(shop_name)s ist gebucht."
 
+#: templates/notifications/confirmation.sms.txt:1
 #, python-format
 msgid ""
 "%(shop_name)s: Your Appointment is booked. %(service)s with %(barber)s on "
@@ -581,14 +1643,17 @@ msgstr ""
 "%(shop_name)s: Ihr Termin ist gebucht. %(service)s bei %(barber)s am "
 "%(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
 
+#: templates/notifications/reminder.email.txt:1
 #, python-format
 msgid "Reminder of your Appointment at %(shop_name)s"
 msgstr "Erinnerung an Ihren Termin bei %(shop_name)s"
 
+#: templates/notifications/reminder.email.txt:3
 #, python-format
 msgid "This is a reminder of your Appointment at %(shop_name)s."
 msgstr "Das ist eine Erinnerung an Ihren Termin bei %(shop_name)s."
 
+#: templates/notifications/reminder.sms.txt:1
 #, python-format
 msgid ""
 "%(shop_name)s: Reminder of your Appointment. %(service)s with %(barber)s on "
@@ -597,10 +1662,12 @@ msgstr ""
 "%(shop_name)s: Erinnerung an Ihren Termin. %(service)s bei %(barber)s am "
 "%(date)s um %(time)s Uhr. Zum Ändern oder Absagen: %(manage_url)s"
 
+#: templates/notifications/verification.email.txt:1
 #, python-format
 msgid "Please confirm your details at %(shop_name)s"
 msgstr "Bitte bestätigen Sie Ihre Angaben bei %(shop_name)s"
 
+#: templates/notifications/verification.email.txt:3
 #, python-format
 msgid ""
 "Open this link to confirm who you are. It is valid for %(minutes)s minutes."
@@ -608,21 +1675,21 @@ msgstr ""
 "Öffnen Sie diesen Link, um zu bestätigen, wer Sie sind. Er ist %(minutes)s "
 "Minuten gültig."
 
+#: templates/notifications/verification.sms.txt:1
 #, python-format
 msgid ""
 "%(shop_name)s: Your code is %(code)s. It is valid for %(minutes)s minutes."
 msgstr ""
 "%(shop_name)s: Ihr Code lautet %(code)s. Er ist %(minutes)s Minuten gültig."
 
+#: templates/sites/_base/partials/language_switch.html:3
 msgid "Language"
 msgstr "Sprache"
 
+#: templates/sites/_base/partials/opening_hours.html:9
 msgid "Closed"
 msgstr "Geschlossen"
 
-#, python-format
-msgid "%(minutes)s min"
-msgstr "%(minutes)s Min."
-
+#: templates/sites/_base/partials/services.html:16
 msgid "No services yet."
 msgstr "Noch keine Leistungen."

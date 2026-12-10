@@ -30,6 +30,7 @@ _Avoid_: Tier, package, subscription level
 
 **Site Plan**:
 The Plan that gives a Shop its Site, fully hosted and maintained by us.
+A Site Plan Shop has no booking pages.
 
 **Booking Plan**:
 The Site Plan plus Appointments, Walk-in handling, the Rota and a Client list.
@@ -98,6 +99,13 @@ An Appointment that a Barber creates or moves at the Shop rather than a Client o
 
 **Completed** / **Cancelled** / **No-show**:
 The final outcome of every Appointment: served, called off by the Client or Shop, or missed without cancelling.
+
+**Counter Screen**:
+The pages staff use at the Shop, on the Shop's own tablet or computer, to see the day, make Staff Entries, run the Queue and look up Clients.
+_Avoid_: Dashboard, backend, staff app
+
+**Counter Login**:
+The one shared password a Shop's staff use to open the Counter Screen. Set by an Operator.
 
 **Verification**:
 How a Client confirms who they are before booking online: a code by SMS or a link by email, by their choice.

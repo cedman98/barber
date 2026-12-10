@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ shop.name }}{% endblock %}</title>
-  {% for code, name in LANGUAGES %}{% language code %}
+  {% block alternate_links %}{% for code, name in LANGUAGES %}{% language code %}
   <link rel="alternate" hreflang="{{ code }}" href="{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}">
-  {% endlanguage %}{% endfor %}
+  {% endlanguage %}{% endfor %}{% endblock %}
   {% block design_css %}{% endblock %}
 </head>
 <body>
   <header>
     <h1>{{ shop.name }}</h1>
     {% include "sites/_base/partials/language_switch.html" %}
+    {% block book_button %}{% if shop.on_booking_plan %}<a class="book-button" href="{% url 'booking:services' %}">{% translate "Book an Appointment" %}</a>{% endif %}{% endblock %}
   </header>
   <main>
     {% block content %}{% endblock %}

@@ -1,0 +1,12 @@
+{% load i18n %}
+{# The warnings of an entry and the form that saves it anyway. ``hidden`` carries the exact entry that was checked. #}
+<section class="warnings" role="alert">
+  <h2>{% translate "Please check" %}</h2>
+  <ul>{% for warning in warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+  <form method="post" action="{{ confirm_action }}">
+    {% csrf_token %}
+    {% for name, value in hidden %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <button type="submit" name="confirm" value="1">{% translate "Save anyway" %}</button>
+  </form>
+  <p>{% translate "Or change the entry below." %}</p>
+</section>

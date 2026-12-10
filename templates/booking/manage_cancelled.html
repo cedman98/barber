@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Your Appointment was cancelled" %}</h2>
+  <p>{% translate "A Message confirming the cancellation is on its way." %}</p>
+  <p><a href="{% url 'booking:services' %}">{% translate "Book a new Appointment" %}</a></p>
+{% endblock %}

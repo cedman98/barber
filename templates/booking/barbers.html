@@ -1,0 +1,26 @@
+{% extends "booking/base.html" %}
+{% load i18n site_extras %}
+
+{% block booking_content %}
+  <h2>{% translate "Choose a Barber" %}</h2>
+  <p class="booking-chosen">{{ choice.service.name }}</p>
+  {% with prices=choice.price_range %}
+  <ul class="choices">
+    <li>
+      <a href="{% url 'booking:days' %}?service={{ choice.service.pk }}&amp;barber=any">
+        <span class="choice-name">{% translate "Any Barber" %}</span>
+        <span class="choice-meta">{% if prices.0 == prices.1 %}{{ prices.0|price }}{% else %}{{ prices.0|price }}–{{ prices.1|price }}{% endif %}</span>
+      </a>
+    </li>
+    {% for barber, terms in choice.offers %}
+      <li>
+        <a href="{% url 'booking:days' %}?service={{ choice.service.pk }}&amp;barber={{ barber.pk }}">
+          <span class="choice-name">{{ barber.name }}</span>
+          <span class="choice-meta">{{ terms.price|price }} · {% blocktranslate with minutes=terms.duration_minutes %}{{ minutes }} min{% endblocktranslate %}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% endwith %}
+  <p><a href="{% url 'booking:services' %}">{% translate "Choose another Service" %}</a></p>
+{% endblock %}

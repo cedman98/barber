@@ -1,0 +1,32 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ day|date:"DATE_FORMAT" }}{% endblock %}
+
+{% block content %}
+  <div class="dayswitch">
+    <a class="button" href="{% url 'counter:today' %}?date={{ previous_day|date:'Y-m-d' }}">&larr; {% translate "Previous day" %}</a>
+    <h1>{{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</h1>
+    <a class="button" href="{% url 'counter:today' %}?date={{ next_day|date:'Y-m-d' }}">{% translate "Next day" %} &rarr;</a>
+    <form method="get" action="{% url 'counter:today' %}" class="inline">
+      <input type="date" name="date" value="{{ day|date:'Y-m-d' }}" aria-label="{% translate 'Date' %}">
+      <button type="submit">{% translate "Show" %}</button>
+    </form>
+    {% if not is_today %}<a class="button" href="{% url 'counter:today' %}">{% translate "Today" %}</a>{% endif %}
+  </div>
+
+  {% if affected_count %}
+    <p class="banner">
+      <a href="{% url 'counter:affected' %}">{% blocktranslate count number=affected_count %}{{ number }} Appointment no longer fits. Please check it.{% plural %}{{ number }} Appointments no longer fit. Please check them.{% endblocktranslate %}</a>
+    </p>
+  {% endif %}
+  {% if is_past %}<p class="notice">{% translate "A past day: Appointments can only get an outcome here." %}</p>{% endif %}
+
+  <div class="layout">
+    {# Both regions refresh about every 30 seconds with HTMX, but not while the tab is hidden, while somebody is in a field, or while a text field holds something typed (it has a placeholder, so :placeholder-shown is false once it has text). #}
+    <div id="columns" hx-get="{% url 'counter:today_columns' %}?date={{ day|date:'Y-m-d' }}" hx-trigger="every 30s [!document.hidden &amp;&amp; !document.querySelector('input:focus, select:focus, textarea:focus')]" hx-swap="innerHTML">
+      {% include "counter/_columns.html" %}
+    </div>
+    <aside id="queue" class="queue" hx-get="{% url 'counter:queue' %}" hx-trigger="load, every 30s [!document.hidden &amp;&amp; !document.querySelector('#queue :focus, #queue input[placeholder]:not(:placeholder-shown)')]" hx-swap="innerHTML"></aside>
+  </div>
+{% endblock %}

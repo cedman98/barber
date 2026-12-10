@@ -94,7 +94,7 @@ def start(*, name, phone, email, channel, language, now):
         context = {"code": secret}
         to = phone
     else:
-        context = {"link": links.verification_url(shop, secret)}
+        context = {"link": links.verification_url(shop, secret, language)}
         to = email
     notifications.send(
         Message.Kind.VERIFICATION,
@@ -128,7 +128,8 @@ def reissue(verification_pk, *, now):
         current.secret_hash = hash_secret(CODE if is_sms else LINK, secret)
         current.save(update_fields=["secret_hash"])
     left = max(1, -int(-(current.expires_at - now).total_seconds() // 60))
-    shown = {"code": secret} if is_sms else {"link": links.verification_url(shop, secret)}
+    link = None if is_sms else links.verification_url(shop, secret, current.language)
+    shown = {"code": secret} if is_sms else {"link": link}
     return shown | {"minutes": left}
 
 

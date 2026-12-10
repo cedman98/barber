@@ -1,0 +1,8 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "This link no longer works" %}</h2>
+  <p>{% translate "Please call the Shop if you need to change or cancel an Appointment." %}</p>
+  {% include "booking/_contact.html" %}
+{% endblock %}

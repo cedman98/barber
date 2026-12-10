@@ -1,0 +1,26 @@
+{% extends "booking/base.html" %}
+{% load i18n site_extras %}
+
+{% block booking_content %}
+  <h2>{% translate "Choose a Service" %}</h2>
+  {% if items %}
+    <ul class="choices">
+      {% for item in items %}
+        <li>
+          <a href="{% url 'booking:barbers' %}?service={{ item.service.pk }}">
+            <span class="choice-name">{{ item.service.name }}</span>
+            <span class="choice-meta">
+              {% if item.price_low == item.price_high %}{{ item.price_low|price }}{% else %}{{ item.price_low|price }}–{{ item.price_high|price }}{% endif %}
+              ·
+              {% blocktranslate with minutes=item.minutes %}{{ minutes }} min{% endblocktranslate %}
+            </span>
+          </a>
+          {% if item.service.description %}<p>{{ item.service.description }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{% translate "There is nothing to book online yet. Please call us." %}</p>
+    {% include "booking/_contact.html" %}
+  {% endif %}
+{% endblock %}

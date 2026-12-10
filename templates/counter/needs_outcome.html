@@ -1,0 +1,25 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Needs an outcome" %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Appointments that need an outcome" %}</h1>
+  {% if not appointments %}<p class="empty">{% translate "Every Appointment that has ended has an outcome." %}</p>{% endif %}
+  <ul class="rows">
+    {% for appointment in appointments %}
+      <li>
+        <a href="{% url 'counter:appointment' appointment.pk %}">
+          {{ appointment.starts_at|date:"DATE_FORMAT" }} {{ appointment.starts_at|time:"H:i" }},
+          {{ appointment.service.name }}, {{ appointment.barber.name }}{% if appointment.client %}, {{ appointment.client.name }}{% endif %}
+        </a>
+        <form method="post" action="{% url 'counter:appointment_outcome' appointment.pk %}" class="inline">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" name="outcome" value="completed">{% translate "Completed" %}</button>
+          <button type="submit" name="outcome" value="no_show">{% translate "No-show" %}</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

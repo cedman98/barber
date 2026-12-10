@@ -1,0 +1,42 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Change the time" %}</h2>
+  {% include "booking/_summary.html" with service=appointment.service barber=appointment.barber price_low=appointment.price price_high=appointment.price %}
+  {% if not may_change %}
+    {% include "booking/_cutoff.html" %}
+  {% else %}
+    {% if notice %}<p class="notice" role="alert">{{ notice }}</p>{% endif %}
+    {% if days %}
+      <h3>{% translate "Choose a day" %}</h3>
+      <ul class="days">
+        {% for day in days %}
+          <li>
+            {% if day.has_slots %}
+              <a href="{% url 'booking:manage_reschedule' token %}?date={{ day.date|date:'Y-m-d' }}">{{ day.date|date:"l" }}, {{ day.date|date:"DATE_FORMAT" }}</a>
+            {% else %}
+              <span class="day-closed">{{ day.date|date:"l" }}, {{ day.date|date:"DATE_FORMAT" }} · {% translate "no free times" %}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elif day %}
+      <h3>{{ day|date:"l" }}, {{ day|date:"DATE_FORMAT" }}</h3>
+      {% if slots %}
+        <form method="post" action="{% url 'booking:manage_reschedule' token %}">
+          {% csrf_token %}
+          <ul class="slots">
+            {% for slot in slots %}
+              <li><button type="submit" name="start" value="{{ slot.iso }}">{{ slot.local|time:"H:i" }}</button></li>
+            {% endfor %}
+          </ul>
+        </form>
+      {% else %}
+        <p>{% translate "There are no free times left on this day." %}</p>
+      {% endif %}
+      <p><a href="{% url 'booking:manage_reschedule' token %}">{% translate "Choose another day" %}</a></p>
+    {% endif %}
+  {% endif %}
+  <p><a href="{% url 'booking:manage' token %}">{% translate "Back to my Appointment" %}</a></p>
+{% endblock %}

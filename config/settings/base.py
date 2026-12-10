@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     "barber.notifications",
     "barber.queue",
     "barber.sites",
+    "barber.booking_site",
+    "barber.counter",
 ]
 
 MIDDLEWARE = [
@@ -90,6 +92,14 @@ LANGUAGES = [("de", _("Deutsch")), ("en", _("English"))]
 MODELTRANSLATION_DEFAULT_LANGUAGE = "de"
 MODELTRANSLATION_FALLBACK_LANGUAGES = ("de",)
 LOCALE_PATHS = [BASE_DIR / "locale"]
+
+# The booking pages carry tokens in their URLs, so no page may leak its address to another site.
+# "same-origin", not "no-referrer": with no-referrer browsers send "Origin: null" on form posts,
+# and Django's CSRF check then refuses every form (found in a browser test, 10 Dec 2026).
+SECURE_REFERRER_POLICY = "same-origin"
+# The request.META key holding the Client's real IP when a proxy sets it (prod: "HTTP_X_REAL_IP",
+# set by Caddy). None means REMOTE_ADDR. X-Forwarded-For is never used.
+CLIENT_IP_HEADER = None
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"

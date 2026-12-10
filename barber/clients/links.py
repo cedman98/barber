@@ -1,6 +1,8 @@
 """The addresses that Messages link to, on the Shop's own domain."""
 
-from urllib.parse import quote
+from django.conf import settings
+from django.urls import reverse
+from django.utils import translation
 
 
 def shop_url(shop, path):
@@ -12,9 +14,17 @@ def shop_url(shop, path):
     return f"https://{domain.domain}/{path}"
 
 
-def verification_url(shop, token):
-    return shop_url(shop, f"clients/verify/{quote(token)}/")
+def _booking_url(shop, name, token, language):
+    """The booking page ``name`` of the Shop Site, in the Client's language (German has no
+    prefix, English is under /en/)."""
+    with translation.override(language):
+        path = reverse(f"booking:{name}", args=[token], urlconf=settings.SHOP_URLCONF)
+    return shop_url(shop, path.lstrip("/"))
 
 
-def manage_url(shop, token):
-    return shop_url(shop, f"appointments/manage/{quote(token)}/")
+def verification_url(shop, token, language="de"):
+    return _booking_url(shop, "verify_link", token, language)
+
+
+def manage_url(shop, token, language="de"):
+    return _booking_url(shop, "manage", token, language)

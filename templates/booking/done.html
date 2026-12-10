@@ -1,0 +1,9 @@
+{% extends "booking/base.html" %}
+{% load i18n %}
+
+{% block booking_content %}
+  <h2>{% translate "Your Appointment is booked" %}</h2>
+  {% include "booking/_summary.html" with service=appointment.service barber=appointment.barber price_low=appointment.price price_high=appointment.price %}
+  <p>{% translate "A Message with a link to change or cancel your Appointment is on its way." %}</p>
+  {% include "booking/_contact.html" %}
+{% endblock %}

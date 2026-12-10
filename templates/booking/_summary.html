@@ -1,0 +1,16 @@
+{% load i18n site_extras %}
+{# Service, Barber, local date and time and price of a choice or an Appointment. #}
+<dl class="summary">
+  <dt>{% translate "Service" %}</dt>
+  <dd>{{ service.name }}</dd>
+  <dt>{% translate "Barber" %}</dt>
+  <dd>{% if barber %}{{ barber.name }}{% else %}{% translate "Any Barber" %}{% endif %}</dd>
+  {% if start %}
+    <dt>{% translate "Date" %}</dt>
+    <dd>{{ start|date:"l" }}, {{ start|date:"DATE_FORMAT" }}</dd>
+    <dt>{% translate "Time" %}</dt>
+    <dd>{{ start|time:"H:i" }}</dd>
+  {% endif %}
+  <dt>{% translate "Price" %}</dt>
+  <dd>{% if price_low == price_high %}{{ price_low|price }}{% else %}{{ price_low|price }}–{{ price_high|price }}{% endif %}</dd>
+</dl>

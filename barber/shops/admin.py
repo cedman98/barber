@@ -1,12 +1,15 @@
 from django import forms
 from django.contrib import admin
+from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 from modeltranslation.admin import TranslationAdmin
 
 from barber.booking.admin import AffectedAppointmentsWarningMixin
+from barber.counter.models import CounterLogin
 from barber.tenancy.admin import ShopScopedAdmin
+from barber.tenancy.context import shop_context
 from barber.tenancy.middleware import normalise_domain
 
 from .models import Barber, BarberServiceOverride, OpeningHours, Service, Shop, ShopDomain
@@ -56,11 +59,58 @@ class ShopDomainInline(admin.TabularInline):
     extra = 0
 
 
+MIN_COUNTER_PASSWORD_LENGTH = 10
+
+
+class ShopAdminForm(forms.ModelForm):
+    # Left out of a submitted form, the plan stays as it is (a new Shop starts on the Site Plan).
+    plan = forms.ChoiceField(label=_("plan"), choices=Shop.Plan.choices, required=False)
+    # An address typed without a scheme ("example.de/datenschutz") is read as https.
+    privacy_url = forms.URLField(
+        label=Shop._meta.get_field("privacy_url").verbose_name,
+        help_text=Shop._meta.get_field("privacy_url").help_text,
+        required=False,
+        assume_scheme="https",
+    )
+
+    # Never shown, never filled in: only a new password can be typed here (stored as a hash).
+    counter_password = forms.CharField(
+        label=_("Counter Login password"),
+        required=False,
+        strip=False,
+        widget=forms.PasswordInput(render_value=False, attrs={"autocomplete": "new-password"}),
+        help_text=_("The shared password of the Counter Screen. Leave empty to keep it as it is."),
+    )
+
+    class Meta:
+        model = Shop
+        fields = ["plan"]  # the admin's fieldsets decide the rest
+
+    def clean_plan(self):
+        return self.cleaned_data["plan"] or self.instance.plan
+
+    def clean_counter_password(self):
+        raw = self.cleaned_data["counter_password"]
+        if not raw:
+            return raw
+        if len(raw) < MIN_COUNTER_PASSWORD_LENGTH:
+            raise ValidationError(
+                _("The Counter Login password needs at least %(min)d characters."),
+                code="password_too_short",
+                params={"min": MIN_COUNTER_PASSWORD_LENGTH},
+            )
+        validate_password(raw)  # too common, only digits, too like the Shop's name and so on
+        return raw
+
+
 @admin.register(Shop)
 class ShopAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug", "design")
+    form = ShopAdminForm
+    list_display = ("name", "slug", "design", "plan")
+    list_filter = ("plan",)
     fieldsets = (
-        (None, {"fields": ("name", "slug", "design")}),
+        (None, {"fields": ("name", "slug", "design", "plan")}),
+        (_("Contact"), {"fields": ("phone", "address", "privacy_url")}),
         (
             _("Booking settings"),
             {
@@ -75,9 +125,19 @@ class ShopAdmin(admin.ModelAdmin):
                 )
             },
         ),
+        (_("Counter Screen"), {"fields": ("counter_password",)}),
     )
     search_fields = ("name", "slug")
     inlines = [ShopDomainInline]
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        raw = form.cleaned_data.get("counter_password")
+        if raw:
+            with shop_context(obj):
+                counter_login = CounterLogin.objects.first() or CounterLogin()
+                counter_login.set_password(raw)
+                counter_login.save()
 
     def has_delete_permission(self, request, obj=None):
         # Offboarding a Shop is a deliberate process (ADR-0008), not a button.

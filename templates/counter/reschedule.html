@@ -1,0 +1,25 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Change the time" %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Change the time" %}</h1>
+  <p>
+    <a href="{% url 'counter:appointment' appointment.pk %}">{{ appointment.service.name }}, {{ appointment.barber.name }}{% if appointment.client %}, {{ appointment.client.name }}{% endif %}</a>:
+    {{ appointment.starts_at|date:"DATE_FORMAT" }} {{ appointment.starts_at|time:"H:i" }}
+  </p>
+
+  {% if not booked %}
+    <p class="notice">{% translate "Only a Booked Appointment can be moved." %}</p>
+  {% else %}
+    {% if warnings %}{% url 'counter:appointment_reschedule' appointment.pk as confirm_action %}{% include "counter/_warnings.html" %}{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <p>{{ form.date.label_tag }} {{ form.date }} {{ form.date.errors }}</p>
+      <p>{{ form.time.label_tag }} {{ form.time }} {{ form.time.errors }}</p>
+      <button type="submit">{% translate "Check and move" %}</button>
+    </form>
+  {% endif %}
+{% endblock %}
