@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "barber.queue",
     "barber.sites",
     "barber.booking_site",
+    "barber.counter",
 ]
 
 MIDDLEWARE = [

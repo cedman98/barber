@@ -1,0 +1,38 @@
+{% load i18n %}
+{% if not columns %}<p class="empty">{% translate "Nobody works on this day and nothing is booked." %}</p>{% endif %}
+<div class="columns">
+  {% for column in columns %}
+    <section class="column">
+      <h2>{{ column.barber.name }}</h2>
+      <p class="rota">
+        {% if column.intervals %}{% translate "Rota" %}: {% for start, end in column.intervals %}{{ start|time:"H:i" }}–{{ end|time:"H:i" }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% else %}{% translate "Not on the Rota" %}{% endif %}
+      </p>
+      {% for closure in column.closures %}
+        <p class="away">{% translate "Closure" %}: {{ closure.starts_at|time:"H:i" }}–{{ closure.ends_at|time:"H:i" }}</p>
+      {% endfor %}
+      {% for absence in column.absences %}
+        <p class="away">{% translate "Absence" %}: {{ absence.starts_at|time:"H:i" }}–{{ absence.ends_at|time:"H:i" }}</p>
+      {% endfor %}
+      {% if column.in_the_chair %}
+        <p class="in-the-chair">{% translate "In the Chair" %}: {{ column.in_the_chair.name|default:_("Walk-in") }}, {{ column.in_the_chair.service.name }}</p>
+      {% endif %}
+      <ul class="appointments">
+        {% for appointment in column.appointments %}
+          <li class="appointment status-{{ appointment.status }}">
+            <a href="{% url 'counter:appointment' appointment.pk %}">
+              <span class="time">{{ appointment.starts_at|time:"H:i" }}–{{ appointment.ends_at|time:"H:i" }}</span>
+              <span class="service">{{ appointment.service.name }}</span>
+              {% if appointment.client %}<span class="client">{{ appointment.client.name }}</span>{% endif %}
+            </a>
+            {% if appointment.note %}<span class="note">{{ appointment.note }}</span>{% endif %}
+            <span class="meta">{{ appointment.get_status_display }}, {{ appointment.get_source_display }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if not is_past %}
+        <a class="button" href="{% url 'counter:entry_new' %}?barber={{ column.barber.pk }}&amp;date={{ day|date:'Y-m-d' }}">{% translate "New Appointment" %}</a>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>

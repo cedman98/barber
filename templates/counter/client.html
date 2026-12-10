@@ -1,0 +1,59 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ client.name }}{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'counter:clients' %}">&larr; {% translate "Clients" %}</a></p>
+  <h1>{{ client.name }}</h1>
+  <dl class="details">
+    <dt>{% translate "Phone" %}</dt><dd>{{ client.phone }}</dd>
+    <dt>{% translate "Email" %}</dt><dd>{{ client.email|default:"–" }}</dd>
+    <dt>{% translate "Messages by" %}</dt><dd>{{ client.get_channel_display }}</dd>
+  </dl>
+
+  <form method="post" action="{% url 'counter:client_edit' client.pk %}">
+    {% csrf_token %}
+    <h2>{% translate "Correct name or email" %}</h2>
+    {{ edit_form.non_field_errors }}
+    <p>{{ edit_form.name.label_tag }} {{ edit_form.name }} {{ edit_form.name.errors }}</p>
+    <p>{{ edit_form.email.label_tag }} {{ edit_form.email }} {{ edit_form.email.errors }}</p>
+    <button type="submit">{% translate "Save" %}</button>
+  </form>
+
+  <h2>{% translate "Upcoming Appointments" %}</h2>
+  <ul class="rows">
+    {% for appointment in upcoming %}
+      <li><a href="{% url 'counter:appointment' appointment.pk %}">{{ appointment.starts_at|date:"DATE_FORMAT" }} {{ appointment.starts_at|time:"H:i" }}, {{ appointment.service.name }}, {{ appointment.barber.name }}</a> ({{ appointment.get_status_display }})</li>
+    {% empty %}<li class="empty">{% translate "None." %}</li>{% endfor %}
+  </ul>
+
+  <h2>{% translate "Past Appointments" %}</h2>
+  <ul class="rows">
+    {% for appointment in past %}
+      <li><a href="{% url 'counter:appointment' appointment.pk %}">{{ appointment.starts_at|date:"DATE_FORMAT" }} {{ appointment.starts_at|time:"H:i" }}, {{ appointment.service.name }}, {{ appointment.barber.name }}</a> ({{ appointment.get_status_display }})</li>
+    {% empty %}<li class="empty">{% translate "None." %}</li>{% endfor %}
+  </ul>
+
+  <h2>{% translate "Client Notes" %}</h2>
+  <p class="meta">{% translate "Internal, but write them as though the Client could read them." %}</p>
+  {% for note in notes %}
+    <div class="note-row">
+      <form method="post" action="{% url 'counter:note_edit' note.pk %}">
+        {% csrf_token %}
+        <textarea name="text" rows="2" aria-label="{% translate 'Note' %}">{{ note.text }}</textarea>
+        <button type="submit">{% translate "Save" %}</button>
+      </form>
+      {% translate "Delete this note?" as ask_delete %}
+      <form method="post" action="{% url 'counter:note_delete' note.pk %}" onsubmit="return confirm('{{ ask_delete|escapejs }}')">
+        {% csrf_token %}
+        <button type="submit">{% translate "Delete" %}</button>
+      </form>
+    </div>
+  {% endfor %}
+  <form method="post" action="{% url 'counter:note_add' client.pk %}">
+    {% csrf_token %}
+    <p>{{ note_form.text.label_tag }} {{ note_form.text }}</p>
+    <button type="submit">{% translate "Add a note" %}</button>
+  </form>
+{% endblock %}

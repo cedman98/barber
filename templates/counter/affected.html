@@ -1,0 +1,21 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Appointments that no longer fit" %}{% endblock %}
+
+{% block content %}
+  <h1>{% translate "Appointments that no longer fit" %}</h1>
+  <p>{% translate "Nothing is cancelled or moved automatically. Please handle each one." %}</p>
+  {% if not rows %}<p class="empty">{% translate "Every upcoming Appointment fits." %}</p>{% endif %}
+  <ul class="rows">
+    {% for row in rows %}
+      <li>
+        <a href="{% url 'counter:appointment' row.appointment.pk %}">
+          {{ row.appointment.starts_at|date:"DATE_FORMAT" }} {{ row.appointment.starts_at|time:"H:i" }},
+          {{ row.appointment.service.name }}, {{ row.appointment.barber.name }}{% if row.appointment.client %}, {{ row.appointment.client.name }}{% endif %}
+        </a>
+        <ul class="reasons">{% for reason in row.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

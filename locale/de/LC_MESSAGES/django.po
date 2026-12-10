@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Barber\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 09:01+0100\n"
+"POT-Creation-Date: 2026-12-10 10:46+0100\n"
 "PO-Revision-Date: 2026-12-03 19:01+0100\n"
 "Last-Translator: Barber\n"
 "Language-Team: German\n"
@@ -168,6 +168,9 @@ msgstr "Gebucht am"
 msgid "reminded for"
 msgstr "Erinnerung für"
 
+msgid "outcome recorded at"
+msgstr "Ergebnis erfasst am"
+
 msgid "Appointment"
 msgstr "Termin"
 
@@ -206,6 +209,27 @@ msgstr ""
 
 msgid "Code"
 msgstr "Code"
+
+msgid "Wrong Counter Login password"
+msgstr "Falsches Passwort des Theken-Logins"
+
+msgid "Verification start"
+msgstr "Start einer Bestätigung"
+
+msgid "kind"
+msgstr "Art"
+
+msgid "IP address"
+msgstr "IP-Adresse"
+
+msgid "at"
+msgstr "um"
+
+msgid "limit hit"
+msgstr "Limit-Ereignis"
+
+msgid "limit hits"
+msgstr "Limit-Ereignisse"
 
 msgid "To use this email address, please choose SMS and confirm with the code."
 msgstr ""
@@ -305,6 +329,106 @@ msgstr "Verwaltungslink"
 msgid "Manage Links"
 msgstr "Verwaltungslinks"
 
+msgid "The Client was saved."
+msgstr "Der Kunde wurde gespeichert."
+
+msgid "A note cannot be empty."
+msgstr "Eine Notiz darf nicht leer sein."
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Time"
+msgstr "Uhrzeit"
+
+msgid "Name of a new Client"
+msgstr "Name eines neuen Kunden"
+
+msgid "Phone of a new Client"
+msgstr "Telefon eines neuen Kunden"
+
+msgid "Enter the name of the new Client."
+msgstr "Geben Sie den Namen des neuen Kunden ein."
+
+msgid "Enter the phone number of the new Client."
+msgstr "Geben Sie die Telefonnummer des neuen Kunden ein."
+
+msgid "This Client hears from the Shop by email: keep the address."
+msgstr "Dieser Kunde erhält Nachrichten per E-Mail: Die Adresse muss bleiben."
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "password"
+msgstr "Passwort"
+
+msgid "Counter Login"
+msgstr "Theken-Login"
+
+msgid "Counter Logins"
+msgstr "Theken-Logins"
+
+msgid "Only a Waiting Walk-in can do that."
+msgstr "Das geht nur bei einem wartenden Laufkunden."
+
+msgid "Only a Walk-in In the Chair can do that."
+msgstr "Das geht nur bei einem Laufkunden auf dem Stuhl."
+
+msgid "The Barber already has a Walk-in In the Chair."
+msgstr "Der Barber hat bereits einen Laufkunden auf dem Stuhl."
+
+msgid "That cannot be undone any more."
+msgstr "Das lässt sich nicht mehr rückgängig machen."
+
+msgid "The Barber does not offer this Service."
+msgstr "Der Barber bietet diese Leistung nicht an."
+
+msgid "Choose a Barber and a Service."
+msgstr "Wählen Sie einen Barber und eine Leistung."
+
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+msgid "Choose a Barber."
+msgstr "Wählen Sie einen Barber."
+
+msgid "The Barber already has an Appointment at that time."
+msgstr "Der Barber hat zu dieser Zeit bereits einen Termin."
+
+msgid "That time does not exist that day (the clocks go forward)."
+msgstr "Diese Uhrzeit gibt es an diesem Tag nicht (die Uhr wird vorgestellt)."
+
+msgid "The Appointment was saved."
+msgstr "Der Termin wurde gespeichert."
+
+msgid "The Appointment was moved."
+msgstr "Der Termin wurde verschoben."
+
+msgid "Only a Booked Appointment can be changed."
+msgstr "Nur ein gebuchter Termin kann geändert werden."
+
+msgid "Only a Booked Appointment can be cancelled."
+msgstr "Nur ein gebuchter Termin kann abgesagt werden."
+
+msgid "The Appointment was cancelled."
+msgstr "Der Termin wurde abgesagt."
+
+msgid "Choose Completed or No-show."
+msgstr "Wählen Sie Abgeschlossen oder Nicht erschienen."
+
+msgid "The Appointment has not started yet."
+msgstr "Der Termin hat noch nicht begonnen."
+
+msgid "Only a Booked Appointment can get an outcome."
+msgstr "Nur ein gebuchter Termin kann ein Ergebnis bekommen."
+
+msgid "Choose Completed, No-show or Booked."
+msgstr "Wählen Sie Abgeschlossen, Nicht erschienen oder Gebucht."
+
+msgid "An outcome can only be corrected on the day it was set."
+msgstr ""
+"Ein Ergebnis lässt sich nur an dem Tag korrigieren, an dem es erfasst wurde."
+
 msgid "Confirmation"
 msgstr "Bestätigung"
 
@@ -328,9 +452,6 @@ msgstr "Fehlgeschlagen"
 
 msgid "to"
 msgstr "An"
-
-msgid "kind"
-msgstr "Art"
 
 msgid "subject"
 msgstr "Betreff"
@@ -389,11 +510,25 @@ msgstr "Ein Shop kann nur eine Hauptdomain haben."
 msgid "plan"
 msgstr "Tarif"
 
+msgid "Counter Login password"
+msgstr "Passwort des Theken-Logins"
+
+msgid ""
+"The shared password of the Counter Screen. Leave empty to keep it as it is."
+msgstr "Das gemeinsame Passwort der Theke. Leer lassen, um es beizubehalten."
+
+#, python-format
+msgid "The Counter Login password needs at least %(min)d characters."
+msgstr "Das Passwort des Theken-Logins braucht mindestens %(min)d Zeichen."
+
 msgid "Contact"
 msgstr "Kontakt"
 
 msgid "Booking settings"
 msgstr "Buchungseinstellungen"
+
+msgid "Counter Screen"
+msgstr "Theke"
 
 msgid "slug"
 msgstr "Kürzel"
@@ -581,6 +716,9 @@ msgstr "Shop auswählen"
 msgid "Deutsch"
 msgstr "Deutsch"
 
+msgid "counter/"
+msgstr "theke/"
+
 #, python-format
 msgid "You are editing: %(shop)s"
 msgstr "Sie bearbeiten: %(shop)s"
@@ -607,12 +745,6 @@ msgstr ""
 
 msgid "Any Barber"
 msgstr "Beliebiger Barber"
-
-msgid "Date"
-msgstr "Datum"
-
-msgid "Time"
-msgstr "Uhrzeit"
 
 msgid "Price"
 msgstr "Preis"
@@ -801,6 +933,236 @@ msgstr ""
 "Um Ihren Termin zu buchen, öffnen Sie den Link aus der E-Mail in dem "
 "Browser, in dem Sie Ihre Zeit gewählt haben. Falls das nicht geht, beginnen "
 "Sie hier von vorn."
+
+msgid "Nobody works on this day and nothing is booked."
+msgstr "An diesem Tag arbeitet niemand und es ist nichts gebucht."
+
+msgid "Rota"
+msgstr "Dienstplan"
+
+msgid "Not on the Rota"
+msgstr "Nicht im Dienstplan"
+
+msgid "New Appointment"
+msgstr "Neuer Termin"
+
+msgid "Queue"
+msgstr "Warteschlange"
+
+msgid "since"
+msgstr "seit"
+
+msgid "Complete"
+msgstr "Abschließen"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Nobody is waiting."
+msgstr "Niemand wartet."
+
+msgid "not today"
+msgstr "heute nicht"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Move up"
+msgstr "Nach oben"
+
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Change Barber"
+msgstr "Barber ändern"
+
+msgid "Add a Walk-in"
+msgstr "Laufkunde hinzufügen"
+
+msgid "Add to the Queue"
+msgstr "In die Warteschlange"
+
+msgid "Please check"
+msgstr "Bitte prüfen"
+
+msgid "Save anyway"
+msgstr "Trotzdem speichern"
+
+msgid "Or change the entry below."
+msgstr "Oder ändern Sie den Eintrag unten."
+
+msgid "Appointments that no longer fit"
+msgstr "Termine, die nicht mehr passen"
+
+msgid "Nothing is cancelled or moved automatically. Please handle each one."
+msgstr ""
+"Nichts wird automatisch abgesagt oder verschoben. Bitte kümmern Sie sich um "
+"jeden einzelnen Termin."
+
+msgid "Every upcoming Appointment fits."
+msgstr "Alle kommenden Termine passen."
+
+msgid "Back to the day"
+msgstr "Zurück zum Tag"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Price (EUR)"
+msgstr "Preis (EUR)"
+
+msgid "Cancel this Appointment?"
+msgstr "Diesen Termin absagen?"
+
+msgid "Set by mistake?"
+msgstr "Versehentlich gesetzt?"
+
+msgid "Back to Booked"
+msgstr "Zurück zu Gebucht"
+
+msgid "Counter"
+msgstr "Theke"
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Needs an outcome"
+msgstr "Ergebnis fehlt"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Messages by"
+msgstr "Nachrichten per"
+
+msgid "Correct name or email"
+msgstr "Name oder E-Mail korrigieren"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Upcoming Appointments"
+msgstr "Kommende Termine"
+
+msgid "None."
+msgstr "Keine."
+
+msgid "Past Appointments"
+msgstr "Vergangene Termine"
+
+msgid "Internal, but write them as though the Client could read them."
+msgstr "Intern, aber schreiben Sie so, als könnte der Kunde sie lesen."
+
+msgid "Delete this note?"
+msgstr "Diese Notiz löschen?"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Add a note"
+msgstr "Notiz hinzufügen"
+
+msgid "Search by name or phone"
+msgstr "Suche nach Name oder Telefon"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "No Client found."
+msgstr "Kein Kunde gefunden."
+
+#, python-format
+msgid ""
+"This phone number already belongs to the existing Client %(name)s. That "
+"Client is used for this Appointment."
+msgstr ""
+"Diese Telefonnummer gehört bereits zum bestehenden Kunden %(name)s. Dieser "
+"Kunde wird für diesen Termin verwendet."
+
+msgid "Client (optional)"
+msgstr "Kunde (optional)"
+
+msgid "Find"
+msgstr "Suchen"
+
+msgid "No Client"
+msgstr "Kein Kunde"
+
+msgid "Or a new Client:"
+msgstr "Oder ein neuer Kunde:"
+
+msgid "Check and save"
+msgstr "Prüfen und speichern"
+
+msgid "Counter login"
+msgstr "Theken-Login"
+
+msgid "Too many wrong passwords. Please try again in 15 minutes."
+msgstr ""
+"Zu viele falsche Passwörter. Bitte versuchen Sie es in 15 Minuten erneut."
+
+msgid "That password is not right."
+msgstr "Das Passwort stimmt nicht."
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Appointments that need an outcome"
+msgstr "Termine, die ein Ergebnis brauchen"
+
+msgid "Every Appointment that has ended has an outcome."
+msgstr "Jeder beendete Termin hat ein Ergebnis."
+
+msgid "Only a Booked Appointment can be moved."
+msgstr "Nur ein gebuchter Termin kann verschoben werden."
+
+msgid "Check and move"
+msgstr "Prüfen und verschieben"
+
+msgid "the Walk-in"
+msgstr "der Laufkunde"
+
+#, python-format
+msgid ""
+"Starting %(name)s now runs %(minutes)s minute into the next Appointment:"
+msgid_plural ""
+"Starting %(name)s now runs %(minutes)s minutes into the next Appointment:"
+msgstr[0] ""
+"Wenn %(name)s jetzt beginnt, läuft das %(minutes)s Minute in den nächsten "
+"Termin hinein:"
+msgstr[1] ""
+"Wenn %(name)s jetzt beginnt, läuft das %(minutes)s Minuten in den nächsten "
+"Termin hinein:"
+
+msgid "The Appointment is not moved. Start anyway?"
+msgstr "Der Termin wird nicht verschoben. Trotzdem starten?"
+
+msgid "Start anyway"
+msgstr "Trotzdem starten"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Previous day"
+msgstr "Voriger Tag"
+
+msgid "Next day"
+msgstr "Nächster Tag"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+#, python-format
+msgid "%(number)s Appointment no longer fits. Please check it."
+msgid_plural "%(number)s Appointments no longer fit. Please check them."
+msgstr[0] "%(number)s Termin passt nicht mehr. Bitte prüfen."
+msgstr[1] "%(number)s Termine passen nicht mehr. Bitte prüfen."
+
+msgid "A past day: Appointments can only get an outcome here."
+msgstr "Ein vergangener Tag: Hier können Termine nur ein Ergebnis bekommen."
 
 #, python-format
 msgid "Service: %(service)s"

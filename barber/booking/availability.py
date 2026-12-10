@@ -16,11 +16,12 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from django.db import IntegrityError, transaction
-from django.db.models import Sum, TextChoices
+from django.db.models import Q, Sum, TextChoices
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from barber.clients.models import Client
+from barber.queue.models import WalkIn
 from barber.shops.models import Barber, BarberServiceOverride, OpeningHours
 from barber.tenancy.context import require_current_shop, shop_context
 
@@ -80,6 +81,14 @@ class CutoffPassed(Exception):
 
 class NotBooked(Exception):
     """Only a Booked Appointment can be cancelled or rescheduled (Client and staff alike)."""
+
+
+class NotStarted(Exception):
+    """An outcome can only be recorded for a Booked Appointment that has started."""
+
+
+class CannotCorrect(Exception):
+    """Only an outcome recorded on the same local day can be corrected."""
 
 
 @dataclass
@@ -479,6 +488,29 @@ def _staff_warnings(shop, barber, terms, start, now, exclude_pk=None):
     return _rules_broken(shop, zone, terms, facts, start, now)
 
 
+def staff_warnings(service, barber, start, *, now, ignoring=None):
+    """The warnings a Staff Entry would give, without saving anything (spec section 6).
+
+    Raises DoubleBooking if the Barber has another non-Cancelled Appointment at that time, as
+    ``book_by_staff`` would. ``ignoring`` is an Appointment being moved: it is left out, as if it
+    were not there.
+    """
+    shop = require_current_shop()
+    _check_same_shop(shop, service, barber, ignoring)
+    now, start = _utc(now), _utc(start)
+    terms = _terms_by_barber(service, [barber])[barber.pk]
+    exclude_pk = None
+    if ignoring is not None:  # being moved: it keeps the duration it was booked with
+        exclude_pk = ignoring.pk
+        terms = replace(terms, duration_minutes=ignoring.duration_minutes)
+    span = (start, start + datetime.timedelta(minutes=terms.duration_minutes))
+    zone = _zone(shop)
+    day = start.astimezone(zone).date()
+    if any(_overlaps(span, taken) for taken in _appointment_spans(zone, barber, day, exclude_pk)):
+        raise DoubleBooking("The Barber already has an Appointment at that time.")
+    return _staff_warnings(shop, barber, terms, start, now, exclude_pk)
+
+
 def book_by_staff(service, barber, start, *, now=None, note="", client=None):
     """A Staff Entry. It may break any online rule (each is returned as a warning) but never
     double-books the Barber: that raises DoubleBooking."""
@@ -640,3 +672,148 @@ def affected_appointments(now=None):
         if reasons:
             affected[appointment] = reasons
     return affected
+
+
+# --- Outcomes -----------------------------------------------------------------------------------
+
+
+def _locked_row(appointment):
+    """The Appointment's current row, locked until the end of the transaction."""
+    return Appointment.objects.select_for_update().get(pk=appointment.pk)
+
+
+def record_outcome(appointment, outcome, *, now):
+    """Mark a Booked Appointment that has started as Completed or No-show.
+
+    Raises NotStarted before its start time and NotBooked if it is not Booked (it is Cancelled or
+    already has an outcome; use ``correct_outcome`` for that).
+    """
+    shop = require_current_shop()
+    _check_same_shop(shop, appointment)
+    now = _utc(now)
+    if outcome not in (Appointment.Status.COMPLETED, Appointment.Status.NO_SHOW):
+        raise ValueError("An outcome is Completed or No-show.")
+    with transaction.atomic():
+        fresh = _locked_row(appointment)
+        if fresh.status != Appointment.Status.BOOKED:
+            raise NotBooked("Only a Booked Appointment can get an outcome.")
+        if fresh.starts_at > now:
+            raise NotStarted("The Appointment has not started yet.")
+        fresh.status, fresh.outcome_at = outcome, now
+        fresh.save(update_fields=["status", "outcome_at"])
+    appointment.status, appointment.outcome_at = fresh.status, fresh.outcome_at
+
+
+def _can_correct(appointment, now, zone):
+    has_outcome = appointment.status in (Appointment.Status.COMPLETED, Appointment.Status.NO_SHOW)
+    return (
+        has_outcome
+        and appointment.outcome_at is not None
+        and appointment.outcome_at.astimezone(zone).date() == now.astimezone(zone).date()
+    )
+
+
+def may_correct_outcome(appointment, now):
+    """Whether the Appointment has an outcome that was recorded on the same local day as ``now``."""
+    shop = require_current_shop()
+    _check_same_shop(shop, appointment)
+    return _can_correct(appointment, _utc(now), _zone(shop))
+
+
+def correct_outcome(appointment, outcome, *, now):
+    """Change an outcome to Completed, No-show or back to Booked, on the day it was recorded
+    (the Shop's local day). Raises CannotCorrect otherwise."""
+    shop = require_current_shop()
+    _check_same_shop(shop, appointment)
+    now = _utc(now)
+    allowed = (Appointment.Status.COMPLETED, Appointment.Status.NO_SHOW, Appointment.Status.BOOKED)
+    if outcome not in allowed:
+        raise ValueError("An outcome is Completed, No-show or Booked.")
+    with transaction.atomic():
+        fresh = _locked_row(appointment)
+        if not _can_correct(fresh, now, _zone(shop)):
+            raise CannotCorrect("Only an outcome recorded today can be corrected.")
+        fresh.status = outcome
+        fresh.outcome_at = None if outcome == Appointment.Status.BOOKED else now
+        fresh.save(update_fields=["status", "outcome_at"])
+    appointment.status, appointment.outcome_at = fresh.status, fresh.outcome_at
+
+
+def needs_outcome(*, now):
+    """Booked Appointments that ended before ``now``, oldest first."""
+    now = _utc(now)
+    return list(
+        Appointment.objects.filter(status=Appointment.Status.BOOKED, ends_at__lt=now)
+        .select_related("barber", "service", "client")
+        .order_by("starts_at", "pk")
+    )
+
+
+# --- The day on the Counter Screen --------------------------------------------------------------
+
+
+@dataclass
+class BarberDay:
+    """One Barber's column: Rota intervals as local (start, end) datetimes, the Closures and
+    Absences touching the day, the non-Cancelled Appointments by start and the Walk-in In the
+    Chair."""
+
+    barber: Barber
+    intervals: list
+    closures: list
+    absences: list
+    appointments: list
+    in_the_chair: WalkIn | None
+
+
+def day_view(day, *, now):
+    """One column per Barber who works the local date or has Appointments or Walk-ins on it, in
+    Display Order. A Barber who has left is shown only if something is booked or added that day."""
+    _utc(now)  # refuses a naive moment, like every other function here
+    shop = require_current_shop()
+    zone = _zone(shop)
+    day_start, day_end = _day_bounds(day, zone)
+
+    closures = list(Closure.objects.filter(starts_at__lt=day_end, ends_at__gt=day_start))
+    absences = list(Absence.objects.filter(starts_at__lt=day_end, ends_at__gt=day_start))
+    appointments = list(
+        Appointment.objects.filter(starts_at__gte=day_start, starts_at__lt=day_end)
+        .exclude(status=Appointment.Status.CANCELLED)
+        .select_related("service", "client")
+        .order_by("starts_at", "pk")
+    )
+    walk_ins = list(
+        WalkIn.objects.filter(
+            Q(added_at__gte=day_start, added_at__lt=day_end)
+            | Q(started_at__gte=day_start, started_at__lt=day_end)
+        )
+    )
+
+    columns = []
+    for barber in Barber.objects.order_by("display_order", "pk"):
+        own = [a for a in appointments if a.barber_id == barber.pk]
+        own_walk_ins = [w for w in walk_ins if w.barber_id == barber.pk]
+        rota = [] if _has_left(barber, day) else _rota_intervals(barber, day, zone)
+        if not (rota or own or own_walk_ins):
+            continue
+        in_the_chair = next(
+            (
+                w
+                for w in own_walk_ins
+                if w.status == WalkIn.Status.IN_THE_CHAIR
+                and w.started_at is not None
+                and day_start <= w.started_at < day_end
+            ),
+            None,
+        )
+        columns.append(
+            BarberDay(
+                barber=barber,
+                intervals=[(start.astimezone(zone), end.astimezone(zone)) for start, end in rota],
+                closures=closures,
+                absences=[a for a in absences if a.barber_id == barber.pk],
+                appointments=own,
+                in_the_chair=in_the_chair,
+            )
+        )
+    return columns

@@ -1,0 +1,45 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ appointment.service.name }}{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'counter:today' %}?date={{ day|date:'Y-m-d' }}">&larr; {% translate "Back to the day" %}</a></p>
+  <h1>{{ appointment.service.name }}, {{ appointment.barber.name }}</h1>
+  <dl class="details">
+    <dt>{% translate "Date" %}</dt><dd>{{ appointment.starts_at|date:"DATE_FORMAT" }}</dd>
+    <dt>{% translate "Time" %}</dt><dd>{{ appointment.starts_at|time:"H:i" }}–{{ appointment.ends_at|time:"H:i" }}</dd>
+    <dt>{% translate "Status" %}</dt><dd>{{ appointment.get_status_display }}, {{ appointment.get_source_display }}</dd>
+    <dt>{% translate "Price (EUR)" %}</dt><dd>{{ appointment.price }}</dd>
+    <dt>{% translate "Client" %}</dt>
+    <dd>{% if appointment.client %}<a href="{% url 'counter:client' appointment.client.pk %}">{{ appointment.client.name }}</a>, {{ appointment.client.phone }}{% else %}–{% endif %}</dd>
+    <dt>{% translate "Appointment Note" %}</dt><dd>{{ appointment.note|default:"–" }}</dd>
+  </dl>
+
+  <div class="actions">
+    {% if booked %}
+      {% if started %}
+        <form method="post" action="{% url 'counter:appointment_outcome' appointment.pk %}" class="inline">
+          {% csrf_token %}
+          <button type="submit" name="outcome" value="completed">{% translate "Completed" %}</button>
+          <button type="submit" name="outcome" value="no_show">{% translate "No-show" %}</button>
+        </form>
+      {% else %}
+        <a class="button" href="{% url 'counter:appointment_reschedule' appointment.pk %}">{% translate "Change the time" %}</a>
+      {% endif %}
+      {% translate "Cancel this Appointment?" as ask_cancel %}
+      <form method="post" action="{% url 'counter:appointment_cancel' appointment.pk %}" class="inline" onsubmit="return confirm('{{ ask_cancel|escapejs }}')">
+        {% csrf_token %}
+        <button type="submit">{% translate "Cancel the Appointment" %}</button>
+      </form>
+    {% elif can_correct %}
+      <form method="post" action="{% url 'counter:appointment_correct' appointment.pk %}" class="inline">
+        {% csrf_token %}
+        <span>{% translate "Set by mistake?" %}</span>
+        {% if appointment.status != "completed" %}<button type="submit" name="outcome" value="completed">{% translate "Completed" %}</button>{% endif %}
+        {% if appointment.status != "no_show" %}<button type="submit" name="outcome" value="no_show">{% translate "No-show" %}</button>{% endif %}
+        <button type="submit" name="outcome" value="booked">{% translate "Back to Booked" %}</button>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "counter/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Squeeze-in" %}{% endblock %}
+
+{% block content %}
+  {% with appointment=squeeze_in.appointment %}
+    <h1>{% translate "Squeeze-in" %}</h1>
+    <p>
+      {% blocktranslate with name=walk_in.name|default:_("the Walk-in") count minutes=squeeze_in.overrun_minutes %}Starting {{ name }} now runs {{ minutes }} minute into the next Appointment:{% plural %}Starting {{ name }} now runs {{ minutes }} minutes into the next Appointment:{% endblocktranslate %}
+    </p>
+    <p class="notice">
+      {{ appointment.starts_at|time:"H:i" }}, {{ appointment.service.name }}, {{ appointment.barber.name }}{% if appointment.client %}, {{ appointment.client.name }}{% endif %}
+    </p>
+    <p>{% translate "The Appointment is not moved. Start anyway?" %}</p>
+    <form method="post" action="{% url 'counter:walk_in_action' walk_in.pk %}" class="inline">
+      {% csrf_token %}
+      <button type="submit" name="action" value="start_squeeze_in">{% translate "Start anyway" %}</button>
+    </form>
+    <a class="button" href="{% url 'counter:today' %}">{% translate "Cancel" %}</a>
+  {% endwith %}
+{% endblock %}
